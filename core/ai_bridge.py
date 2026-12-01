@@ -6,6 +6,9 @@ from datetime import datetime, timezone
 import os, time
 
 ROOT = Path(__file__).resolve().parent.parent
+import sys
+sys.path.insert(0, str(ROOT))
+from tools.teos_v2_integration import get_inkling2_decision
 PRED_PATH = ROOT / "data/processed/learning_predictions_v2.jsonl"
 LOG_PATH = ROOT / "data/processed/ai_bridge_log.jsonl"
 BITAXE_URL = "http://192.168.18.45/api/system/info"
@@ -150,19 +153,36 @@ def main():
             print(f"⏳ IA en periodo de enfriamiento. Esperar {mins_left} min antes del próximo ajuste.")
             return
 
-    # 3. Decidir acción (solo cambios pequeños)
-    if diff_pct > MIN_CONFIDENCE and current_freq < MAX_FREQ:
-        new_freq = min(current_freq + MAX_CHANGE, MAX_FREQ)
-        if new_freq != current_freq:
-            apply_change(new_freq, f"IA predice +{diff_pct:.1f}% → +5 MHz")
+    # 3. Decidir acción (TEOS v2: Inkling 2 + Maxwell con Fallback garantizado)
+    inkling_decision, inkling_conf = get_inkling2_decision()
+    
+    action_taken = False
+    if inkling_decision is not None and inkling_conf > 0.60:
+        if inkling_decision == "INCREASE" and current_freq < MAX_FREQ:
+            new_freq = min(current_freq + MAX_CHANGE, MAX_FREQ)
+            apply_change(new_freq, f"TEOSv2 (Inkling2) aumenta +5 MHz (Conf: {inkling_conf:.1%})")
             with open("data/processed/last_freq_change.txt", "w") as f: f.write(str(time.time()))
-    elif diff_pct < -MIN_CONFIDENCE and current_freq > MIN_FREQ:
-        new_freq = max(current_freq - MAX_CHANGE, MIN_FREQ)
-        if new_freq != current_freq:
-            apply_change(new_freq, f"IA predice {diff_pct:.1f}% → -5 MHz")
+            action_taken = True
+        elif inkling_decision == "REDUCE" and current_freq > MIN_FREQ:
+            new_freq = max(current_freq - MAX_CHANGE, MIN_FREQ)
+            apply_change(new_freq, f"TEOSv2 (Inkling2) reduce -5 MHz (Conf: {inkling_conf:.1%})")
             with open("data/processed/last_freq_change.txt", "w") as f: f.write(str(time.time()))
-    else:
-        print(f"⏸️ IA no actúa (diff={diff_pct:.1f}%, freq={current_freq} MHz)")
+            action_taken = True
+            
+    if not action_taken:
+        # FALLBACK: Lógica original de ai_bridge (diff_pct)
+        if diff_pct > MIN_CONFIDENCE and current_freq < MAX_FREQ:
+            new_freq = min(current_freq + MAX_CHANGE, MAX_FREQ)
+            if new_freq != current_freq:
+                apply_change(new_freq, f"IA predice +{diff_pct:.1f}% → +5 MHz")
+                with open("data/processed/last_freq_change.txt", "w") as f: f.write(str(time.time()))
+        elif diff_pct < -MIN_CONFIDENCE and current_freq > MIN_FREQ:
+            new_freq = max(current_freq - MAX_CHANGE, MIN_FREQ)
+            if new_freq != current_freq:
+                apply_change(new_freq, f"IA predice {diff_pct:.1f}% → -5 MHz")
+                with open("data/processed/last_freq_change.txt", "w") as f: f.write(str(time.time()))
+        else:
+            print(f"⏸️ IA no actúa (diff={diff_pct:.1f}%, freq={current_freq} MHz, Inkling conf={inkling_conf:.1%})")
 
 if __name__ == "__main__":
     main()
