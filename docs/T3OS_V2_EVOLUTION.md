@@ -1,8 +1,8 @@
-# TEOS Neurona Nexus v2: Arquitectura Cognitiva Autónoma
+# T3OS v2: Arquitectura Cognitiva Autónoma
 
 ## 🎯 Visión General
 
-TEOS v2 transforma un sistema de telemetría de minería reactivo en una **arquitectura de IA autónoma de nivel profesional**, capaz de:
+T3OS v2 transforma un sistema de telemetría de minería reactivo en una **arquitectura de IA autónoma de nivel profesional**, capaz de:
 - Descubrir leyes físicas reales a partir de datos empíricos
 - Razonar iterativamente antes de tomar decisiones
 - Detectar anomalías antes de que ocurran fallos críticos
@@ -148,7 +148,7 @@ El evolucionador (`tools/mlp_evolver.py`) ahora ejecuta un ciclo cognitivo en ca
 **Filosofía**: "Si algo falla, el sistema nunca se detiene".
 
 **Implementación**:
-- Todos los módulos de TEOS v2 están envueltos en `try/except`
+- Todos los módulos de T3OS v2 están envueltos en `try/except`
 - Si Inkling 2 falla, `ai_bridge.py` cae silenciosamente a la lógica original de `diff_pct`
 - Si Feynman falla, el evolucionador continúa con el entrenamiento normal del MLP
 - Si Riemann falla, se registra el error pero no bloquea el ciclo
@@ -161,7 +161,7 @@ El evolucionador (`tools/mlp_evolver.py`) ahora ejecuta un ciclo cognitivo en ca
 
 ### Diagrama de Flujo
 ┌─────────────────────────────────────────────────────────────┐
-│ TEOS v2 ARQUITECTURA │
+│ T3OS v2 ARQUITECTURA │
 └─────────────────────────────────────────────────────────────┘
 │
 ┌─────────────────────┼─────────────────────┐
@@ -423,5 +423,5 @@ Leonhard Euler: Por las series de Fourier que hacen posible el análisis espectr
 James Clerk Maxwell: Por las ecuaciones que gobiernan la termodinámica
 Thinking Machines Lab: Por la arquitectura Inkling 2 que inspira nuestro razonamiento en bucle
 Comunidad Colibrí: Por demostrar que es posible ejecutar IA avanzada en hardware limitado
-TEOS Neurona Nexus v2: Donde la minería encuentra la cognición. 🧠⚡
+T3OS v2: Donde la minería encuentra la cognición. 🧠⚡
 Última actualización: Diciembre 2026

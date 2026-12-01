@@ -1,4 +1,11 @@
-# TEOS Neurona Nexus 🧠⚡
+# T3OS 🧠⚡
+
+
+<p align="center">
+  <img src="docs/assets/t3os_logo_hero.jpg" alt="T3OS Logo" width="400"/>
+</p>
+
+<p align="center"><em>T3OS — pronunciado "TEOS"</em></p>
 
 **Autonomous AI telemetry, predictive analytics, and cryptographic auditing for open-source Bitcoin mining.**
 
@@ -7,7 +14,7 @@
 [![Status: Production](https://img.shields.io/badge/status-production--ready-brightgreen)]()
 [![Crypto: Audited](https://img.shields.io/badge/crypto-Merkle%20%2B%20ECDSA-orange)]()
 
-TEOS is a self-hosted, lightweight AI layer designed for individual Bitcoin miners (specifically tested on the **Bitaxe Gamma 602**). Running on consumer hardware (even 4GB of RAM), it transforms a standard miner into a self-healing, predictive, and cryptographically audited node.
+T3OS is a self-hosted, lightweight AI layer designed for individual Bitcoin miners (specifically tested on the **Bitaxe Gamma 602**). Running on consumer hardware (even 4GB of RAM), it transforms a standard miner into a self-healing, predictive, and cryptographically audited node.
 
 ---
 
@@ -38,7 +45,7 @@ The system is built around a centralized `Scheduler` that orchestrates everythin
 
 ## 🚀 Quick Start
 
-TEOS is designed to be deployed in minutes.
+T3OS is designed to be deployed in minutes.
 
 ```bash
 # 1. Clone the repository
