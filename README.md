@@ -74,8 +74,8 @@ T3OS is designed to be deployed in minutes.
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/B3T7O/teos-neurona-nexus.git
-cd teos-neurona-nexus
+git clone https://github.com/B3T7O/T3OS.git
+cd T3OS
 
 # 2. Run the automated installer
 bash install.sh
