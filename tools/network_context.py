@@ -131,6 +131,15 @@ def main():
         }
     }
 
+        # 🧠 DESPERTAR: Predicción de Congestión y Riesgo
+    mempool_bytes = result.get('mempool', {}).get('size_mb', 0) * 1e6
+    fees_dict = result.get('fees', {})
+    fast_fee = fees_dict.get('fastest', 0)
+    risk_score = min(1.0, (mempool_bytes / (100 * 1024 * 1024)) * 0.7 + (fast_fee / 50) * 0.3)
+    result['congestion_trend'] = 'rising' if risk_score > 0.6 else ('falling' if risk_score < 0.3 else 'stable')
+    result['predictive_risk'] = round(risk_score, 3)
+    print(f"🔮 [PREDICCIÓN RED] Tendencia: {result['congestion_trend'].upper()} | Riesgo: {result['predictive_risk']}")
+
     with OUTPUT.open("w", encoding="utf-8") as f:
         json.dump(result, f, indent=2)
 

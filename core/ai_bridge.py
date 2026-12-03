@@ -83,6 +83,67 @@ def get_last_change_time():
     return None
 
 def main():
+    global MAX_CHANGE, MIN_CONFIDENCE
+    
+    # 🧠 MEMORIA Y ADAPTACIÓN (Se ejecuta SIEMPRE al inicio)
+    gym_log = ROOT / "gym" / "data" / "ultimate_nutrition.jsonl"
+    bridge_log = ROOT / "data" / "processed" / "bridge_decisions.jsonl"
+    
+    recent_errors = []
+    if gym_log.exists():
+        with gym_log.open("r") as f:
+            lines = f.readlines()[-10:]
+            for line in lines:
+                try:
+                    d = json.loads(line)
+                    recent_errors.append(d.get("target_error", 0))
+                except: pass
+    
+    avg_recent_error = sum(recent_errors) / len(recent_errors) if recent_errors else 0.0
+    
+    if avg_recent_error < 0.5:
+        dynamic_max_change = min(10, MAX_CHANGE + 1)
+        dynamic_min_confidence = max(1.0, MIN_CONFIDENCE - 0.5)
+        bridge_mood = "AGRESIVO (Sistema estable)"
+    elif avg_recent_error > 1.0:
+        dynamic_max_change = max(2, MAX_CHANGE - 1)
+        dynamic_min_confidence = min(5.0, MIN_CONFIDENCE + 1.0)
+        bridge_mood = "CONSERVADOR (Error reciente detectado)"
+    else:
+        dynamic_max_change = MAX_CHANGE
+        dynamic_min_confidence = MIN_CONFIDENCE
+        bridge_mood = "ESTÁNDAR"
+    
+    # Guardar en diario de memoria (siempre)
+    try:
+        state = get_current_state()
+        curr_freq = state.get("actualFrequency", 580)
+        curr_temp = state.get("temp", 0)
+        curr_err = state.get("errorPercentage", 0)
+    except:
+        curr_freq, curr_temp, curr_err = 580, 0, 0
+    
+    decision_log = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "current_freq": curr_freq,
+        "temp": curr_temp,
+        "error": curr_err,
+        "avg_recent_error": round(avg_recent_error, 3),
+        "dynamic_max_change": dynamic_max_change,
+        "dynamic_min_confidence": round(dynamic_min_confidence, 2),
+        "mood": bridge_mood
+    }
+    bridge_log.parent.mkdir(parents=True, exist_ok=True)
+    with bridge_log.open("a") as f:
+        f.write(json.dumps(decision_log) + "\n")
+    
+    print(f"🧠 [AI BRIDGE] Humor: {bridge_mood} | Error Promedio: {avg_recent_error:.2f}% | Cambio Máx: {dynamic_max_change} MHz")
+    
+    # Actualizar los límites para este ciclo
+    MAX_CHANGE = dynamic_max_change
+    MIN_CONFIDENCE = dynamic_min_confidence
+    # --- FIN DE INYECCIÓN ---
+
     # Verificar Cooldown (15 minutos)
     last_change = get_last_change_time()
     if last_change:
