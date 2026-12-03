@@ -1,0 +1,1 @@
+{"timestamp": "2026-12-03T00:34:15Z", "fisica": {"temp": 51.875, "vrTemp": 64, "voltage": 1103, "cv_dominios": 9.68, "maxwell_energia": 1190.0217}, "matematicas": {"euler_coprimo": false, "riemann_dist": 0.0}, "cripto": {"segwit_ok": 0, "taproot_ok": 0, "merkle_score": 0}, "red_y_logica": {"block_height": 0, "mempool_size": 0, "rete_decision": "none"}, "target_error": 2.1359282}

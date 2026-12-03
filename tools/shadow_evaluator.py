@@ -40,6 +40,7 @@ def predict_v4(model, window):
         Z2 = A1 @ W2 + b2
         return float(1 / (1 + np.exp(-np.clip(Z2, -500, 500)))[0])
     except Exception as e:
+        print(f"ERROR PREDICT V4: {e}", flush=True)
         return 0.0
 
 
@@ -67,7 +68,7 @@ def main():
                 d = json.loads(r.read())
             
             # 2. Preparar frame actual
-            frame = [float(d.get(f, 0)) for f in FEATURES]
+            frame = [float(d.get(f, 0) or 0.0) for f in FEATURES] # Evitar None
             history.append(frame)
             if len(history) > 5:
                 history.pop(0)
