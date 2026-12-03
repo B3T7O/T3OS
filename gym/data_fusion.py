@@ -39,9 +39,11 @@ def load_json(path):
 
 def load_last_jsonl(path, n=1):
     try:
-        with open(path, "r") as f:
-            lines = f.readlines()
-            return [json.loads(l) for l in lines[-n:]]
+        # MODO COLIBRÍ: Lectura segura con tail para no saturar RAM
+        import subprocess
+        result = subprocess.run(['tail', '-n', str(n), str(path)], capture_output=True, text=True)
+        lines = [line.strip() for line in result.stdout.split('\n') if line.strip()]
+        return [json.loads(l) for l in lines]
     except: return []
 
 def main():
