@@ -40,14 +40,16 @@ def extract_features(sample):
     return np.array(values, dtype=np.float32)
 
 def load_samples():
-    """Carga todas las muestras del gimnasio."""
+    """Carga SOLO las últimas 50 muestras (Modo Ultra-Ligero para 4GB RAM)."""
     if not GYM_LOG.exists():
         return []
     samples = []
     with GYM_LOG.open("r") as f:
-        for line in f:
+        lines = f.readlines()
+        # Solo tomamos las últimas 50 para no saturar la RAM
+        for line in lines[-50:]:
             try:
-                samples.append(json.loads(line))
+                samples.append(json.loads(line.strip()))
             except:
                 pass
     return samples

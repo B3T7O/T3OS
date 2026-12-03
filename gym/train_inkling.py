@@ -104,7 +104,34 @@ def main():
     print(f"📊 Muestras disponibles: {len(X)}")
     print(f"🎯 Tasa de peligro histórica: {Y.mean()*100:.1f}% (Target > 1% error)")
     
-    W1, b1, W2, b2, W_loop, m, s, accuracy = train_looped_mlp(X, Y)
+        # 🧠 PROFUNDIDAD DINÁMICA (Modo Colibrí vs Modo Búho)
+    avg_recent_error = 0.0
+    try:
+        import subprocess, json
+        # MODO COLIBRÍ: Leer solo las últimas 20 líneas con 'tail' (RAM ~0 MB)
+        result = subprocess.run(['tail', '-n', '20', 'gym/data/ultimate_nutrition.jsonl'], capture_output=True, text=True)
+        lines = [line.strip() for line in result.stdout.split('\n') if line.strip()]
+        if lines:
+            recent = [json.loads(l) for l in lines]
+            errors = [float(r.get("target_error", 0)) for r in recent]
+            avg_recent_error = sum(errors) / len(errors) if errors else 0.0
+    except Exception:
+        pass
+
+    # Decidir profundidad según el estado del sistema
+    if avg_recent_error < 0.5:
+        dynamic_loops = 1
+        depth_mode = "COLIBRÍ (1 loop)"
+    elif avg_recent_error > 1.0:
+        dynamic_loops = 5
+        depth_mode = "BÚHO (5 loops)"
+    else:
+        dynamic_loops = 3
+        depth_mode = "ESTÁNDAR (3 loops)"
+    
+    print(f"🧠 Profundidad de razonamiento: {depth_mode} | Error promedio: {avg_recent_error:.2f}%")
+    
+    W1, b1, W2, b2, W_loop, m, s, accuracy = train_looped_mlp(X, Y, loops=dynamic_loops)
     
     model_data = {
         "version": "inkling_looped_v2_learnable",
