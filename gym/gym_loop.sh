@@ -1,22 +1,25 @@
 #!/bin/bash
-echo "🏋️‍♂️ SISTEMA NERVIOSO T3OS 24/7: Gemelo + Evolver + Shadow + Network + Crypto"
+echo "🏋️‍♂️ SISTEMA NERVIOSO T3OS 24/7 (Corregido)"
 while true; do
-    # 1. Network Context: Predice congestión y riesgo de la red
+    # 1. Network Context
     python3 tools/network_context.py >> gym/data/gym_network.log 2>&1
     
-    # 2. Crypto Audit: Valida SegWit/Taproot reales
+    # 2. Crypto Audit
     python3 tools/crypto_audit_taproot.py >> gym/data/gym_crypto.log 2>&1
     
-    # 3. El gemelo come (fusiona TODO: física, mates, cripto, red)
+    # 3. Data Fusion (El Gemelo come)
     python3 gym/data_fusion.py >> gym/data/gym_feed.log 2>&1
     
-    # 4. El gemelo entrena con los datos acumulados
+    # 4. Train Inkling (El Gemelo entrena)
     python3 gym/train_inkling.py >> gym/data/gym_train.log 2>&1
     
-    # 5. El evolver intenta mejorar el modelo MLP base
-    python3 tools/mlp_evolver.py >> gym/data/gym_evolve.log 2>&1
+    # 5. MLP Evolver (¡EN SEGUNDO PLANO para no bloquear el ciclo!)
+    python3 tools/mlp_evolver.py >> gym/data/gym_evolve.log 2>&1 &
     
-    # 6. Shadow Evaluator se recalibra con datos frescos
+    # 6. Meta-Aprendizaje
+    python3 gym/error_pattern_detector.py >> gym/data/gym_patterns.log 2>&1
+    
+    # 7. Shadow Retrain
     python3 -c "
 import json, numpy as np
 from pathlib import Path
@@ -50,9 +53,9 @@ try:
     model_file.write_text(json.dumps(model, indent=2))
 except Exception: pass
 " >> gym/data/gym_shadow_retrain.log 2>&1
-
-    # 7. Registro de progreso
-    echo "[$(date '+%H:%M:%S')] Ciclo completo. Muestras: $(wc -l < gym/data/ultimate_nutrition.jsonl)" >> gym/data/gym_progress.log
+    
+    # 8. Progreso
+    echo "[$(date '+%H:%M:%S')] Ciclo OK. Muestras: $(wc -l < gym/data/ultimate_nutrition.jsonl)" >> gym/data/gym_progress.log
     
     sleep 300
 done
