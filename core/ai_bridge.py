@@ -101,10 +101,22 @@ def main():
     
     avg_recent_error = sum(recent_errors) / len(recent_errors) if recent_errors else 0.0
     
+    # 📈 EFICIENCIA: Leer la última muestra del gimnasio (Lectura robusta)
+    efficiency_score = 0.0
+    if gym_log.exists():
+        try:
+            with gym_log.open("r") as f:
+                lines = [line.strip() for line in f.readlines() if line.strip()]
+                if lines:
+                    latest = json.loads(lines[-1])
+                    efficiency_score = float(latest.get("fisica", {}).get("efficiency_score", 0.0))
+        except Exception:
+            efficiency_score = 0.0  # Fallback seguro
+    
     if avg_recent_error < 0.5:
         dynamic_max_change = min(10, MAX_CHANGE + 1)
         dynamic_min_confidence = max(1.0, MIN_CONFIDENCE - 0.5)
-        bridge_mood = "AGRESIVO (Sistema estable)"
+        bridge_mood = "AGRESIVO (Sistema estable + Eficiente)" if efficiency_score > 50 else "AGRESIVO (Sistema estable)"
     elif avg_recent_error > 1.0:
         dynamic_max_change = max(2, MAX_CHANGE - 1)
         dynamic_min_confidence = min(5.0, MIN_CONFIDENCE + 1.0)
@@ -131,13 +143,14 @@ def main():
         "avg_recent_error": round(avg_recent_error, 3),
         "dynamic_max_change": dynamic_max_change,
         "dynamic_min_confidence": round(dynamic_min_confidence, 2),
-        "mood": bridge_mood
+        "mood": bridge_mood,
+        "efficiency_score": round(efficiency_score, 4)
     }
     bridge_log.parent.mkdir(parents=True, exist_ok=True)
     with bridge_log.open("a") as f:
         f.write(json.dumps(decision_log) + "\n")
     
-    print(f"🧠 [AI BRIDGE] Humor: {bridge_mood} | Error Promedio: {avg_recent_error:.2f}% | Cambio Máx: {dynamic_max_change} MHz")
+    print(f"🧠 [AI BRIDGE] Humor: {bridge_mood} | Error: {avg_recent_error:.2f}% | Eficiencia: {efficiency_score:.2f} GH/W | Cambio Máx: {dynamic_max_change} MHz")
     
     # Actualizar los límites para este ciclo
     MAX_CHANGE = dynamic_max_change

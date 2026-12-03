@@ -7,6 +7,12 @@ while true; do
     # 2. Crypto Audit
     python3 tools/crypto_audit_taproot.py >> gym/data/gym_crypto.log 2>&1
     
+    # 2.5 Rete Engine: Evalúa reglas lógicas del hardware
+    python3 core/rete_engine.py >> gym/data/gym_rete.log 2>&1
+    
+    # 2.6 Latency Sniper: Mide latencia de red (predictor de shares huérfanos)
+    python3 tools/latency_sniper.py >> gym/data/gym_latency.log 2>&1
+    
     # 3. Data Fusion (El Gemelo come)
     python3 gym/data_fusion.py >> gym/data/gym_feed.log 2>&1
     
@@ -18,6 +24,9 @@ while true; do
     
     # 6. Meta-Aprendizaje
     python3 gym/error_pattern_detector.py >> gym/data/gym_patterns.log 2>&1
+    
+    # 7. 🛡️ DETECTOR DE ANOMALÍAS DÍA CERO (Autoencoder)
+    python3 gym/anomaly_autoencoder.py >> gym/data/gym_anomaly.log 2>&1
     
     # 7. Shadow Retrain
     python3 -c "
