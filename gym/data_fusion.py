@@ -53,6 +53,12 @@ def main():
     rete = load_last_jsonl(RAW_DATA / "rete_decisions.jsonl", n=1)
     rete_val = rete[0] if rete else {}
     
+    # 🔌 INTEGRACIÓN REAL: Latency Sniper
+    latency_data = load_last_jsonl(RAW_DATA / "latency_sniper_rt.jsonl", n=1)
+    latency_info = latency_data[0] if latency_data else {}
+    latency_ms = latency_info.get("latency_ms") or latency_info.get("rtt") or latency_info.get("ping") or 0
+
+    
     # 🔌 INTEGRACIÓN REAL: Meta-Learner y Nonces
     meta_learner_data = load_last_jsonl(RAW_DATA / "meta_learner_recommendations.jsonl", n=1)
     meta_val = meta_learner_data[0] if meta_learner_data else {}
@@ -77,6 +83,11 @@ def main():
         cv_domains = round((stdev_d / mean_d) * 100, 2)
 
     maxwell_energy = round((bitaxe["voltage"]**2) / max(1, bitaxe["power"] * bitaxe["temp"]), 4)
+    
+    # 📈 EFICIENCIA (Profitabilidad): GH/s por Watt
+    hashrate_ghs = bitaxe.get("hashrate_10m", 0) or bitaxe.get("freq", 590) * 2.1  # Estimación si no disponible
+    power_w = bitaxe.get("power", 20)
+    efficiency_score = round(hashrate_ghs / max(1, power_w), 4) if power_w > 0 else 0.0
 
     # 🧠 MATEMÁTICAS REALES (Blindado contra hexadecimales '08599F40' y formatos mixtos)
     nonce_int = block_height  # fallback por defecto
@@ -122,7 +133,8 @@ def main():
             "vrTemp": bitaxe["vrTemp"],
             "voltage": bitaxe["voltage"],
             "cv_dominios": cv_domains,
-            "maxwell_energia": maxwell_energy
+            "maxwell_energia": maxwell_energy,
+            "efficiency_score": efficiency_score
         },
         "matematicas": {
             "euler_coprimo": euler_coprimo,
@@ -142,7 +154,9 @@ def main():
         "red_y_logica": {
             "block_height": block_height,
             "mempool_size": mempool_size,
-            "rete_decision": rete_val.get("decision", "none") if isinstance(rete_val, dict) else "none"
+            "latency_ms": latency_ms,
+            "rete_decision": (rete_val.get("rule") or "none") if isinstance(rete_val, dict) else "none",
+            "rete_action": (rete_val.get("action", {}).get("type") or "none") if isinstance(rete_val, dict) and isinstance(rete_val.get("action"), dict) else "none"
         },
         "target_error": bitaxe["error"]
     }
@@ -152,11 +166,11 @@ def main():
         f.write(json.dumps(comida) + "\n")
 
     print(f"✅ Plato servido. Datos fusionados guardados en {OUT.name}")
-    print(f"   📊 Física: Temp {comida['fisica']['temp']}°C | Maxwell {comida['fisica']['maxwell_energia']}")
+    print(f"   📊 Física: Temp {comida['fisica']['temp']}°C | Maxwell {comida['fisica']['maxwell_energia']} | Eficiencia: {comida['fisica']['efficiency_score']} GH/W")
     print(f"   🧮 Mates REALES: Nonce {comida['matematicas']['nonce_real']} | Euler {euler_coprimo} | Riemann {riemann_dist}")
     print(f"   📈 Meta-Learner: APE {meta_ape:.4f} | Ref 1h {meta_ref_1h:.4f} | Método: {comida["meta_learner"]["metodo_ganador"]}")
     print(f"   🔐 Cripto: Merkle Score {comida['cripto']['merkle_score']} | Taproot {comida['cripto']['taproot_ok']} txs")
-    print(f"   🕸️ Red: Bloque #{comida['red_y_logica']['block_height']} | Rete: {comida['red_y_logica']['rete_decision']}")
+    print(f"   🕸️ Red: Bloque #{comida['red_y_logica']['block_height']} | Rete: {comida['red_y_logica']['rete_decision']} | Latencia: {comida['red_y_logica']['latency_ms']} ms")
 
 if __name__ == "__main__":
     main()
