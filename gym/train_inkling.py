@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-EXP-077: ENTRENADOR INKLING (Gimnasio)
-Entrena un micro-modelo usando las features fusionadas (Maxwell, Euler, Riemann, CV).
-Filosofía Inkling: Red con bucle de razonamiento (Looped MLP).
+EXP-077: ENTRENADOR INKLING (Gimnasio) - VERSIÓN OPTIMIZADA
+Entrena un micro-modelo usando las features fusionadas.
+Mejora: La matriz del bucle (W_loop) ahora es aprendible, no aleatoria.
 """
 import json
 import numpy as np
@@ -23,23 +23,19 @@ def cargar_datos():
                 mat = d.get("matematicas", {})
                 crip = d.get("cripto", {})
                 
-                # Vector de features fusionadas
                 features = [
                     float(fis.get("temp", 0)),
                     float(fis.get("vrTemp", 0)),
                     float(fis.get("voltage", 0)),
                     float(fis.get("cv_dominios", 0)),
                     float(fis.get("maxwell_energia", 0)),
-                    float(mat.get("euler_coprimo", 0)),
+                    float(mat.get("euler_coprimo", 0)), # Booleano se convierte en 1.0 o 0.0 (Correcto)
                     float(mat.get("riemann_dist", 0)),
                     float(crip.get("segwit_ok", 0)),
                     float(crip.get("taproot_ok", 0)),
                     float(crip.get("merkle_score", 0))
                 ]
-                
-                # Target: 1 si el error es mayor a 1.0%, 0 si es bajo
                 target = 1.0 if d.get("target_error", 0) > 1.0 else 0.0
-                
                 X.append(features)
                 Y.append(target)
             except Exception:
@@ -47,11 +43,9 @@ def cargar_datos():
     return np.array(X), np.array(Y)
 
 def train_looped_mlp(X, Y, hidden=8, loops=3, epochs=500, lr=0.01):
-    """Entrena un MLP con bucle (Inkling style)."""
     n, d = X.shape
     np.random.seed(42)
     
-    # Normalización
     m, s = X.mean(axis=0), X.std(axis=0)
     s[s < 1e-8] = 1.0
     X_norm = (X - m) / s
@@ -60,23 +54,23 @@ def train_looped_mlp(X, Y, hidden=8, loops=3, epochs=500, lr=0.01):
     b1 = np.zeros(hidden)
     W2 = np.random.randn(hidden, 1) * 0.1
     b2 = np.zeros(1)
+    
+    # MEJORA: W_loop ahora es un parámetro que se inicializa una vez y se actualiza
+    W_loop = np.random.randn(hidden, hidden) * 0.05 
 
-    for _ in range(epochs):
+    for epoch in range(epochs):
         Z1 = X_norm @ W1 + b1
         A1 = np.maximum(0, Z1)
         
-        # --- BUCLE INKLING ---
-        # En lugar de solo una pasada, el pensamiento se repite 'loops' veces
-        # (Para no explotar, hacemos una suma residual simple)
         A1_looped = A1
         for _ in range(loops - 1):
-            Z_loop = A1_looped @ np.random.randn(hidden, hidden) * 0.05 # Matriz de bucle estática
-            A1_looped = np.maximum(0, A1_looped + Z_loop)
+            Z_loop = A1_looped @ W_loop
+            A1_looped = np.maximum(0, A1_looped + Z_loop) # Suma residual
         
         Z2 = A1_looped @ W2 + b2
         p = 1 / (1 + np.exp(-np.clip(Z2, -500, 500)))
         
-        # Backprop simplificado (solo para demostración del gimnasio)
+        # Backpropagation
         dZ2 = (p - Y.reshape(-1, 1)) / n
         dW2 = A1_looped.T @ dZ2
         db2 = dZ2.sum(axis=0)
@@ -86,39 +80,49 @@ def train_looped_mlp(X, Y, hidden=8, loops=3, epochs=500, lr=0.01):
         dW1 = X_norm.T @ dZ1
         db1 = dZ1.sum(axis=0)
         
+        # Gradiente aproximado para la matriz de bucle (aprende a razonar)
+        dW_loop = (A1.T @ (dA1 * (A1_looped > 0))) / n
+        
         W1 -= lr * dW1; b1 -= lr * db1
         W2 -= lr * dW2; b2 -= lr * db2
+        W_loop -= lr * dW_loop # Actualización clave
 
-    return W1, b1, W2, b2, m, s
+    # Calcular precisión final para saber si el gemelo aprendió
+    preds = (p > 0.5).astype(float)
+    accuracy = np.mean(preds.flatten() == Y)
+    
+    return W1, b1, W2, b2, W_loop, m, s, accuracy
 
 def main():
-    print("🧠 INICIANDO ENTRENAMIENTO INKLING...")
+    print("🧠 INICIANDO ENTRENAMIENTO INKLING (Gimnasio)...")
     X, Y = cargar_datos()
     
     if len(X) == 0:
-        print("❌ No hay datos en el gimnasio.")
+        print("❌ No hay datos en el gimnasio. Ejecuta data_fusion.py primero.")
         return
 
     print(f"📊 Muestras disponibles: {len(X)}")
-    print(f"🎯 Tasa de peligro: {Y.mean()*100:.1f}% (Target > 1% error)")
+    print(f"🎯 Tasa de peligro histórica: {Y.mean()*100:.1f}% (Target > 1% error)")
     
-    W1, b1, W2, b2, m, s = train_looped_mlp(X, Y)
+    W1, b1, W2, b2, W_loop, m, s, accuracy = train_looped_mlp(X, Y)
     
     model_data = {
-        "version": "inkling_looped_v1",
+        "version": "inkling_looped_v2_learnable",
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "samples_trained": len(X),
-        "architecture": "Looped MLP (3 loops)",
+        "train_accuracy": float(accuracy),
+        "architecture": "Looped MLP (3 loops, learnable W_loop)",
         "features": ["temp", "vrTemp", "voltage", "cv_dominios", "maxwell_energia", "euler_coprimo", "riemann_dist", "segwit_ok", "taproot_ok", "merkle_score"],
         "W1": W1.tolist(), "b1": b1.tolist(),
         "W2": W2.tolist(), "b2": b2.tolist(),
+        "W_loop": W_loop.tolist(), # Guardamos la matriz de razonamiento aprendida
         "scaler_mean": m.tolist(), "scaler_std": s.tolist()
     }
     
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(json.dumps(model_data, indent=2))
     print(f"✅ Experto Inkling guardado en: {OUT_FILE.name}")
-    print("   (Este modelo es solo para el gimnasio, NO reemplaza al AI Bridge aún).")
+    print(f"📈 Precisión de entrenamiento del Gemelo: {accuracy*100:.2f}%")
 
 if __name__ == "__main__":
     main()
