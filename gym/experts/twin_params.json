@@ -1,0 +1,9 @@
+{
+  "tau": 45.0,
+  "gain": 0.9,
+  "power_k": 0.015,
+  "sigma": 0.35,
+  "t_amb": 25.0,
+  "t_init": 25.0,
+  "nota": "PLACEHOLDER - ejecutar gym/twin/calibrate.py con logs reales (EXP-086.1)"
+}
