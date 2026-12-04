@@ -40,7 +40,7 @@ import signal
 import time
 from datetime import datetime, timezone
 
-T3OS_DIR = os.environ.get("T3OS_DIR") or os.path.expanduser("~/T3OS")
+T3OS_DIR = "/home/hp_lapto1234/T3OS"
 GYM_DIR = os.path.join(T3OS_DIR, "gym")
 STATE_DIR = os.path.join(GYM_DIR, "state")
 STATUS_PATH = os.path.join(STATE_DIR, "status.json")
@@ -79,6 +79,7 @@ def _load_mod(path, modname):
 
 _ecg_m = _load_mod(os.path.join(GYM_DIR, "ecg_bitcoin.py"), "t3os_ecg")
 _zc_m = _load_mod(os.path.join(GYM_DIR, "zero_counter.py"), "t3os_zero")
+_qcs_m = _load_mod(os.path.join(GYM_DIR, "quantum_chip_sim.py"), "t3os_qcs")
 
 class OnlineTwin(object):
     """Gemelo termico en linea: temp_next = c1*temp_prev + c2*f_mhz + c0.
@@ -310,6 +311,7 @@ RT = {
     "sources": [],
     "bot_files": [],
     "bot_files_ts": 0.0,
+    "quantum_risk": None,
 }
 
 _ou_m = None
@@ -512,6 +514,7 @@ def run_cycle(interval):
                   if RT["twin"] else None),
         },
         "errores_ciclo": errores or None,
+        "quantum_risk_score": RT["quantum_risk"],
     }
     merged = write_status(st)
     try:
@@ -524,6 +527,14 @@ def run_cycle(interval):
     if now - RT["bot_files_ts"] > 1800:
         RT["bot_files"] = bot_status_files()
         RT["bot_files_ts"] = now
+    # === EXP-088: Simulador de Chip Cuántico en el ciclo ===
+    if _qcs_m:
+        try:
+            _qcs_m.run_chip_suite()
+            RT["quantum_risk"] = _qcs_m.compute_quantum_risk_score()
+        except Exception as ex:
+            errores.append("qcs:" + repr(ex))
+
     z = zsum
     ecg_txt = "-"
     if RT["ecg_last"]:
