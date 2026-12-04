@@ -79,3 +79,5 @@ TEOS_DIAGNOSTICO.txt
 .venv/
 data/config/wallet.txt
 *.backup
+
+gym/state/
