@@ -81,3 +81,4 @@ data/config/wallet.txt
 *.backup
 
 gym/state/
+.venv_quantum/

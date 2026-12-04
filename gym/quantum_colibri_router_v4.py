@@ -232,6 +232,12 @@ class XMSS:
     L = L1 + L2
 
     def __init__(self, height=4, seed=None, state_path=None):
+        # === EXP-088: Reacción prospectiva al riesgo cuántico (Nash/Colibri) ===
+        q_risk = state.get('quantum_risk_score', 0.0) if isinstance(state, dict) else 0.0
+        if q_risk > 0.4:
+            # Equilibrio de Nash: ante amenaza cuántica, priorizar estabilidad sobre agresividad
+            state['strategy_override'] = 'defensive_pq_ready'
+            state['min_confidence'] = max(state.get('min_confidence', 0.8), 0.95)
         self.h = height
         self.seed = seed or os.urandom(32)
         self.pub_seed = hashlib.sha256(b"pub" + self.seed).digest()

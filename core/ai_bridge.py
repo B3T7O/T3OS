@@ -9,6 +9,13 @@ ROOT = Path(__file__).resolve().parent.parent
 import sys
 sys.path.insert(0, str(ROOT))
 from tools.teos_v2_integration import get_inkling2_decision
+
+# === EXP-088: Integración de Riesgo Cuántico ===
+try:
+    from gym.quantum_chip_sim import compute_quantum_risk_score
+    _HAS_QUANTUM_SIM = True
+except ImportError:
+    _HAS_QUANTUM_SIM = False
 PRED_PATH = ROOT / "data/processed/learning_predictions_v2.jsonl"
 LOG_PATH = ROOT / "data/processed/ai_bridge_log.jsonl"
 BITAXE_URL = "http://192.168.18.45/api/system/info"
@@ -80,6 +87,16 @@ def get_last_change_time():
             if ts:
                 return datetime.fromisoformat(ts)
         except: pass
+    # EXP-088: Inyección de riesgo cuántico en la decisión
+    try:
+        if '_HAS_QUANTUM_SIM' in globals() and _HAS_QUANTUM_SIM:
+            q_score = compute_quantum_risk_score()
+            # Busca el diccionario de salida (decision, state, result, etc.)
+            for _var in ['decision', 'state', 'result', 'response', 'payload', 'out']:
+                if _var in locals() and isinstance(locals()[_var], dict):
+                    locals()[_var]['quantum_risk_score'] = round(q_score, 4)
+    except Exception:
+        pass  # Fallo silencioso: prioridad CERO romper el bridge
     return None
 
 def main():
@@ -113,6 +130,22 @@ def main():
         except Exception:
             efficiency_score = 0.0  # Fallback seguro
     
+    # 🧠 FASE 2: Leer recomendación del Inkling
+    inkling_action = "NINGUNA"
+    inkling_confidence = "BAJA"
+    inkling_predicted_error = 0.0
+    rec_file = ROOT / "data/processed/inkling_recommendations.jsonl"
+    if rec_file.exists():
+        try:
+            with open(rec_file, "r") as f:
+                lines = [line.strip() for line in f.readlines() if line.strip()]
+                if lines:
+                    latest_rec = json.loads(lines[-1])
+                    inkling_action = latest_rec.get("action", "NINGUNA")
+                    inkling_confidence = latest_rec.get("confidence", "BAJA")
+                    inkling_predicted_error = latest_rec.get("predicted_error", 0.0)
+        except: pass
+    
     if avg_recent_error < 0.5:
         dynamic_max_change = min(10, MAX_CHANGE + 1)
         dynamic_min_confidence = max(1.0, MIN_CONFIDENCE - 0.5)
@@ -125,6 +158,12 @@ def main():
         dynamic_max_change = MAX_CHANGE
         dynamic_min_confidence = MIN_CONFIDENCE
         bridge_mood = "ESTÁNDAR"
+    # 🧠 FASE 2: El Bridge escucha al Inkling (ALTA o MEDIA confianza)
+    try:
+        if inkling_confidence in ["ALTA", "MEDIA"]:
+            bridge_mood = f"INTELIGENTE (Inkling: {inkling_action})"
+    except: pass
+
     
     # Guardar en diario de memoria (siempre)
     try:
