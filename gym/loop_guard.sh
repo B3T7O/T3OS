@@ -7,21 +7,21 @@ HB="$HOME/T3OS/gym/state/heartbeat"
 alive=0
 P=""
 if [ -f "$PIDF" ]; then
-  P="$(cat "$PIDF" 2>/dev/null)"
-  [ -n "$P" ] && kill -0 "$P" 2>/dev/null && alive=1
+    P="$(cat "$PIDF" 2>/dev/null)"
+    [ -n "$P" ] && kill -0 "$P" 2>/dev/null && alive=1
 fi
 AGE=999999
 if [ -f "$HB" ]; then
-  AGE=$(( $(date +%s) - $(stat -c %Y "$HB" 2>/dev/null || echo 0) ))
+    AGE=$(( $(date +%s) - $(stat -c %Y "$HB" 2>/dev/null || echo 0) ))
 fi
 if [ "$alive" = "1" ] && [ "$AGE" -gt 400 ]; then
-  echo "[$(date '+%F %T')] heartbeat viejo (${AGE}s) -> reinicio forzado de pid $P"
-  kill "$P" 2>/dev/null
-  sleep 2
-  kill -9 "$P" 2>/dev/null
-  alive=0
+    echo "[$(date '+%F %T')] heartbeat viejo (${AGE}s) -> reinicio forzado de pid $P"
+    kill "$P" 2>/dev/null
+    sleep 2
+    kill -9 "$P" 2>/dev/null
+    alive=0
 fi
 if [ "$alive" = "0" ]; then
-  echo "[$(date '+%F %T')] bucle no esta corriendo -> reviviendo"
-  nohup bash "$HOME/T3OS/gym/run_gym_loop.sh" >/dev/null 2>&1 &
+    echo "[$(date '+%F %T')] bucle no esta corriendo -> reviviendo"
+    nohup bash "$HOME/T3OS/gym/run_gym_loop.sh" >/dev/null 2>&1 &
 fi

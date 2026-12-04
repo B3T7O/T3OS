@@ -4,23 +4,19 @@
 T3OS - Bitcoin ECG: Monitor en Vivo del Epoch (1 epoch = 2016 bloques)
 ======================================================================
 Metricas que pide el informe del bot @T3OS:
-
-  - PROMEDIO EPOCH    : minutos promedio por bloque en este epoch
-  - CAMBIO ESTIMADO   : % de cambio de dificultad estimado al retarget
-  - BLOQUES RESTANTES : bloques que faltan para el ajuste de dificultad
-
+- PROMEDIO EPOCH    : minutos promedio por bloque en este epoch
+- CAMBIO ESTIMADO   : % de cambio de dificultad estimado al retarget
+- BLOQUES RESTANTES : bloques que faltan para el ajuste de dificultad
 Fuentes (en orden):
-  1) mempool.space /api/v1/difficulty-adjustment  (datos exactos del retarget)
-  2) blockchain.info /q/getblockcount             (solo altura -> estimado)
-  3) variable T3OS_HEIGHT_FILE (archivo con la altura que guarda el bot)
-  4) cache local gym/state/ecg_cache.json (ultima buena lectura, 5 min)
-
+1) mempool.space /api/v1/difficulty-adjustment  (datos exactos del retarget)
+2) blockchain.info /q/getblockcount             (solo altura -> estimado)
+3) variable T3OS_HEIGHT_FILE (archivo con la altura que guarda el bot)
+4) cache local gym/state/ecg_cache.json (ultima buena lectura, 5 min)
 Uso desde el gym (el gemelo aprende de esto):
-      pulse()      -> dict listo para status.json
-      featurize(p) -> vector [4] normalizado para el gemelo
-
+pulse()      -> dict listo para status.json
+featurize(p) -> vector [4] normalizado para el gemelo
 Uso desde el bot:
-  from gym.bot_sections import seccion_ecg
+from gym.bot_sections import seccion_ecg
 """
 import json
 import os
@@ -33,15 +29,12 @@ STATE_DIR = os.path.join(T3OS_DIR, "gym", "state")
 CACHE_PATH = os.path.join(STATE_DIR, "ecg_cache.json")
 EPOCH_LEN = 2016
 TARGET_MIN = 10.0
-
 _UA = {"User-Agent": "Mozilla/5.0 (compatible; T3OS-ECG/1.0)"}
-
 
 def _http_get(url, timeout=6.0):
     req = urllib.request.Request(url, headers=_UA)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode("utf-8", "replace").strip()
-
 
 def _parse_hms(s):
     """'00:09:45' -> 9.75 minutos."""
@@ -53,7 +46,6 @@ def _parse_hms(s):
         return h * 60.0 + m + sec / 60.0
     except Exception:
         return None
-
 
 def _load_cache(max_age_s):
     try:
@@ -69,7 +61,6 @@ def _load_cache(max_age_s):
         pass
     return None
 
-
 def _save_cache(pulse):
     try:
         os.makedirs(STATE_DIR, exist_ok=True)
@@ -79,7 +70,6 @@ def _save_cache(pulse):
         os.replace(tmp, CACHE_PATH)
     except Exception:
         pass
-
 
 def _from_height(h, fuente):
     off = h % EPOCH_LEN
@@ -93,7 +83,6 @@ def _from_height(h, fuente):
         "siguiente_retarget": (h // EPOCH_LEN + 1) * EPOCH_LEN,
         "fuente": fuente,
     }
-
 
 def _from_mempool():
     raw = _http_get("https://mempool.space/api/v1/difficulty-adjustment")
@@ -120,11 +109,9 @@ def _from_mempool():
         "fuente": "mempool.space",
     }
 
-
 def _from_blockchaininfo():
     h = int(float(_http_get("https://blockchain.info/q/getblockcount", timeout=6.0)))
     return _from_height(h, "blockchain.info(estimado)")
-
 
 def _from_local_height():
     hf = os.environ.get("T3OS_HEIGHT_FILE")
@@ -137,7 +124,6 @@ def _from_local_height():
     except Exception:
         pass
     return None
-
 
 def pulse(refresh_s=None, verbose=False):
     """Snapshot del ECG. Usa la cache si es reciente (default 300 s).
@@ -166,7 +152,6 @@ def pulse(refresh_s=None, verbose=False):
         return c
     return None
 
-
 def featurize(p):
     """Vector [4] normalizado para el gemelo:
     [progreso_epoch, desviacion del promedio, cambio estimado, bloques restantes]"""
@@ -182,7 +167,6 @@ def featurize(p):
         return np.array(feats, dtype=float)
     except Exception:
         return feats
-
 
 def eta_str(p):
     """Tiempo estimado hasta el retarget: restantes * promedio."""
