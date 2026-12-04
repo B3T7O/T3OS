@@ -27,6 +27,9 @@ while true; do
     
     # 7. 🛡️ DETECTOR DE ANOMALÍAS DÍA CERO (Autoencoder)
     python3 gym/anomaly_autoencoder.py >> gym/data/gym_anomaly.log 2>&1
+
+# 8. Quantum Colibri: autoverificacion de los experimentos cripto (1 vez cada 24 h)
+python3 gym/quantum_suite.py --min-interval 24 >> gym/data/gym_quantum.log 2>&1
     
     # 7. Shadow Retrain
     python3 -c "
