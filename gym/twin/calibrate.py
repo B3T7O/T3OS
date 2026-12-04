@@ -1,13 +1,13 @@
-"""EXP-086.1 (v2) · calibracion AR(1) del gemelo con el esquema REAL de T3OS.
+"""EXP-086.1 (v2.1) · calibracion AR(1) del gemelo con el esquema REAL de T3OS.
 
-Tu ultimate_nutrition.jsonl trae: fisica{temp, vrTemp, voltage(mV), ...},
-timestamp ISO ("2026-12-03T00:34:15Z"), y NO trae power ni frequency.
-Por eso este calibrador elige modo solo:
+Modos automaticos segun las llaves disponibles:
   A) hay 'power' (W)             -> T' = c0 + c1*T + c2*P  (gain equilibrio = c2/(1-c1))
   B) hay 'frequency' + 'voltage' -> P = k0*f*V^2, igual que A (el producto gain*k queda correcto)
-  C) sin potencia ni frecuencia  -> T' = c0 + c1*T: tau y sigma MEDIDOS,
-     equilibrio anclado a tu setpoint real; gain/power_k quedan aproximados
-     hasta el experimento Dirac (086.1).
+  C) sin potencia ni frecuencia  -> T' = c0 + c1*T: tau y sigma MEDIDOS (requiere
+     ventana estacionaria y dt < 2.5*tau), equilibrio anclado a tu setpoint real
+  D) ventana no identificable (tendencia, c1 fuera de rango, o tau fisicamente
+     implausible) -> solo se ancla el equilibrio a la temperatura operativa
+     reciente; tau/sigma/gain quedan PLACEHOLDER con la razon exacta documentada.
 
 Uso: python3 gym/twin/calibrate.py --file gym/data/ultimate_nutrition.jsonl
 """
@@ -202,30 +202,59 @@ def main():
             print(f"[calibrate] insuficiente: {len(xs)} pares consecutivos")
             return
         c1, c0 = fit
-        if not (0.0 < c1 < 1.0):
-            print(f"[calibrate] c1={c1:.4f} fuera de (0,1): no es un OU estable con estos datos")
-            return
-        tau = -dt / math.log(c1)
-        kappa = 1.0 / tau
-        s = residual_std([(c0 + c1 * x, y) for x, y in zip(xs, ys)])
-        sigma = sigma_from_resid(s, c1, kappa)
-        mu_now = c0 / (1.0 - c1)
         vs = [r[4] for r in rows if r[4] is not None]
         v_med = st.median(vs) if vs else 1450.0
-        P_ref = POWER_K0 * F_REF * (v_med / 1000.0) ** 2
-        t_amb = mu_now - GAIN0 * P_ref  # ancla: el gemelo reposa en TU temperatura real
-        out.update(
-            tau=round(tau, 2), gain=GAIN0, power_k=POWER_K0,
-            sigma=round(sigma, 4), t_amb=round(t_amb, 1), t_init=round(mu_now, 1),
-            modo="C_solo_tau", setpoint_ref={"MHz": F_REF, "mV": v_med},
-            mu_medido=round(mu_now, 1),
-            nota="sin power/frequency en los logs: tau+sigma+equilibrio MEDIDOS; "
-                 "gain/power_k aproximados; recalibrar tras Dirac 086.1 o con axeos_logs a 2s",
-        )
+
+        # sanidad fisica: un ASIC ventilado tiene tau en decenas de segundos.
+        # tau fuera de [3,600]s significa ventana no identificable (tendencia o dt inadecuado)
+        tau_ok = False
+        tau_est = None
+        if 0.0 < c1 < 1.0:
+            tau_est = -dt / math.log(c1)
+            tau_ok = 3.0 <= tau_est <= 600.0
+            if tau_ok and dt > 2.5 * tau_est:
+                print(f"[calibrate] AVISO: dt={dt}s grande frente a tau={tau_est:.0f}s -> tau poco confiable")
+
+        if not tau_ok:
+            # Modo D: OU no identificable en esta ventana (tendencia c1>=1, casi-integrada
+            # c1~1 con tau absurdo, o ruido dominante c1<=0) -> solo se ancla el equilibrio
+            cola = [r[1] for r in rows[-20:]]
+            mu_tail = st.median(cola)
+            s_tail = st.pstdev(cola) if len(cola) > 1 else 0.35
+            tau_ph = 45.0
+            sigma = s_tail * math.sqrt(2.0 / tau_ph)
+            P_ref = POWER_K0 * F_REF * (v_med / 1000.0) ** 2
+            t_amb = mu_tail - GAIN0 * P_ref
+            razon = (f"c1={c1:.3f}" if not (0.0 < c1 < 1.0) else f"tau={tau_est:.0f}s implausible")
+            out.update(
+                tau=tau_ph, gain=GAIN0, power_k=POWER_K0,
+                sigma=round(sigma, 4), t_amb=round(t_amb, 1), t_init=round(mu_tail, 1),
+                modo="D_tendencia", setpoint_ref={"MHz": F_REF, "mV": v_med},
+                mu_operativo=round(mu_tail, 1),
+                nota=f"ventana no identificable ({razon}, dt={dt}s): tau/sigma/gain PLACEHOLDER; "
+                     "solo mu_operativo medido. Ejecuta el Dirac (capture_step.py) para identificacion real",
+            )
+        else:
+            tau = tau_est
+            kappa = 1.0 / tau
+            s = residual_std([(c0 + c1 * x, y) for x, y in zip(xs, ys)])
+            sigma = sigma_from_resid(s, c1, kappa)
+            mu_now = c0 / (1.0 - c1)
+            P_ref = POWER_K0 * F_REF * (v_med / 1000.0) ** 2
+            t_amb = mu_now - GAIN0 * P_ref  # ancla: el gemelo reposa en TU temperatura real
+            out.update(
+                tau=round(tau, 2), gain=GAIN0, power_k=POWER_K0,
+                sigma=round(sigma, 4), t_amb=round(t_amb, 1), t_init=round(mu_now, 1),
+                modo="C_solo_tau", setpoint_ref={"MHz": F_REF, "mV": v_med},
+                mu_medido=round(mu_now, 1),
+                nota="sin power/frequency en los logs: tau+sigma+equilibrio MEDIDOS; "
+                     "gain/power_k aproximados; recalibrar tras Dirac 086.1 o con axeos_logs a 2s",
+            )
 
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(out, indent=2), encoding="utf-8")
-    extra = f"  equilibrio~{out['mu_medido']}C (setpoint {out['setpoint_ref']})" if "mu_medido" in out else ""
+    mu_key = "mu_medido" if "mu_medido" in out else ("mu_operativo" if "mu_operativo" in out else None)
+    extra = f"  equilibrio~{out[mu_key]}C (setpoint {out['setpoint_ref']})" if mu_key else ""
     print(f"[calibrate] OK -> {a.out}")
     print(f"  tau={out['tau']}s  gain={out['gain']} C/W  sigma={out['sigma']}  t_amb={out['t_amb']}C  pares={out['pares']}{extra}")
 

@@ -1,9 +1,18 @@
 {
+  "fuente": "gym/data/ultimate_nutrition.jsonl",
+  "dt_seg": 330.0,
+  "pares": 84,
   "tau": 45.0,
   "gain": 0.9,
   "power_k": 0.015,
-  "sigma": 0.35,
-  "t_amb": 25.0,
-  "t_init": 25.0,
-  "nota": "PLACEHOLDER - ejecutar gym/twin/calibrate.py con logs reales (EXP-086.1)"
+  "sigma": 0.4809,
+  "t_amb": 38.7,
+  "t_init": 48.2,
+  "modo": "D_tendencia",
+  "setpoint_ref": {
+    "MHz": 580,
+    "mV": 1103.0
+  },
+  "mu_operativo": 48.2,
+  "nota": "ventana no identificable (c1=1.026, dt=330.0s): tau/sigma/gain PLACEHOLDER; solo mu_operativo medido. Ejecuta el Dirac (capture_step.py) para identificacion real"
 }
