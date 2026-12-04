@@ -4,11 +4,10 @@
 T3OS - Diagnostico: por que el bot sigue mostrando "Bucle INACTIVO"?
 ====================================================================
 Comprueba, en orden:
-  1. Si el Bucle esta vivo (pid + heartbeat fresco).
-  2. El estado real que escribe el bucle (gym/state/status.json).
-  3. Los JSON del bot que el bucle ya actualiza en cada ciclo.
-  4. Las lineas del bot que deciden INACTIVO/ACTIVO y de donde sacan el dato.
-
+1. Si el Bucle esta vivo (pid + heartbeat fresco).
+2. El estado real que escribe el bucle (gym/state/status.json).
+3. Los JSON del bot que el bucle ya actualiza en cada ciclo.
+4. Las lineas del bot que deciden INACTIVO/ACTIVO y de donde sacan el dato.
 Uso:  python3 gym/diagnose_bot.py
 """
 import json
@@ -22,7 +21,6 @@ STATUS_PATH = os.path.join(STATE_DIR, "status.json")
 PID_PATH = os.path.join(STATE_DIR, "loop.pid")
 HB_PATH = os.path.join(STATE_DIR, "heartbeat")
 
-
 def _read(path):
     try:
         with open(path, encoding="utf-8", errors="replace") as f:
@@ -30,11 +28,8 @@ def _read(path):
     except Exception:
         return None
 
-
 def main():
     print("== T3OS diagnostico del Bucle ==")
-
-    # 1) vivo?
     vivo, pid = False, None
     try:
         pid = int(open(PID_PATH).read().strip())
@@ -52,8 +47,6 @@ def main():
     if not vivo:
         print("    -> arranca con:  nohup bash ~/T3OS/gym/run_gym_loop.sh >/dev/null 2>&1 &")
         print("       (y el guardian del cron lo revive cada 5 min)")
-
-    # 2) estado real
     st = _read(STATUS_PATH) or {}
     print("[2] status.json: bucle=%s muestras=%s precision=%s ceros(HW/T)=%s/%s" % (
         st.get("bucle"), st.get("muestras"), st.get("precision"),
@@ -63,8 +56,6 @@ def main():
         print("    ecg: bloque #%s | cambio %s%% | restantes %s (fuente: %s)" % (
             ecg.get("bloque"), ecg.get("cambio_estimado_pct"),
             ecg.get("bloques_restantes"), ecg.get("fuente")))
-
-    # 3) JSON del bot que se fusionan
     cands = []
     for dirpath, dirnames, filenames in os.walk(T3OS_DIR):
         dirnames[:] = [d for d in dirnames if d not in ("venv", ".git", "__pycache__", "node_modules", "logs", "state")]
@@ -86,8 +77,6 @@ def main():
         if "bucle_activo" in d:
             print("    %s -> bucle_activo=%s bucle=%s" % (
                 os.path.relpath(p, T3OS_DIR), d.get("bucle_activo"), d.get("bucle")))
-
-    # 4) lineas del bot que deciden INACTIVO
     bot = None
     best, score = None, 0
     for dirpath, dirnames, filenames in os.walk(T3OS_DIR):
@@ -121,7 +110,6 @@ def main():
         print("       anade la linea real 'Bucle: ACTIVO' al final del informe igualmente.")
     else:
         print("[4] no encontre el .py del bot (si vive fuera de ~/T3OS, pasame la ruta)")
-
 
 if __name__ == "__main__":
     main()

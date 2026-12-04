@@ -4,26 +4,21 @@
 T3OS - Contador de Ceros (0% de error)
 ======================================
 Cuenta CUANTAS VECES el sistema alcanza 0% de error. Dos tipos:
-
-  kind='hw'   : Error Rate del hardware (lectura real del minero / bot)
-  kind='twin' : error de validacion del gemelo (prediccion clavada)
-
+kind='hw'   : Error Rate del hardware (lectura real del minero / bot)
+kind='twin' : error de validacion del gemelo (prediccion clavada)
 Cero exacto  : error <= T3OS_ZERO_EPS (default 1e-9, o sea 0.000000%)
 Casi cero     : 0% < error < 0.01%  (se cuenta aparte)
-
 Senal de aprendizaje para el gemelo: cada cero se anexa con su contexto
 (frecuencia, voltaje, temperatura, bloque Bitcoin) a
-  gym/state/zero_reward.jsonl
+gym/state/zero_reward.jsonl
 asi el entrenamiento puede sembrar la busqueda con las configuraciones
 que produjeron 0% de error.
-
 Uso:
-  from gym.zero_counter import get_counter
-  zc = get_counter()
-  zc.observe('hw', 0.0, context={'f_mhz': 580, 'v_mv': 1350, 'temp_c': 47.2})
-  zc.summary()   # dict para status.json
-  zc.line()      # linea para el informe del bot
-
+from gym.zero_counter import get_counter
+zc = get_counter()
+zc.observe('hw', 0.0, context={'f_mhz': 580, 'v_mv': 1350, 'temp_c': 47.2})
+zc.summary()   # dict para status.json
+zc.line()      # linea para el informe del bot
 Nota: export T3OS_ZERO_EPS=0.001 si quieres contar <0.001% como cero.
 """
 import json
@@ -34,13 +29,10 @@ T3OS_DIR = os.environ.get("T3OS_DIR") or os.path.expanduser("~/T3OS")
 STATE_DIR = os.path.join(T3OS_DIR, "gym", "state")
 DEFAULT_PATH = os.path.join(STATE_DIR, "zero_counter.json")
 REWARD_LOG = os.path.join(STATE_DIR, "zero_reward.jsonl")
-
 _SINGLE = None
-
 
 def _now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
-
 
 class ZeroCounter(object):
     def __init__(self, path=None, threshold=None):
@@ -63,7 +55,6 @@ class ZeroCounter(object):
         }
         self._load()
 
-    # -- persistencia -------------------------------------------------
     def _load(self):
         try:
             with open(self.path, encoding="utf-8") as f:
@@ -95,7 +86,6 @@ class ZeroCounter(object):
         except Exception:
             pass
 
-    # -- API ----------------------------------------------------------
     def observe(self, kind, error_pct, context=None):
         """Registra una medicion de error en %.
         Devuelve True si fue un CERO exacto (<= T3OS_ZERO_EPS)."""
@@ -153,7 +143,6 @@ class ZeroCounter(object):
         s = self.summary()
         return ("Ceros 0%% -> HW: %d | Gemelo: %d | Racha: %d (mejor %d)"
                 % (s["hw"], s["twin"], s["racha"], s["mejor_racha"]))
-
 
 def get_counter():
     """Singleton con la ruta por defecto."""

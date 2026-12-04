@@ -4,35 +4,32 @@
 T3OS - BUCLE DEL GIMNASIO (el "Bucle")
 ======================================
 Loop vivo que, cada ciclo (default 60 s):
-
-  1. Lee la ultima telemetria real del minero (jsonl/json autodetectado).
-     - Registra el Error Rate en el CONTADOR DE CEROS (0% exactos).
-     - Guarda la muestra normalizada en gym/state/samples_live.jsonl.
-  2. Entrena al gemelo EN LINEA (ridge recursivo con olvido):
-        temp_siguiente = c1*temp_previa + c2*f_mhz + c0
-     - Valida contra la lectura real siguiente -> precision % (EMA).
-     - Cada error de validacion tambien va al contador de ceros ('twin').
-     - Si existe gym/twin/thermal_ou.py, calcula p_overheat para el estado.
-  3. Consulta el ECG de Bitcoin (epoch de 2016 bloques):
-        PROMEDIO EPOCH / CAMBIO ESTIMADO / BLOQUES RESTANTES
-     - Guarda el vector ecg_feats para que el gemelo aprenda del
-       mundo Bitcoin (cada muestra se guarda con su vector ECG).
-  4. Escribe el estado para el bot @T3OS:
-     - gym/state/status.json (canonico)
-     - fusion NO destructiva en los JSON de estado que el bot ya lee
-     - heartbeat fresco en gym/state/heartbeat
-     -> el informe del bot pasa de "Bucle INACTIVO" a ACTIVO.
-
+1. Lee la ultima telemetria real del minero (jsonl/json autodetectado).
+   - Registra el Error Rate en el CONTADOR DE CEROS (0% exactos).
+   - Guarda la muestra normalizada en gym/state/samples_live.jsonl.
+2. Entrena al gemelo EN LINEA (ridge recursivo con olvido):
+   temp_siguiente = c1*temp_previa + c2*f_mhz + c0
+   - Valida contra la lectura real siguiente -> precision % (EMA).
+   - Cada error de validacion tambien va al contador de ceros ('twin').
+   - Si existe gym/twin/thermal_ou.py, calcula p_overheat para el estado.
+3. Consulta el ECG de Bitcoin (epoch de 2016 bloques):
+   PROMEDIO EPOCH / CAMBIO ESTIMADO / BLOQUES RESTANTES
+   - Guarda el vector ecg_feats para que el gemelo aprenda del
+     mundo Bitcoin (cada muestra se guarda con su vector ECG).
+4. Escribe el estado para el bot @T3OS:
+   - gym/state/status.json (canonico)
+   - fusion NO destructiva en los JSON de estado que el bot ya lee
+   - heartbeat fresco en gym/state/heartbeat
+   -> el informe del bot pasa de "Bucle INACTIVO" a ACTIVO.
 CLI:
-  python3 gym/loop_main.py --once         # un solo ciclo (prueba)
-  python3 gym/loop_main.py --interval 60  # bucle continuo
-
+python3 gym/loop_main.py --once         # un solo ciclo (prueba)
+python3 gym/loop_main.py --interval 60  # bucle continuo
 Variables de entorno:
-  T3OS_LOOP_INTERVAL   segundos entre ciclos (default 60)
-  T3OS_SAMPLES         rutas de datos separadas por ':'
-  T3OS_ZERO_EPS        umbral de "cero" (default 1e-9)
-  T3OS_ECG_REFRESH_S   cache del ECG (default 300)
-  T3OS_HEIGHT_FILE     archivo con la altura de bloque que escribe el bot
+T3OS_LOOP_INTERVAL   segundos entre ciclos (default 60)
+T3OS_SAMPLES         rutas de datos separadas por ':'
+T3OS_ZERO_EPS        umbral de "cero" (default 1e-9)
+T3OS_ECG_REFRESH_S   cache del ECG (default 300)
+T3OS_HEIGHT_FILE     archivo con la altura de bloque que escribe el bot
 """
 import argparse
 import glob
@@ -61,15 +58,12 @@ except Exception:
 
 ALIVE = True
 
-
 def _stop(sig, frm):
     global ALIVE
     ALIVE = False
 
-
 def _now_iso():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
-
 
 def _load_mod(path, modname):
     if not os.path.isfile(path):
@@ -83,25 +77,18 @@ def _load_mod(path, modname):
     except Exception:
         return None
 
-
 _ecg_m = _load_mod(os.path.join(GYM_DIR, "ecg_bitcoin.py"), "t3os_ecg")
 _zc_m = _load_mod(os.path.join(GYM_DIR, "zero_counter.py"), "t3os_zero")
-
-# ------------------------------------------------------------------ #
-#  Gemelo en linea (ridge recursivo con olvido)                       #
-# ------------------------------------------------------------------ #
-
 
 class OnlineTwin(object):
     """Gemelo termico en linea: temp_next = c1*temp_prev + c2*f_mhz + c0.
     Aprende en cada lectura nueva; da una precision en % real."""
-
     def __init__(self, lam=0.98):
         self.lam = lam
         self.n = 0
         if HAS_NP:
             self.P = np.eye(3) * 100.0
-            self.w = np.array([0.0, 0.0, 45.0])  # [c1, c2, c0]
+            self.w = np.array([0.0, 0.0, 45.0])
 
     def predict(self, temp_prev, f_mhz):
         if not HAS_NP:
@@ -124,14 +111,8 @@ class OnlineTwin(object):
             self.P = (self.P - np.outer(k, Px)) / self.lam
             if not (np.isfinite(self.w).all() and np.isfinite(self.P).all()):
                 self.__init__(self.lam)
-                return err
-            self.n += 1
+        self.n += 1
         return err
-
-
-# ------------------------------------------------------------------ #
-#  Descubrimiento de datos reales y de los JSON del bot               #
-# ------------------------------------------------------------------ #
 
 SRC_PATTERNS = [
     os.path.join(T3OS_DIR, "gym", "data", "*.jsonl"),
@@ -142,7 +123,6 @@ SRC_PATTERNS = [
 ]
 BOT_KEY_HINTS = ("muestras", "precision", "bucle", "gemelo", "gym", "t3os")
 NEW_KEY_PREFIXES = ("bucle", "loop", "zero", "ecg", "heartbeat", "estado", "pid", "ciclos")
-
 
 def find_sources():
     out = []
@@ -172,7 +152,6 @@ def find_sources():
             out.append(p)
     return out[:6]
 
-
 def last_record(path):
     try:
         if path.endswith(".json"):
@@ -189,16 +168,15 @@ def last_record(path):
             back = min(size, 65536)
             f.seek(size - back)
             chunk = f.read().decode("utf-8", "replace")
-        for line in reversed(chunk.strip().splitlines()):
-            if line.strip():
-                try:
-                    return json.loads(line)
-                except Exception:
-                    continue
+            for line in reversed(chunk.strip().splitlines()):
+                if line.strip():
+                    try:
+                        return json.loads(line)
+                    except Exception:
+                        continue
     except Exception:
         return None
     return None
-
 
 def _norm_map(d):
     out = {}
@@ -210,7 +188,6 @@ def _norm_map(d):
                 pass
     return out
 
-
 def _gg(srcs, keys):
     for s in srcs:
         m = _norm_map(s)
@@ -221,7 +198,6 @@ def _gg(srcs, keys):
                 except Exception:
                     pass
     return None
-
 
 def extract(rec):
     """Saca (error_pct, temp_c, vrm_c, f_mhz, v_mv, hashrate, ts) de un
@@ -265,7 +241,6 @@ def extract(rec):
         out["ts"] = float(ts)
     return out
 
-
 def _read_json(path):
     try:
         with open(path, encoding="utf-8", errors="replace") as f:
@@ -273,19 +248,14 @@ def _read_json(path):
     except Exception:
         return None
 
-
 def _is_our_file(fn):
-    """Solo excluye los archivos EXACTOS del bucle (no por substring,
-    para no dejar fuera p.ej. gym_status.json del bot)."""
     low = fn.lower()
     if low == "status.json":
         return True
     return low.startswith(("ecg_cache", "zero_counter", "samples_live",
                            "zero_reward", "last_seen"))
 
-
 def bot_status_files():
-    """JSON de estado que ya lee el bot (por claves conocidas)."""
     cands = []
     skip_dirs = {"venv", ".git", "__pycache__", "node_modules", "logs", "state"}
     for dirpath, dirnames, filenames in os.walk(T3OS_DIR):
@@ -309,13 +279,11 @@ def bot_status_files():
                 cands.append(p)
     return sorted(cands)[:6]
 
-
 def _atomic_json(path, obj):
     tmp = path + ".t3tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, indent=1)
     os.replace(tmp, path)
-
 
 def count_lines(p):
     try:
@@ -323,11 +291,6 @@ def count_lines(p):
             return sum(1 for _ in f)
     except Exception:
         return 0
-
-
-# ------------------------------------------------------------------ #
-#  Estado runtime del bucle                                          #
-# ------------------------------------------------------------------ #
 
 RT = {
     "ciclos": 0,
@@ -340,7 +303,7 @@ RT = {
     "last_fv": (None, None),
     "ecg_last": None,
     "feats_last": None,
-    "pending": None,          # (temp_prev, f_mhz) esperando la lectura siguiente
+    "pending": None,
     "last_seen": {},
     "twin": None,
     "zc": None,
@@ -351,13 +314,11 @@ RT = {
 
 _ou_m = None
 
-
 def _ou():
     global _ou_m
     if _ou_m is None:
         _ou_m = _load_mod(os.path.join(GYM_DIR, "twin", "thermal_ou.py"), "t3os_ou") or False
     return _ou_m or None
-
 
 def p_overheat_safe(f, v):
     m = _ou()
@@ -381,10 +342,7 @@ def p_overheat_safe(f, v):
     except Exception:
         return None
 
-
 def write_status(st):
-    """Escribe el estado canonico y lo fusiona (sin destruir) en los
-    JSON que el bot ya lee. Devuelve la lista de archivos actualizados."""
     os.makedirs(STATE_DIR, exist_ok=True)
     _atomic_json(STATUS_PATH, st)
     merged = []
@@ -395,7 +353,7 @@ def write_status(st):
         m = dict(old)
         for k, v in st.items():
             if v is None:
-                continue  # nunca pisar un dato real del bot con null
+                continue
             if k in old or k.startswith(NEW_KEY_PREFIXES):
                 m[k] = v
         if m != old:
@@ -406,7 +364,6 @@ def write_status(st):
                 pass
     return merged
 
-
 def init_runtime(interval):
     os.makedirs(STATE_DIR, exist_ok=True)
     os.makedirs(os.path.join(GYM_DIR, "logs"), exist_ok=True)
@@ -414,7 +371,6 @@ def init_runtime(interval):
     if _zc_m:
         RT["zc"] = _zc_m.get_counter()
     RT["sources"] = find_sources()
-    # muestras: no retroceder respecto a lo que ya mostraba el bot
     base = count_lines(SAMPLES_PATH)
     for p in [STATUS_PATH] + bot_status_files():
         d = _read_json(p)
@@ -432,12 +388,9 @@ def init_runtime(interval):
             pass
     RT["bot_files"] = bot_status_files()
     RT["bot_files_ts"] = time.time()
-    # evitar re-ingestar la ultima lectura al reiniciar el proceso
-    # (evita doble conteo de muestras y de ceros)
     ls = _read_json(LAST_SEEN_PATH)
     if isinstance(ls, dict):
         RT["last_seen"] = {str(k): v for k, v in ls.items()}
-
 
 def _save_last_seen():
     try:
@@ -447,13 +400,10 @@ def _save_last_seen():
     except Exception:
         pass
 
-
 def run_cycle(interval):
     RT["ciclos"] += 1
     now = time.time()
     errores = []
-
-    # --- 1) telemetria nueva ----------------------------------------
     new = None
     src_used = None
     for p in RT["sources"]:
@@ -472,8 +422,6 @@ def run_cycle(interval):
         break
     if src_used:
         RT["last_src"] = src_used
-
-    # --- 2) ECG de Bitcoin ------------------------------------------
     p_ecg = None
     if _ecg_m:
         try:
@@ -491,8 +439,6 @@ def run_cycle(interval):
             feats = None
     if feats:
         RT["feats_last"] = feats
-
-    # --- 3) ingesta + gemelo + contador de ceros --------------------
     err_hw_txt = None
     if new is not None:
         rec_out = {
@@ -509,8 +455,6 @@ def run_cycle(interval):
             RT["muestras"] += 1
         except Exception as ex:
             errores.append("sample:" + repr(ex))
-
-        # contador de ceros (hardware) -> señal de aprendizaje
         if RT["zc"] and new.get("error_pct") is not None:
             ctx = {
                 "f_mhz": new.get("f_mhz"), "v_mv": new.get("v_mv"),
@@ -522,8 +466,6 @@ def run_cycle(interval):
                 RT["zc"].observe("hw", new["error_pct"], context=ctx)
             except Exception as ex:
                 errores.append("zc_hw:" + repr(ex))
-
-        # gemelo: valida la prediccion pendiente contra la lectura real
         if RT["twin"] is not None and new.get("temp_c") is not None and new.get("f_mhz") is not None:
             pend = RT["pending"]
             if pend is not None:
@@ -545,9 +487,7 @@ def run_cycle(interval):
             RT["pending"] = (new["temp_c"], new["f_mhz"])
             RT["last_fv"] = (new.get("f_mhz"), new.get("v_mv"))
             RT["p_ov"] = p_overheat_safe(new.get("f_mhz"), new.get("v_mv"))
-        err_hw_txt = new.get("error_pct")
-
-    # --- 4) estado para el bot --------------------------------------
+            err_hw_txt = new.get("error_pct")
     zsum = RT["zc"].summary() if RT["zc"] else {}
     st = {
         "version": VERSION,
@@ -574,23 +514,16 @@ def run_cycle(interval):
         "errores_ciclo": errores or None,
     }
     merged = write_status(st)
-
-    # heartbeat
     try:
         with open(HB_PATH, "a"):
             pass
         os.utime(HB_PATH, None)
     except Exception:
         pass
-
     _save_last_seen()
-
-    # refrescar la lista de JSON del bot cada 30 min
     if now - RT["bot_files_ts"] > 1800:
         RT["bot_files"] = bot_status_files()
         RT["bot_files_ts"] = now
-
-    # --- log ---------------------------------------------------------
     z = zsum
     ecg_txt = "-"
     if RT["ecg_last"]:
@@ -603,7 +536,6 @@ def run_cycle(interval):
         _now_iso(), RT["ciclos"], "si" if new else "no", RT["muestras"], prec_txt,
         err_hw_txt, z.get("hw", 0), z.get("twin", 0),
         ecg_txt, ",".join(merged) if merged else "-"), flush=True)
-
 
 def main():
     global ALIVE
@@ -651,7 +583,6 @@ def main():
                 os.remove(PID_PATH)
             except Exception:
                 pass
-
 
 if __name__ == "__main__":
     main()

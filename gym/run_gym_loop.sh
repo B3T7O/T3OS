@@ -6,11 +6,11 @@ cd "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/.." || exit 1
 mkdir -p gym/logs gym/state
 PIDF="gym/state/loop.pid"
 if [ -f "$PIDF" ]; then
-  OPID="$(cat "$PIDF" 2>/dev/null)"
-  if [ -n "$OPID" ] && kill -0 "$OPID" 2>/dev/null; then
-    echo "Bucle ya activo (pid $OPID)"
-    exit 0
-  fi
+    OPID="$(cat "$PIDF" 2>/dev/null)"
+    if [ -n "$OPID" ] && kill -0 "$OPID" 2>/dev/null; then
+        echo "Bucle ya activo (pid $OPID)"
+        exit 0
+    fi
 fi
 PY="$PWD/venv/bin/python"
 [ -x "$PY" ] || PY="$(command -v python3)"
