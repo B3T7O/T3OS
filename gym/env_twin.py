@@ -18,7 +18,7 @@ from gym.twin.thermal_ou import ThermalOU
 BASE = Path(__file__).resolve().parent.parent
 
 # Limites duros — REEMPLAZAR por los de core/integrity_guard.py (una sola fuente)
-HARD = dict(T_MAX=70.0, V_MIN=1200, V_MAX=1500)
+HARD = dict(T_MAX=70.0, V_MIN=1000, V_MAX=1500)
 try:
     from core.bitaxe_control import MIN_FREQ, MAX_FREQ
     F_MIN, F_MAX = int(MIN_FREQ), int(MAX_FREQ)
@@ -34,7 +34,7 @@ class BitaxeTwinEnv:
         self.T_MAX = float(T_MAX if T_MAX is not None else HARD["T_MAX"])
         self.w_T = w_T
         self.action_grid = [
-            (f, v) for f in range(F_MIN, F_MAX + 1, 5) for v in (1400, 1450, 1500)
+            (f, v) for f in range(F_MIN, F_MAX + 1, 5) for v in (1000, 1100, 1200, 1300, 1400, 1500)
         ]
 
     def reset(self, t_init=None):
