@@ -1,18 +1,45 @@
-"""EXP-086.1 (v1 con datos que ya tienes): ajuste AR(1) del gemelo desde tus logs.
+"""EXP-086.1 (v2) · calibracion AR(1) del gemelo con el esquema REAL de T3OS.
 
-Regresion  T[k+1] = c0 + c1*T[k] + c2*P[k]   (P = potencia reportada en W)
-y reconstruccion: tau = -dt/ln(c1) · gain = c2 · t_amb = c0/(1-c1) · sigma de residuos.
-power_k se estima de la mediana de P/(f*V^2) si los logs traen frequency/voltage.
+Tu ultimate_nutrition.jsonl trae: fisica{temp, vrTemp, voltage(mV), ...},
+timestamp ISO ("2026-12-03T00:34:15Z"), y NO trae power ni frequency.
+Por eso este calibrador elige modo solo:
+  A) hay 'power' (W)             -> T' = c0 + c1*T + c2*P  (gain equilibrio = c2/(1-c1))
+  B) hay 'frequency' + 'voltage' -> P = k0*f*V^2, igual que A (el producto gain*k queda correcto)
+  C) sin potencia ni frecuencia  -> T' = c0 + c1*T: tau y sigma MEDIDOS,
+     equilibrio anclado a tu setpoint real; gain/power_k quedan aproximados
+     hasta el experimento Dirac (086.1).
 
-Uso:  python3 gym/twin/calibrate.py --file gym/data/ultimate_nutrition.jsonl
-Sin timestamps en los logs pasa --dt <cadencia_segundos>. Si no hay dt: NO ajusta
-(no interpola en silencio, mismo criterio del integrador 84.4).
+Uso: python3 gym/twin/calibrate.py --file gym/data/ultimate_nutrition.jsonl
 """
 import argparse
 import json
 import math
 import statistics as st
+from datetime import datetime, timezone
 from pathlib import Path
+
+GAIN0 = 0.9       # placeholder fisico hasta 086.1 (C/W)
+POWER_K0 = 0.015  # placeholder fisico hasta 086.1
+F_REF = 580       # MHz de referencia (punto dulce EXP-038) cuando no hay frequency
+
+
+def parse_ts(raw):
+    if raw is None:
+        return None
+    if isinstance(raw, (int, float)):
+        return float(raw)
+    s = str(raw).strip()
+    try:
+        return float(s)
+    except ValueError:
+        pass
+    try:
+        d = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=timezone.utc)
+        return d.timestamp()
+    except ValueError:
+        return None
 
 
 def read_rows(path):
@@ -28,32 +55,76 @@ def read_rows(path):
                 continue
             fis = d.get("fisica", d)
             try:
-                T = float(fis.get("temp"))
-                P = float(fis.get("power"))
-            except (TypeError, ValueError):
+                T = float(fis["temp"])
+            except (KeyError, TypeError, ValueError):
                 continue
-            if P <= 0 or T <= 0:
+            if T <= 0:
                 continue
-            f = v = ts = None
-            for key in ("frequency",):
-                try:
-                    f = float(fis[key])
-                except (TypeError, ValueError, KeyError):
-                    f = None
-            for key in ("voltage",):
-                try:
-                    v = float(fis[key])
-                except (TypeError, ValueError, KeyError):
-                    v = None
-            for key in ("ts", "timestamp", "t"):
-                raw = d.get(key, fis.get(key))
-                try:
-                    ts = float(raw)
-                    break
-                except (TypeError, ValueError):
-                    ts = None
+            P = f = v = None
+            try:
+                P = float(fis["power"])
+                if P <= 0:
+                    P = None
+            except (KeyError, TypeError, ValueError):
+                pass
+            try:
+                f = float(fis["frequency"])
+            except (KeyError, TypeError, ValueError):
+                pass
+            try:
+                v = float(fis["voltage"])
+            except (KeyError, TypeError, ValueError):
+                pass
+            ts = parse_ts(d.get("timestamp") or d.get("ts") or d.get("t"))
             rows.append((ts, T, P, f, v))
     return rows
+
+
+def median_dt(ts_all):
+    dts = sorted(b - a for a, b in zip(ts_all, ts_all[1:]) if b > a)
+    return dts[len(dts) // 2] if dts else None
+
+
+def ols_1d(xs, ys):
+    mx, my = st.mean(xs), st.mean(ys)
+    sxx = sum((x - mx) ** 2 for x in xs)
+    sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    if sxx < 1e-9:
+        return None
+    c1 = sxy / sxx
+    return c1, my - c1 * mx
+
+
+def ols_2d(xs, ps, ys):
+    mx, mp, my = st.mean(xs), st.mean(ps), st.mean(ys)
+    sTT = sum((x - mx) ** 2 for x in xs)
+    sPP = sum((p - mp) ** 2 for p in ps)
+    sTP = sum((x - mx) * (p - mp) for x, p in zip(xs, ps))
+    sTy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    sPy = sum((p - mp) * (y - my) for p, y in zip(ps, ys))
+    det = sTT * sPP - sTP * sTP
+    if abs(det) < 1e-9:
+        return None
+    c1 = (sTy * sPP - sPy * sTP) / det
+    c2 = (sPy * sTT - sTy * sTP) / det
+    return c1, c2, my - c1 * mx - c2 * mp
+
+
+def residual_std(preds_ys):
+    return st.pstdev([y - p for (p, y) in preds_ys]) if len(preds_ys) > 1 else 0.0
+
+
+def sigma_from_resid(s, c1, kappa):
+    return s * math.sqrt(2.0 * kappa) / math.sqrt(max(1e-9, 1.0 - c1 * c1))
+
+
+def pair_filter(rows, dt):
+    out = []
+    for r0, r1 in zip(rows, rows[1:]):
+        if r0[0] is not None and abs((r1[0] - r0[0]) - dt) > 0.25 * dt:
+            continue
+        out.append((r0, r1))
+    return out
 
 
 def main():
@@ -71,66 +142,92 @@ def main():
     ts_all = [r[0] for r in rows]
     dt = a.dt
     if dt is None and all(t is not None for t in ts_all):
-        dts = sorted(nxt - cur for cur, nxt in zip(ts_all, ts_all[1:]) if nxt > cur)
-        dt = dts[len(dts) // 2] if dts else None
+        dt = median_dt(ts_all)
     if not dt:
         print("[calibrate] sin timestamps ni --dt: NO ajusto (no interpolo en silencio)")
         return
 
-    # power_k: mediana de P/(f*V^2) con V en mV -> kV
-    ks = [P / (f * (v / 1000.0) ** 2) for (_, _, P, f, v) in rows if f and v and f > 0 and v > 0]
-    power_k = sorted(ks)[len(ks) // 2] if len(ks) >= 20 else 0.015
+    n_power = sum(1 for r in rows if r[2] is not None)
+    n_fv = sum(1 for r in rows if r[3] is not None and r[4] is not None)
+    modo = "A" if n_power >= 50 else ("B" if n_fv >= 50 else "C")
+    print(f"[calibrate] modo {modo} | power en {n_power} filas | freq+volt en {n_fv} | dt={dt}s | {len(rows)} filas")
 
-    # pares consecutivos con dt razonable (huecos -> segmenta, no interpola)
-    xs, ys = [], []
-    for r0, r1 in zip(rows, rows[1:]):
-        (t0, T0, P0, _, _), (t1, T1, _, _, _) = r0, r1
-        if t0 is not None and abs((t1 - t0) - dt) > 0.25 * dt:
-            continue
-        xs.append((T0, P0))
-        ys.append(T1)
-    n = len(xs)
-    if n < 50:
-        print(f"[calibrate] solo {n} pares consecutivos utiles")
-        return
+    out = dict(fuente=str(a.file), dt_seg=dt, pares=0)
 
-    mT = st.mean(x[0] for x in xs)
-    mP = st.mean(x[1] for x in xs)
-    my = st.mean(ys)
-    sTT = sum((x[0] - mT) ** 2 for x in xs)
-    sPP = sum((x[1] - mP) ** 2 for x in xs)
-    sTP = sum((x[0] - mT) * (x[1] - mP) for x in xs)
-    sTy = sum((x[0] - mT) * (y - my) for x, y in zip(xs, ys))
-    sPy = sum((x[1] - mP) * (y - my) for x, y in zip(xs, ys))
-    det = sTT * sPP - sTP * sTP
-    if abs(det) < 1e-9:
-        print("[calibrate] matriz singular (¿potencia constante en toda la ventana?)")
-        return
-    c1 = (sTy * sPP - sPy * sTP) / det
-    c2 = (sPy * sTT - sTy * sTP) / det
-    c0 = my - c1 * mT - c2 * mP
-    resid = [y - (c0 + c1 * x[0] + c2 * x[1]) for x, y in zip(xs, ys)]
-    s = st.pstdev(resid) if n > 1 else 0.0
+    if modo in ("A", "B"):
+        def p_of(r):
+            if r[2] is not None:
+                return r[2]
+            return POWER_K0 * r[3] * (r[4] / 1000.0) ** 2
 
-    if not (0.0 < c1 < 1.0):
-        print(f"[calibrate] c1={c1:.4f} fuera de (0,1): no es un OU estable con estos datos")
-        return
-    tau = -dt / math.log(c1)
-    t_amb = c0 / (1.0 - c1)
-    gain_eq = c2 / (1.0 - c1)   # ganancia de EQUILIBRIO (C/W): mu = t_amb + gain*P
-    kappa = 1.0 / tau
-    sigma = s * math.sqrt(2.0 * kappa) / math.sqrt(max(1e-9, 1.0 - c1 * c1))
+        xs, ps, ys = [], [], []
+        for r0, r1 in pair_filter(rows, dt):
+            xs.append(r0[1])
+            ps.append(p_of(r0))
+            ys.append(r1[1])
+        out["pares"] = len(xs)
+        fit = ols_2d(xs, ps, ys) if len(xs) >= 50 else None
+        if fit is None:
+            print("[calibrate] regresion 2D singular o insuficiente -> caigo a modo C")
+            modo = "C"
+        else:
+            c1, c2, c0 = fit
+            if not (0.0 < c1 < 1.0):
+                print(f"[calibrate] c1={c1:.4f} fuera de (0,1): no es un OU estable")
+                return
+            tau = -dt / math.log(c1)
+            kappa = 1.0 / tau
+            s = residual_std([(c0 + c1 * x + c2 * p, y) for x, p, y in zip(xs, ps, ys)])
+            sigma = sigma_from_resid(s, c1, kappa)
+            power_k = POWER_K0
+            if modo == "A":
+                ks = [r[2] / (r[3] * (r[4] / 1000.0) ** 2) for r in rows if r[2] and r[3] and r[4]]
+                if len(ks) >= 20:
+                    power_k = sorted(ks)[len(ks) // 2]
+            out.update(
+                tau=round(tau, 2), gain=round(c2 / (1.0 - c1), 4), power_k=round(power_k, 6),
+                sigma=round(sigma, 4), t_amb=round(c0 / (1.0 - c1), 1), t_init=round(c0 / (1.0 - c1), 1),
+                modo=modo,
+                nota="voltaje en mV; gain = c2/(1-c1) equilibrio; recalibrar tras Dirac 086.1",
+            )
 
-    out = dict(
-        tau=round(tau, 2), gain=round(gain_eq, 4), power_k=round(power_k, 6),
-        sigma=round(sigma, 4), t_amb=round(t_amb, 1), t_init=round(t_amb, 1),
-        fuente=str(a.file), dt_seg=dt, pares=n,
-        nota="voltaje asumido en mV; gain = c2/(1-c1) (equilibrio C/W); recalibrar tras el experimento Dirac de 086.1",
-    )
+    if modo == "C":
+        xs, ys = [], []
+        for r0, r1 in pair_filter(rows, dt):
+            xs.append(r0[1])
+            ys.append(r1[1])
+        out["pares"] = len(xs)
+        fit = ols_1d(xs, ys) if len(xs) >= 50 else None
+        if fit is None:
+            print(f"[calibrate] insuficiente: {len(xs)} pares consecutivos")
+            return
+        c1, c0 = fit
+        if not (0.0 < c1 < 1.0):
+            print(f"[calibrate] c1={c1:.4f} fuera de (0,1): no es un OU estable con estos datos")
+            return
+        tau = -dt / math.log(c1)
+        kappa = 1.0 / tau
+        s = residual_std([(c0 + c1 * x, y) for x, y in zip(xs, ys)])
+        sigma = sigma_from_resid(s, c1, kappa)
+        mu_now = c0 / (1.0 - c1)
+        vs = [r[4] for r in rows if r[4] is not None]
+        v_med = st.median(vs) if vs else 1450.0
+        P_ref = POWER_K0 * F_REF * (v_med / 1000.0) ** 2
+        t_amb = mu_now - GAIN0 * P_ref  # ancla: el gemelo reposa en TU temperatura real
+        out.update(
+            tau=round(tau, 2), gain=GAIN0, power_k=POWER_K0,
+            sigma=round(sigma, 4), t_amb=round(t_amb, 1), t_init=round(mu_now, 1),
+            modo="C_solo_tau", setpoint_ref={"MHz": F_REF, "mV": v_med},
+            mu_medido=round(mu_now, 1),
+            nota="sin power/frequency en los logs: tau+sigma+equilibrio MEDIDOS; "
+                 "gain/power_k aproximados; recalibrar tras Dirac 086.1 o con axeos_logs a 2s",
+        )
+
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(out, indent=2), encoding="utf-8")
+    extra = f"  equilibrio~{out['mu_medido']}C (setpoint {out['setpoint_ref']})" if "mu_medido" in out else ""
     print(f"[calibrate] OK -> {a.out}")
-    print(f"  tau={tau:.1f}s  gain={gain_eq:.4f} C/W (equilibrio)  power_k={power_k:.6f}  sigma={sigma:.3f}  t_amb={t_amb:.1f}C  pares={n}")
+    print(f"  tau={out['tau']}s  gain={out['gain']} C/W  sigma={out['sigma']}  t_amb={out['t_amb']}C  pares={out['pares']}{extra}")
 
 
 if __name__ == "__main__":
