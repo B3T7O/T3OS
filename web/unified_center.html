@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>TEOS - Panel Unificado</title>
+    <style>
+        body { margin: 0; padding: 0; background: #0d1117; font-family: sans-serif; overflow: hidden; }
+        .tabs { display: flex; background: #161b22; border-bottom: 2px solid #30363d; }
+        .tab { padding: 15px 30px; cursor: pointer; color: #c9d1d9; font-weight: bold; border-right: 1px solid #30363d; transition: 0.3s; }
+        .tab:hover { background: #21262d; }
+        .tab.active { background: #0d1117; color: #58a6ff; border-bottom: 3px solid #58a6ff; }
+        .content { width: 100vw; height: calc(100vh - 55px); border: none; display: none; }
+        .content.active { display: block; }
+    </style>
+</head>
+<body>
+    <div class="tabs">
+        <div class="tab active" onclick="switchTab('pitch')">⚡ Pitch (En Vivo)</div>
+        <div class="tab" onclick="switchTab('neuron')">🧠 Neurona Center (Auditoría)</div>
+    </div>
+
+    <!-- Pestaña 1: Pitch Original -->
+    <iframe id="iframe-pitch" class="content active" src="/pitch.html"></iframe>
+    
+    <!-- Pestaña 2: Neuron Center Original -->
+    <iframe id="iframe-neuron" class="content" src="/neuron_center.html"></iframe>
+
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+            
+            if (tabName === 'pitch') {
+                document.querySelectorAll('.tab')[0].classList.add('active');
+                document.getElementById('iframe-pitch').classList.add('active');
+            } else {
+                document.querySelectorAll('.tab')[1].classList.add('active');
+                document.getElementById('iframe-neuron').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

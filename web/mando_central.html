@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEOS - Centro de Mando</title>
+    <style>
+        :root { --bg: #0d1117; --panel: #161b22; --border: #30363d; --text: #c9d1d9; --green: #3fb950; --cyan: #58a6ff; --purple: #bc8cff; }
+        body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+        .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        .card-header { font-size: 1.2em; font-weight: bold; margin-bottom: 15px; border-bottom: 1px solid var(--border); padding-bottom: 10px; display: flex; justify-content: space-between; }
+        .metric { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 1.1em; }
+        .metric span:last-child { font-weight: bold; color: var(--green); }
+        .status-badge { padding: 4px 8px; border-radius: 4px; font-size: 0.9em; font-weight: bold; }
+        .status-ok { background: rgba(63, 185, 80, 0.2); color: var(--green); border: 1px solid var(--green); }
+        .status-warn { background: rgba(210, 153, 34, 0.2); color: #d29922; border: 1px solid #d29922; }
+        .status-err { background: rgba(248, 81, 73, 0.2); color: #f85149; border: 1px solid #f85149; }
+        h1 { text-align: center; color: var(--cyan); text-transform: uppercase; letter-spacing: 2px; }
+        .neon-text { color: var(--purple); text-shadow: 0 0 10px rgba(188, 140, 255, 0.5); }
+    </style>
+</head>
+<body>
+    <h1>🦾 TEOS NEURONA NEXUS - CENTRO DE MANDO</h1>
+    
+    <div class="grid">
+        <!-- Bitaxe Telemetry -->
+        <div class="card">
+            <div class="card-header" style="color: var(--cyan);">⚡ Hardware en Vivo</div>
+            <div class="metric"><span>Hashrate:</span> <span id="hr" class="neon-text">---</span> GH/s</div>
+            <div class="metric"><span>Frecuencia:</span> <span id="freq">---</span> MHz</div>
+            <div class="metric"><span>Temp ASIC:</span> <span id="temp">---</span> °C</div>
+            <div class="metric"><span>Temp VRM:</span> <span id="vrtemp">---</span> °C</div>
+            <div class="metric"><span>Shares OK/Fail:</span> <span id="shares">---</span></div>
+        </div>
+
+        <!-- Neuron Status -->
+        <div class="card">
+            <div class="card-header" style="color: var(--purple);">🧠 Estado del Cerebro</div>
+            <div class="metric"><span>Estado:</span> <span id="neuron_state" class="status-badge status-ok">INICIANDO</span></div>
+            <div class="metric"><span>APE Medio:</span> <span id="ape">---</span>%</div>
+            <div class="metric"><span>Método Ganador:</span> <span id="method" style="color: var(--cyan);">---</span></div>
+            <div class="metric"><span>Mejora:</span> <span id="improvement">---</span>%</div>
+        </div>
+
+        <!-- Logros -->
+        <div class="card">
+            <div class="card-header" style="color: var(--green);">🏆 Logros Verificados</div>
+            <div class="metric"><span>Predicciones:</span> <span id="predictions">---</span></div>
+            <div class="metric"><span>Mejor Share:</span> <span id="bestdiff" style="color: var(--green);">---</span></div>
+        </div>
+    </div>
+
+    <script>
+        async function fetchData() {
+            try {
+                const res = await fetch('/api/pitch-data');
+                const d = await res.json();
+                
+                // Hardware
+                document.getElementById('hr').textContent = d.bitaxe.hashRate.toFixed(2);
+                document.getElementById('freq').textContent = d.bitaxe.frequency;
+                document.getElementById('temp').textContent = d.bitaxe.temp.toFixed(1);
+                document.getElementById('vrtemp').textContent = d.bitaxe.vrTemp;
+                document.getElementById('shares').textContent = `${d.bitaxe.sharesAccepted} / ${d.bitaxe.sharesRejected}`;
+                
+                // Neuron (Lógica corregida: si está minando, no es IDLE)
+                let state = "MINANDO ÓPTIMO";
+                let badgeClass = "status-badge status-ok";
+                if (d.bitaxe.hashRate < 100) { state = "DETENIDO"; badgeClass = "status-badge status-err"; }
+                else if (d.bitaxe.temp > 60) { state = "ALERTA TÉRMICA"; badgeClass = "status-badge status-warn"; }
+                
+                const stateEl = document.getElementById('neuron_state');
+                stateEl.textContent = state;
+                stateEl.className = badgeClass;
+                
+                // Validación
+                if (d.validation) {
+                    document.getElementById('ape').textContent = d.validation.ape_mean;
+                    document.getElementById('method').textContent = d.validation.best_method;
+                    document.getElementById('improvement').textContent = d.validation.improvement_pct;
+                    document.getElementById('predictions').textContent = d.validation.total_predictions.toLocaleString();
+                }
+                document.getElementById('bestdiff').textContent = d.bitaxe.bestDiff.toLocaleString();
+                
+            } catch (e) {
+                console.error("Error fetching data:", e);
+                document.getElementById('neuron_state').textContent = "ERROR DE CONEXIÓN";
+                document.getElementById('neuron_state').className = "status-badge status-err";
+            }
+        }
+        
+        setInterval(fetchData, 2000); // Actualizar cada 2 segundos
+        fetchData(); // Llamada inicial
+    </script>
+</body>
+</html>
