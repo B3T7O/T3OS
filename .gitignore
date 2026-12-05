@@ -82,3 +82,5 @@ data/config/wallet.txt
 
 gym/state/
 .venv_quantum/
+data/processed/*.json
+gym/data/*.jsonl
