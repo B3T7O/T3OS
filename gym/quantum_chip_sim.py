@@ -55,7 +55,9 @@ def get_ecdsa_quantum_extrapolation() -> dict:
         "target": "ECDSA secp256k1", "curve_bits": curve_bits,
         "logical_qubits_required": logical_qubits_required, "t_gates_required": t_gates_required,
         "current_logical_qubits_available": current_logical_qubits, "gap_factor": round(gap_factor, 2),
-        "estimated_years_to_threat": round(years_to_threat, 1), "quantum_risk_score": round(risk_score, 4),
+        "estimated_years_to_threat": round(years_to_threat, 1),
+        "days_until_quantum_break": int(years_to_threat * 365.25),
+        "quantum_risk_score": round(risk_score, 4),
         "strategy_recommendation": "monitor" if risk_score < 0.3 else ("prepare_migration" if risk_score < 0.7 else "immediate_pq_transition")
     }
 

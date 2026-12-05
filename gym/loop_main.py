@@ -312,6 +312,7 @@ RT = {
     "bot_files": [],
     "bot_files_ts": 0.0,
     "quantum_risk": None,
+    "quantum_days_to_break": None,
 }
 
 _ou_m = None
@@ -515,6 +516,7 @@ def run_cycle(interval):
         },
         "errores_ciclo": errores or None,
         "quantum_risk_score": RT["quantum_risk"],
+        "quantum_days_to_break": RT["quantum_days_to_break"],
     }
     merged = write_status(st)
     try:
@@ -532,6 +534,9 @@ def run_cycle(interval):
         try:
             _qcs_m.run_chip_suite()
             RT["quantum_risk"] = _qcs_m.compute_quantum_risk_score()
+            # Obtener días hasta el quiebre cuántico para el Gemelo Digital (Harvest now, decrypt later)
+            extrapolation = _qcs_m.get_ecdsa_quantum_extrapolation()
+            RT["quantum_days_to_break"] = extrapolation.get("days_until_quantum_break")
         except Exception as ex:
             errores.append("qcs:" + repr(ex))
 
