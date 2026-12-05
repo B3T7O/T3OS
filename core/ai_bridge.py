@@ -87,17 +87,15 @@ def get_last_change_time():
             if ts:
                 return datetime.fromisoformat(ts)
         except: pass
-    # EXP-088: Inyección de riesgo cuántico en la decisión
-    try:
-        if '_HAS_QUANTUM_SIM' in globals() and _HAS_QUANTUM_SIM:
-            q_score = compute_quantum_risk_score()
-            # Busca el diccionario de salida (decision, state, result, etc.)
-            for _var in ['decision', 'state', 'result', 'response', 'payload', 'out']:
-                if _var in locals() and isinstance(locals()[_var], dict):
-                    locals()[_var]['quantum_risk_score'] = round(q_score, 4)
-    except Exception:
-        pass  # Fallo silencioso: prioridad CERO romper el bridge
     return None
+
+def apply_quantum_defense(dynamic_max_change, dynamic_min_confidence, q_risk, threshold=0.4):
+    """EXP-088 v2 (Nash): ante riesgo cuántico alto, priorizar estabilidad.
+    Escala real del bridge: min_confidence 1.0-5.0, max_change 2-10 MHz."""
+    if q_risk > threshold:
+        return max(2, dynamic_max_change - 1), min(5.0, dynamic_min_confidence + 1.0), True
+    return dynamic_max_change, dynamic_min_confidence, False
+
 
 def main():
     global MAX_CHANGE, MIN_CONFIDENCE
@@ -165,6 +163,16 @@ def main():
     except: pass
 
     
+    # EXP-088 v2: Nash — riesgo cuántico alto => modo defensivo
+    try:
+        if '_HAS_QUANTUM_SIM' in globals() and _HAS_QUANTUM_SIM:
+            _q = compute_quantum_risk_score()
+            dynamic_max_change, dynamic_min_confidence, _pq = apply_quantum_defense(
+                dynamic_max_change, dynamic_min_confidence, _q)
+            if _pq:
+                bridge_mood = f"DEFENSIVO-PQ (riesgo {_q:.2f})"
+    except Exception:
+        pass  # prioridad CERO romper el bridge
     # Guardar en diario de memoria (siempre)
     try:
         state = get_current_state()
