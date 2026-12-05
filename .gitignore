@@ -84,3 +84,11 @@ gym/state/
 .venv_quantum/
 data/processed/*.json
 gym/data/*.jsonl
+
+# backups manuales: git ya guarda la historia
+*.bak
+*.bak_*
+*.bak-*
+*.backup
+*.backup_*
+*.backup-*
