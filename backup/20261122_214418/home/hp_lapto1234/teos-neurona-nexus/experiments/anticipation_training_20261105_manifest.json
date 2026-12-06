@@ -1,0 +1,17 @@
+{
+  "cutoff_utc": "2026-11-05T00:37:10.103606+00:00",
+  "records": 17383,
+  "first_timestamp": "2026-10-20T03:37:39.481650+00:00",
+  "last_timestamp": "2026-11-05T00:37:10.103606+00:00",
+  "training_pairs_by_horizon": {
+    "5_minutos": 17295,
+    "10_minutos": 17255,
+    "15_minutos": 17232
+  },
+  "source_raw_sha256": "2d7874119a81cbbf01f178e2474d608c55f2231f19f0d3102990b47cef623914",
+  "training_sha256": "773bb77d1ee125f32c2816e9d5683f5d059a8b5a115fef3bba2d27b7daad3f37",
+  "holdout_sha256_verified": "3ef9a3675edacee4c1e133b9c795f13634f76da62f77a202e26617c4173672b8",
+  "holdout_used_for_training": false,
+  "invalid_records": 4,
+  "duplicate_timestamps": 0
+}

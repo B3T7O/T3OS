@@ -1,0 +1,124 @@
+{
+  "title": "TEOS NEURONA - Contribución del reinicio a Ridge",
+  "snapshot_sha256": "dfdd8f2533d89190e94f5ef113c2a24a43325df1d51c93ad810ff417b53379a5",
+  "raw_prefix_sha256": "4535c95521dabf72fd1f8cbea8bce6c0bc49b9bc3d1f5dd27bf89a73f7f3ef64",
+  "validation": {
+    "frozen_training_samples": 844,
+    "original_prediction_reproduced": true,
+    "future_data_used_for_training": false,
+    "model_weights_fixed": true,
+    "original_files_modified": false,
+    "bitaxe_modified": false
+  },
+  "target_utc": "2026-10-29T02:10:01.696459+00:00",
+  "context": {
+    "earlier_timestamp": "2026-10-29T02:07:54.967364+00:00",
+    "previous_timestamp": "2026-10-29T02:08:55.824885+00:00",
+    "target_actual_ghs": 1079.7453613,
+    "previous_baseline_1h_ghs": 1072.345459,
+    "earlier_hashrate_ghs": 0.0,
+    "previous_hashrate_ghs": 1097.793457
+  },
+  "ridge_reduced": {
+    "prediction_ghs": 3453.7795367274193,
+    "intercept_ghs": 1069.9935568144547,
+    "actual_ghs": 1079.7453613,
+    "baseline_1h_ghs": 1072.345459,
+    "residual_ghs": 2374.0341754274195,
+    "delta_features_total_contribution_ghs": 2380.038961692587,
+    "prediction_after_removing_delta_contributions_ghs": 1073.7405750348325,
+    "feature_contributions": [
+      {
+        "feature": "delta_hashRate_1h",
+        "input_value": 1072.345459,
+        "training_mean": -0.00010919786729861108,
+        "training_std": 0.1599518134606073,
+        "standardized_value": 6704.178871107097,
+        "standardized_coefficient": 0.7105855672676583,
+        "prediction_contribution_ghs": 4763.8927461894855
+      },
+      {
+        "feature": "delta_hashRate_10m",
+        "input_value": 1072.345459,
+        "training_mean": -0.0009194324644549184,
+        "training_std": 1.3972261826911925,
+        "standardized_value": 767.4823101060285,
+        "standardized_coefficient": -3.119812821902598,
+        "prediction_contribution_ghs": -2394.4011516522137
+      },
+      {
+        "feature": "temp",
+        "input_value": 58.625,
+        "training_mean": 60.00266587677725,
+        "training_std": 0.1121684254157569,
+        "standardized_value": -12.282118356131637,
+        "standardized_coefficient": 1.0296477609607013,
+        "prediction_contribution_ghs": -12.646255665245269
+      },
+      {
+        "feature": "delta_hashRate",
+        "input_value": 1097.793457,
+        "training_mean": -0.016284237559241847,
+        "training_std": 42.16149628343377,
+        "standardized_value": 26.03820637335668,
+        "standardized_coefficient": 0.40507272290872337,
+        "prediction_contribution_ghs": 10.547367155314864
+      },
+      {
+        "feature": "power",
+        "input_value": 20.728302,
+        "training_mean": 20.953762947985783,
+        "training_std": 0.03737370641249498,
+        "standardized_value": -6.032608740951814,
+        "standardized_coefficient": -1.504410489288974,
+        "prediction_contribution_ghs": 9.07551986766426
+      },
+      {
+        "feature": "wifiRSSI",
+        "input_value": -67.0,
+        "training_mean": -57.742890995260666,
+        "training_std": 2.468091954946285,
+        "standardized_value": -3.7507147925291964,
+        "standardized_coefficient": -1.2207958055548547,
+        "prediction_contribution_ghs": 4.57885688655219
+      },
+      {
+        "feature": "hashRate_1h",
+        "input_value": 1072.345459,
+        "training_mean": 1070.49040215,
+        "training_std": 1.183259563429678,
+        "standardized_value": 1.5677514108764945,
+        "standardized_coefficient": 0.5351440135902716,
+        "prediction_contribution_ghs": 0.8389727823282583
+      },
+      {
+        "feature": "vrTemp",
+        "input_value": 71.0,
+        "training_mean": 74.20142180094787,
+        "training_std": 0.4010624129119868,
+        "standardized_value": -7.9823531148266,
+        "standardized_coefficient": -0.0983472978544088,
+        "prediction_contribution_ghs": 0.7850428593629194
+      },
+      {
+        "feature": "hashRate",
+        "input_value": 1097.793457,
+        "training_mean": 1070.0688036163508,
+        "training_std": 30.560991374943477,
+        "standardized_value": 0.9071909037080594,
+        "standardized_coefficient": 0.8548390565279279,
+        "prediction_contribution_ghs": 0.7755022162165158
+      },
+      {
+        "feature": "hashRate_1m",
+        "input_value": 1072.345459,
+        "training_mean": 1070.4689736047394,
+        "training_std": 9.118526305128265,
+        "standardized_value": 0.20578823073692856,
+        "standardized_coefficient": 1.6491675558119467,
+        "prediction_contribution_ghs": 0.3393792734992854
+      }
+    ]
+  },
+  "warning": "La retirada aritmética de contribuciones es una descomposición del modelo, no una nueva predicción ni una propuesta de modificación."
+}

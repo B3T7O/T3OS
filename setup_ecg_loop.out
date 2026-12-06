@@ -1,0 +1,54 @@
+== T3OS setup: ECG de Bitcoin + Bucle + Contador de Ceros ==
+   repo: /home/hp_lapto1234/T3OS
+   python: /usr/bin/python3
+
+==> [1/6] compilando modulos...
+    OK
+==> [2/6] ciclo de prueba del bucle (--once)...
+[2026-12-04T07:22:27+00:00] ciclo=1 nueva=no muestras=6 prec=-% errHW=None ceros(HW/T)=0/0 ecg=#978724 cambio=-5.42% rest=1052 merge=-
+OK --once -> /home/hp_lapto1234/T3OS/gym/state/status.json
+==> [3/6] vista previa de las secciones nuevas del bot...
+
+🔴 Bucle: INACTIVO ⚠️ arranca con: bash gym/run_gym_loop.sh | 🎯 Ceros 0% 🎯 HW: 0 · Gemelo: 0 | Racha: 0 (mejor 0)
+
+📊 [8] BITCOIN ECG 📊 MONITOR EN VIVO
+⏱️ Epoch #486 · Bloque #978724 · progreso: 47.82%
+⏱️ PROMEDIO EPOCH: 10584.15 min/bloque
+📈 CAMBIO ESTIMADO: -5.42% (dificultad al retarget)
+📦 BLOQUES RESTANTES: 1052 (~7732d 07h)
+🧠 Gemelo 🧠 ECG feats: [0.478, 1057.415, -0.542, 0.522] · fuente: cache(+1m)
+==> [4/6] parcheando el bot @T3OS (backup automatico, revertible)...
+== T3OS patch bot ==
+  bot detectado: /home/hp_lapto1234/T3OS/tools/latency_sniper_rt.py (marcadores: 2)
+  El bot ya estaba parcheado (nada que hacer).
+  LISTO. Reinicia el bot para que cargue el parche.
+  Al informe se le anade: linea de Bucle+Ceros y seccion [8] BITCOIN ECG.
+==> [5/6] verificando la importacion que hara el bot...
+    linea_gym_extra() -> 🔴 Bucle: INACTIVO ⚠️ arranca con: bash gym/run_gym_loop.sh | 🎯 Ceros 0% 🎯 HW: 0 · Gemelo: 0 | Racha: 0 (mejor 0)
+    seccion_ecg()     -> 📊 [8] BITCOIN ECG 📊 MONITOR EN VIVO
+                         ⏱️ Epoch #486 · Bloque #978724 · progreso: 47.82%
+                         ⏱️ PROMEDIO EPOCH: 10584.15 min/bloque
+                         📈 CAMBIO ESTIMADO: -5.42% (dificultad al retarget)
+                         📦 BLOQUES RESTANTES: 1052 (~7732d 07h)
+==> [6/6] arrancando el Bucle...
+    Bucle ACTIVO (pid 13276)
+[2026-12-04T07:16:05+00:00] ciclo=17 nueva=no muestras=6 prec=-% errHW=None ceros(HW/T)=0/0 ecg=#978723 cambio=-5.47% rest=1053 merge=-
+[2026-12-04T07:17:10+00:00] ciclo=18 nueva=no muestras=6 prec=-% errHW=None ceros(HW/T)=0/0 ecg=#978723 cambio=-5.47% rest=1053 merge=-
+[2026-12-04T07:18:16+00:00] ciclo=19 nueva=no muestras=6 prec=-% errHW=None ceros(HW/T)=0/0 ecg=#978723 cambio=-5.47% rest=1053 merge=-
+[2026-12-04T07:19:22+00:00] ciclo=20 nueva=no muestras=6 prec=-% errHW=None ceros(HW/T)=0/0 ecg=#978723 cambio=-5.47% rest=1053 merge=-
+[2026-12-04T07:20:29+00:00] ciclo=21 nueva=no muestras=6 prec=-% errHW=None ceros(HW/T)=0/0 ecg=#978724 cambio=-5.42% rest=1052 merge=-
+[2026-12-04T07:21:34+00:00] ciclo=22 nueva=no muestras=6 prec=-% errHW=None ceros(HW/T)=0/0 ecg=#978724 cambio=-5.42% rest=1052 merge=-
+
+cron: loop_guard.sh ya esta en el crontab (revive el bucle cada 5 min)
+git: commit OK
+branch 'feat/exp086-gemelo-gym' set up to track 'origin/feat/exp086-gemelo-gym'.
+git: push OK
+
+== LISTO ==
+  Bucle:        gym/run_gym_loop.sh   (guardian por cron cada 5 min)
+  Estado vivo:  gym/state/status.json -> el bot pasa a 'Bucle ACTIVO'
+  Ceros 0%:     gym/state/zero_counter.json + zero_reward.jsonl (aprendizaje)
+  ECG Bitcoin:  gym/state/ecg_cache.json (mempool.space, cache 5 min)
+
+Si el bot todavia muestra INACTIVO:   /usr/bin/python3 gym/diagnose_bot.py
+Revertir el parche del bot:           /usr/bin/python3 gym/patch_bot_t3os.py --undo

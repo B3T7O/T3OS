@@ -1,0 +1,126 @@
+{
+  "title": "TEOS NEURONA - Validación prospectiva Ridge protegido",
+  "snapshot_sha256": "dfdd8f2533d89190e94f5ef113c2a24a43325df1d51c93ad810ff417b53379a5",
+  "training_cutoff_utc": "2026-10-30T19:29:21.884313+00:00",
+  "evaluation_end_utc": "2026-10-30T22:49:22.416615+00:00",
+  "validation": {
+    "new_raw_samples": 180,
+    "predictions_evaluated": 180,
+    "training_samples": 844,
+    "training_frozen": true,
+    "future_data_used_for_training": false,
+    "model_weights_fixed": true,
+    "protection_thresholds_frozen": true,
+    "selection_uses_only_prior_information": true,
+    "all_new_samples_evaluated": true,
+    "original_reports_modified": false,
+    "raw_modified": false,
+    "bitaxe_modified": false
+  },
+  "protection_rule": {
+    "features": [
+      "delta_hashRate",
+      "delta_hashRate_10m",
+      "delta_hashRate_1h"
+    ],
+    "training_ranges": {
+      "delta_hashRate": {
+        "minimum": -141.7031250000001,
+        "maximum": 124.51940920000015
+      },
+      "delta_hashRate_10m": {
+        "minimum": -4.666870099999869,
+        "maximum": 5.166381800000181
+      },
+      "delta_hashRate_1h": {
+        "minimum": -1.5708008000001428,
+        "maximum": 0.5526123000001917
+      }
+    },
+    "outside_counts": {
+      "delta_hashRate": 1
+    },
+    "route_counts": {
+      "ridge_reducido": 179,
+      "referencia_1h": 1
+    },
+    "rule": "Ridge reducido cuando todas las características permanecen dentro de sus rangos históricos; referencia 1h cuando alguna sale de rango."
+  },
+  "metrics": {
+    "ridge_reducido": {
+      "n": 180,
+      "mae_ghs": 27.84010917302965,
+      "rmse_ghs": 35.001160911735724,
+      "bias_ghs": -4.113622864726764,
+      "max_abs_error_ghs": 121.06339673484649
+    },
+    "referencia_1h": {
+      "n": 180,
+      "mae_ghs": 27.040139092777768,
+      "rmse_ghs": 34.28635677490832,
+      "bias_ghs": -1.5041466583333418,
+      "max_abs_error_ghs": 116.8424073000001
+    },
+    "ridge_protegido": {
+      "n": 180,
+      "mae_ghs": 27.811647363786342,
+      "rmse_ghs": 34.99848492797355,
+      "bias_ghs": -4.08516105548346,
+      "max_abs_error_ghs": 121.06339673484649
+    }
+  },
+  "comparisons": {
+    "protegido_menos_reducido_mae": -0.0284618092433071,
+    "protegido_menos_referencia_mae": 0.7715082710085746,
+    "protegido_menos_referencia_rmse": 0.7121281530652297
+  },
+  "by_routing_decision": {
+    "ridge_reducido": {
+      "ridge_reducido": {
+        "n": 179,
+        "mae_ghs": 27.96294636581867,
+        "rmse_ghs": 35.09606758924165,
+        "bias_ghs": -4.103909854676106,
+        "max_abs_error_ghs": 121.06339673484649
+      },
+      "referencia_1h": {
+        "n": 179,
+        "mae_ghs": 27.187127992737423,
+        "rmse_ghs": 34.38195214302732,
+        "bias_ghs": -1.508476382681573,
+        "max_abs_error_ghs": 116.8424073000001
+      },
+      "ridge_protegido": {
+        "n": 179,
+        "mae_ghs": 27.96294636581867,
+        "rmse_ghs": 35.09606758924165,
+        "bias_ghs": -4.103909854676106,
+        "max_abs_error_ghs": 121.06339673484649
+      }
+    },
+    "referencia_1h": {
+      "ridge_reducido": {
+        "n": 1,
+        "mae_ghs": 5.852251663794732,
+        "rmse_ghs": 5.852251663794732,
+        "bias_ghs": -5.852251663794732,
+        "max_abs_error_ghs": 5.852251663794732
+      },
+      "referencia_1h": {
+        "n": 1,
+        "mae_ghs": 0.7291259999999511,
+        "rmse_ghs": 0.7291259999999511,
+        "bias_ghs": -0.7291259999999511,
+        "max_abs_error_ghs": 0.7291259999999511
+      },
+      "ridge_protegido": {
+        "n": 1,
+        "mae_ghs": 0.7291259999999511,
+        "rmse_ghs": 0.7291259999999511,
+        "bias_ghs": -0.7291259999999511,
+        "max_abs_error_ghs": 0.7291259999999511
+      }
+    }
+  },
+  "warning": "Validación prospectiva inicial de 180 muestras. No basta por sí sola para autorizar integración en vivo."
+}

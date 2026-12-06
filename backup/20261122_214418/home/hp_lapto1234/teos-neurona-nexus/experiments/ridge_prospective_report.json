@@ -1,0 +1,323 @@
+{
+  "title": "TEOS NEURONA — Validación prospectiva Ridge",
+  "generated_at_utc": "2026-10-30T19:30:01.876670+00:00",
+  "integrity": {
+    "snapshot_sha256": "dfdd8f2533d89190e94f5ef113c2a24a43325df1d51c93ad810ff417b53379a5",
+    "raw_sha256": "4535c95521dabf72fd1f8cbea8bce6c0bc49b9bc3d1f5dd27bf89a73f7f3ef64",
+    "original_script_sha256": "b1e1a69fd272c09574a89ac866918889065fab5746ed214b98bdd6eaf8bdab7d",
+    "original_report_sha256": "835002b3e7720fcbf9c6d0b6ad450a86ff474d01bf5126aaf75c8d8dc9a752ba",
+    "candidate_report_sha256": "ba9bab781015840387093f8b1139eb7ed1cd0911ce075c71b9883641738411ae",
+    "original_files_modified": false
+  },
+  "validation": {
+    "training_source": "fotografía congelada",
+    "training_cutoff_utc": "2026-10-21T02:08:23.192715+00:00",
+    "training_samples": 844,
+    "future_raw_rows": 9922,
+    "valid_future_pairs": 9922,
+    "future_pairs_skipped": 0,
+    "invalid_raw_records": 3,
+    "duplicate_raw_timestamps": 0,
+    "historical_context_matches_frozen_snapshot": true,
+    "future_data_used_for_training": false,
+    "model_refitted_during_evaluation": false,
+    "same_future_targets_for_all_methods": true,
+    "rolling_one_step_ahead": true,
+    "previous_observed_sample_used_as_input": true,
+    "ridge_alpha": 10.0,
+    "original_feature_count": 16,
+    "reduced_feature_count": 10,
+    "promotion_authorized": false
+  },
+  "evaluation_period_utc": {
+    "first_target": "2026-10-21T02:09:29.061667+00:00",
+    "last_target": "2026-10-30T19:29:21.884313+00:00"
+  },
+  "global": {
+    "n": 9922,
+    "ridge_original": {
+      "n": 9922,
+      "mae_ghs": 41.335774110534025,
+      "rmse_ghs": 827.3925009307843
+    },
+    "ridge_reducido": {
+      "n": 9922,
+      "mae_ghs": 38.51996252206137,
+      "rmse_ghs": 822.3269132778036
+    },
+    "referencia_1h": {
+      "n": 9922,
+      "mae_ghs": 38.72522822264664,
+      "rmse_ghs": 815.6021989168967
+    },
+    "mae_delta_reducido_vs_original_ghs": -2.8158115884726556,
+    "mae_delta_reducido_vs_referencia_ghs": -0.20526570058527227,
+    "reducido_supera_original": true,
+    "reducido_supera_referencia": true
+  },
+  "interval_distribution_seconds": {
+    "count": 9922,
+    "median": 65.878244,
+    "p90": 67.18248919999999,
+    "maximum": 117952.931481
+  },
+  "by_interval": {
+    "hasta_120_segundos": {
+      "n": 9906,
+      "ridge_original": {
+        "n": 9906,
+        "mae_ghs": 41.35520822624951,
+        "rmse_ghs": 828.0590012978687
+      },
+      "ridge_reducido": {
+        "n": 9906,
+        "mae_ghs": 38.53278188406237,
+        "rmse_ghs": 822.9892331628436
+      },
+      "referencia_1h": {
+        "n": 9906,
+        "mae_ghs": 38.73656173041591,
+        "rmse_ghs": 816.259096724231
+      },
+      "mae_delta_reducido_vs_original_ghs": -2.8224263421871356,
+      "mae_delta_reducido_vs_referencia_ghs": -0.20377984635353386,
+      "reducido_supera_original": true,
+      "reducido_supera_referencia": true
+    },
+    "superiores_a_120_segundos": {
+      "n": 16,
+      "ridge_original": {
+        "n": 16,
+        "mae_ghs": 29.303627218186577,
+        "rmse_ghs": 38.22549825973026
+      },
+      "ridge_reducido": {
+        "n": 16,
+        "mae_ghs": 30.583175023190407,
+        "rmse_ghs": 39.30889980129601
+      },
+      "referencia_1h": {
+        "n": 16,
+        "mae_ghs": 31.70837022499998,
+        "rmse_ghs": 39.06316543528282
+      },
+      "mae_delta_reducido_vs_original_ghs": 1.2795478050038298,
+      "mae_delta_reducido_vs_referencia_ghs": -1.125195201809575,
+      "reducido_supera_original": false,
+      "reducido_supera_referencia": true
+    }
+  },
+  "by_utc_day": {
+    "2026-10-21": {
+      "n": 949,
+      "ridge_original": {
+        "n": 949,
+        "mae_ghs": 24.885223346999375,
+        "rmse_ghs": 30.80011812893582
+      },
+      "ridge_reducido": {
+        "n": 949,
+        "mae_ghs": 24.78155850255241,
+        "rmse_ghs": 30.706970369143637
+      },
+      "referencia_1h": {
+        "n": 949,
+        "mae_ghs": 24.535635077344573,
+        "rmse_ghs": 30.405089791660853
+      },
+      "mae_delta_reducido_vs_original_ghs": -0.10366484444696411,
+      "mae_delta_reducido_vs_referencia_ghs": 0.24592342520783816,
+      "reducido_supera_original": true,
+      "reducido_supera_referencia": false
+    },
+    "2026-10-22": {
+      "n": 1315,
+      "ridge_original": {
+        "n": 1315,
+        "mae_ghs": 140.0987148331179,
+        "rmse_ghs": 2259.955500673303
+      },
+      "ridge_reducido": {
+        "n": 1315,
+        "mae_ghs": 126.0237669983085,
+        "rmse_ghs": 2254.557042043947
+      },
+      "referencia_1h": {
+        "n": 1315,
+        "mae_ghs": 132.89172251885935,
+        "rmse_ghs": 2238.6153770543847
+      },
+      "mae_delta_reducido_vs_original_ghs": -14.074947834809393,
+      "mae_delta_reducido_vs_referencia_ghs": -6.867955520550851,
+      "reducido_supera_original": true,
+      "reducido_supera_referencia": true
+    },
+    "2026-10-23": {
+      "n": 1309,
+      "ridge_original": {
+        "n": 1309,
+        "mae_ghs": 24.051447286054483,
+        "rmse_ghs": 29.968604795090442
+      },
+      "ridge_reducido": {
+        "n": 1309,
+        "mae_ghs": 23.926840068508085,
+        "rmse_ghs": 29.812321539699116
+      },
+      "referencia_1h": {
+        "n": 1309,
+        "mae_ghs": 23.827559644461417,
+        "rmse_ghs": 29.67089716746746
+      },
+      "mae_delta_reducido_vs_original_ghs": -0.12460721754639792,
+      "mae_delta_reducido_vs_referencia_ghs": 0.09928042404666826,
+      "reducido_supera_original": true,
+      "reducido_supera_referencia": false
+    },
+    "2026-10-24": {
+      "n": 898,
+      "ridge_original": {
+        "n": 898,
+        "mae_ghs": 24.960394956959327,
+        "rmse_ghs": 31.357369368168296
+      },
+      "ridge_reducido": {
+        "n": 898,
+        "mae_ghs": 24.90295041271309,
+        "rmse_ghs": 31.215998367550995
+      },
+      "referencia_1h": {
+        "n": 898,
+        "mae_ghs": 24.543289354899777,
+        "rmse_ghs": 30.816684680423446
+      },
+      "mae_delta_reducido_vs_original_ghs": -0.05744454424623768,
+      "mae_delta_reducido_vs_referencia_ghs": 0.35966105781331237,
+      "reducido_supera_original": true,
+      "reducido_supera_referencia": false
+    },
+    "2026-10-26": {
+      "n": 1119,
+      "ridge_original": {
+        "n": 1119,
+        "mae_ghs": 24.978646126817548,
+        "rmse_ghs": 31.617016056892407
+      },
+      "ridge_reducido": {
+        "n": 1119,
+        "mae_ghs": 24.803891821000306,
+        "rmse_ghs": 31.43158818076627
+      },
+      "referencia_1h": {
+        "n": 1119,
+        "mae_ghs": 24.377740583646112,
+        "rmse_ghs": 30.858674907328552
+      },
+      "mae_delta_reducido_vs_original_ghs": -0.17475430581724183,
+      "mae_delta_reducido_vs_referencia_ghs": 0.426151237354194,
+      "reducido_supera_original": true,
+      "reducido_supera_referencia": false
+    },
+    "2026-10-27": {
+      "n": 1305,
+      "ridge_original": {
+        "n": 1305,
+        "mae_ghs": 24.364161900106893,
+        "rmse_ghs": 30.73212122445079
+      },
+      "ridge_reducido": {
+        "n": 1305,
+        "mae_ghs": 24.14340956634657,
+        "rmse_ghs": 30.449387224362642
+      },
+      "referencia_1h": {
+        "n": 1305,
+        "mae_ghs": 23.80754516291187,
+        "rmse_ghs": 30.026600955395242
+      },
+      "mae_delta_reducido_vs_original_ghs": -0.22075233376032344,
+      "mae_delta_reducido_vs_referencia_ghs": 0.33586440343469803,
+      "reducido_supera_original": true,
+      "reducido_supera_referencia": false
+    },
+    "2026-10-28": {
+      "n": 659,
+      "ridge_original": {
+        "n": 659,
+        "mae_ghs": 24.585036855694753,
+        "rmse_ghs": 30.44170663992553
+      },
+      "ridge_reducido": {
+        "n": 659,
+        "mae_ghs": 24.254933238716497,
+        "rmse_ghs": 30.165920932551508
+      },
+      "referencia_1h": {
+        "n": 659,
+        "mae_ghs": 23.929173285584227,
+        "rmse_ghs": 29.70337047405197
+      },
+      "mae_delta_reducido_vs_original_ghs": -0.3301036169782563,
+      "mae_delta_reducido_vs_referencia_ghs": 0.3257599531322697,
+      "reducido_supera_original": true,
+      "reducido_supera_referencia": false
+    },
+    "2026-10-29": {
+      "n": 1312,
+      "ridge_original": {
+        "n": 1312,
+        "mae_ghs": 35.71621006873518,
+        "rmse_ghs": 229.7829386662944
+      },
+      "ridge_reducido": {
+        "n": 1312,
+        "mae_ghs": 29.669347536568527,
+        "rmse_ghs": 118.80967575425748
+      },
+      "referencia_1h": {
+        "n": 1312,
+        "mae_ghs": 25.825114833079265,
+        "rmse_ghs": 52.245616188655674
+      },
+      "mae_delta_reducido_vs_original_ghs": -6.046862532166653,
+      "mae_delta_reducido_vs_referencia_ghs": 3.8442327034892614,
+      "reducido_supera_original": true,
+      "reducido_supera_referencia": false
+    },
+    "2026-10-30": {
+      "n": 1056,
+      "ridge_original": {
+        "n": 1056,
+        "mae_ghs": 24.22570208374964,
+        "rmse_ghs": 30.18761115516827
+      },
+      "ridge_reducido": {
+        "n": 1056,
+        "mae_ghs": 23.769074808549078,
+        "rmse_ghs": 29.530217362274318
+      },
+      "referencia_1h": {
+        "n": 1056,
+        "mae_ghs": 23.641305115719703,
+        "rmse_ghs": 29.2997265521026
+      },
+      "mae_delta_reducido_vs_original_ghs": -0.45662727520056023,
+      "mae_delta_reducido_vs_referencia_ghs": 0.127769692829375,
+      "reducido_supera_original": true,
+      "reducido_supera_referencia": false
+    }
+  },
+  "daily_summary": {
+    "days_evaluated": 9,
+    "days_reduced_beats_original": 9,
+    "days_reduced_beats_baseline": 1
+  },
+  "conclusion": {
+    "reduced_beats_original_globally": true,
+    "reduced_beats_baseline_globally": true,
+    "reduced_improvement_vs_original_pct": 6.8120451329713285,
+    "reduced_improvement_vs_baseline_pct": 0.5300567872837795,
+    "model_promotion_recommended": false
+  },
+  "warning": "Prueba prospectiva con pesos fijos y evaluación rolling one-step-ahead. Cada predicción utiliza la muestra real inmediatamente anterior, pero no se reentrena el modelo. Los resultados no autorizan integración en vivo ni sustitución del predictor sin revisión adicional."
+}

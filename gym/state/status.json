@@ -1,0 +1,62 @@
+{
+ "version": "t3os-gym-loop-1.0",
+ "ts": "2026-12-06T02:18:34+00:00",
+ "updated": "2026-12-06T02:18:34+00:00",
+ "updated_epoch": 1796523514,
+ "heartbeat": "2026-12-06T02:18:34+00:00",
+ "bucle": "ACTIVO",
+ "estado": "ACTIVO",
+ "bucle_activo": true,
+ "loop_active": true,
+ "pid": 3004,
+ "ciclos": 954,
+ "intervalo_s": 60.0,
+ "muestras": 986,
+ "precision": null,
+ "ultimo_error_gemelo_pct": null,
+ "p_overheat": null,
+ "fuente_datos": "chip_sim_results.jsonl",
+ "zero": {
+  "hw": 0,
+  "twin": 0,
+  "casi_cero_hw": 0,
+  "casi_cero_twin": 0,
+  "racha": 0,
+  "mejor_racha": 0,
+  "total_checks": 0,
+  "ultimo_cero": null,
+  "min_error_hw": null,
+  "min_error_twin": null,
+  "ultima_conf_cero": null
+ },
+ "ecg": {
+  "bloque": 978955,
+  "epoch_num": 486,
+  "progreso_pct": 59.28,
+  "promedio_epoch_min": 10.69,
+  "cambio_estimado_pct": -6.42,
+  "bloques_restantes": 821,
+  "siguiente_retarget": 979776,
+  "fuente": "cache(+1m)",
+  "ts": "2026-12-06T02:17:29+00:00",
+  "edad_s": 65
+ },
+ "ecg_feats": [
+  0.5928,
+  0.069,
+  -0.642,
+  0.4072
+ ],
+ "twin": {
+  "tipo": "ridge-online AR(1) temp = c1*temp + c2*f + c0",
+  "n": 0,
+  "w": [
+   0.0,
+   0.0,
+   45.0
+  ]
+ },
+ "errores_ciclo": null,
+ "quantum_risk_score": 0.1152,
+ "quantum_days_to_break": 12926
+}

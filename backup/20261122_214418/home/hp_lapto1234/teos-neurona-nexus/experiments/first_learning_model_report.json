@@ -1,0 +1,122 @@
+{
+  "snapshot_sha256": "dfdd8f2533d89190e94f5ef113c2a24a43325df1d51c93ad810ff417b53379a5",
+  "valid_unique_records": 846,
+  "usable_samples": 844,
+  "features": [
+    "hashRate_1h",
+    "hashRate_10m",
+    "hashRate_1m",
+    "hashRate",
+    "expectedHashrate",
+    "temp",
+    "vrTemp",
+    "power",
+    "voltage",
+    "frequency",
+    "fanrpm",
+    "errorPercentage",
+    "wifiRSSI",
+    "delta_hashRate",
+    "delta_hashRate_10m",
+    "delta_hashRate_1h"
+  ],
+  "model": "Ridge regression, alpha=10",
+  "folds": [
+    {
+      "fold": 1,
+      "train_samples": 422,
+      "test_samples": 84,
+      "ridge": {
+        "n": 84,
+        "mae_ghs": 23.752189542887393,
+        "rmse_ghs": 29.271549321448283
+      },
+      "previous_hashRate_1h": {
+        "n": 84,
+        "mae_ghs": 22.745801658333342,
+        "rmse_ghs": 28.41489574784734
+      },
+      "model_improved_mae": false
+    },
+    {
+      "fold": 2,
+      "train_samples": 506,
+      "test_samples": 84,
+      "ridge": {
+        "n": 84,
+        "mae_ghs": 28.87476841316401,
+        "rmse_ghs": 35.56991076824835
+      },
+      "previous_hashRate_1h": {
+        "n": 84,
+        "mae_ghs": 28.39011855476191,
+        "rmse_ghs": 35.18781829235324
+      },
+      "model_improved_mae": false
+    },
+    {
+      "fold": 3,
+      "train_samples": 590,
+      "test_samples": 85,
+      "ridge": {
+        "n": 85,
+        "mae_ghs": 25.98629435169388,
+        "rmse_ghs": 31.99018203649381
+      },
+      "previous_hashRate_1h": {
+        "n": 85,
+        "mae_ghs": 25.366289204705886,
+        "rmse_ghs": 31.161430628275692
+      },
+      "model_improved_mae": false
+    },
+    {
+      "fold": 4,
+      "train_samples": 675,
+      "test_samples": 84,
+      "ridge": {
+        "n": 84,
+        "mae_ghs": 24.13977510268964,
+        "rmse_ghs": 30.88739568227969
+      },
+      "previous_hashRate_1h": {
+        "n": 84,
+        "mae_ghs": 24.413166596428578,
+        "rmse_ghs": 30.805147343532493
+      },
+      "model_improved_mae": true
+    },
+    {
+      "fold": 5,
+      "train_samples": 759,
+      "test_samples": 85,
+      "ridge": {
+        "n": 85,
+        "mae_ghs": 25.145959993163878,
+        "rmse_ghs": 30.271201346801554
+      },
+      "previous_hashRate_1h": {
+        "n": 85,
+        "mae_ghs": 25.171138990588236,
+        "rmse_ghs": 30.471347050082024
+      },
+      "model_improved_mae": true
+    }
+  ],
+  "overall": {
+    "ridge": {
+      "n": 422,
+      "mae_ghs": 25.579732692528808,
+      "rmse_ghs": 31.670180469213626
+    },
+    "previous_hashRate_1h": {
+      "n": 422,
+      "mae_ghs": 25.21754665545024,
+      "rmse_ghs": 31.283846857961862
+    },
+    "mae_improvement_pct": -1.4362461266639122
+  },
+  "training_performed": true,
+  "live_system_modified": false,
+  "bitcoin_block_prediction": false
+}

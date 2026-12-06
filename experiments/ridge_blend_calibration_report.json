@@ -1,0 +1,188 @@
+{
+  "title": "TEOS - Calibracion de mezcla Ridge 7 dias",
+  "integrity": {
+    "snapshot_sha256": "f46afa0c88270dd110907899de5913c32e5353bc67d75a1a2043a4c2c9a200cc",
+    "raw_sha256": "711f28bf3bccb0b9299dd32df9f93ef0ebf6e10c11a5983a79512aafc7c4c111",
+    "previous_cv_report_sha256": "881eeaed5c622f929cebbf1c1df530a277e817f0caeca9dc11e31c49bc7c13d7",
+    "original_experiments_modified": false
+  },
+  "calibration": {
+    "method": "Minimizacion analitica de RMSE",
+    "lambda_unclipped": 0.5295912031091149,
+    "lambda_selected": 0.5295912031091149,
+    "allowed_range": [
+      0.0,
+      1.0
+    ],
+    "folds": 5,
+    "training_window_days": 7,
+    "calibration_cutoff_utc": "2026-11-04T11:53:12.015883+00:00",
+    "holdout_start_exclusive_utc": "2026-11-04T11:53:12.015883+00:00",
+    "holdout_end_inclusive_utc": "2026-11-05T00:37:10.103606+00:00",
+    "holdout_502_pairs_used": false,
+    "future_after_calibration_cutoff_used": false
+  },
+  "global": {
+    "n": 6527,
+    "referencia_1h": {
+      "n": 6527,
+      "mae_ghs": 24.523542757392374,
+      "rmse_ghs": 30.798467427663773
+    },
+    "ridge_7_dias": {
+      "n": 6527,
+      "mae_ghs": 24.528781803078832,
+      "rmse_ghs": 30.795837441534903
+    },
+    "mezcla_calibrada": {
+      "n": 6527,
+      "mae_ghs": 24.516383155301973,
+      "rmse_ghs": 30.786001869786027
+    }
+  },
+  "ordinary_operation_120s": {
+    "n": 6520,
+    "referencia_1h": {
+      "n": 6520,
+      "mae_ghs": 24.519746801947857,
+      "rmse_ghs": 30.79311670478119
+    },
+    "ridge_7_dias": {
+      "n": 6520,
+      "mae_ghs": 24.526039039462894,
+      "rmse_ghs": 30.79128159584518
+    },
+    "mezcla_calibrada": {
+      "n": 6520,
+      "mae_ghs": 24.513134295481652,
+      "rmse_ghs": 30.78107152355766
+    }
+  },
+  "by_historical_block": [
+    {
+      "block": 1,
+      "train_n": 6593,
+      "test_n": 1305,
+      "result": {
+        "n": 1305,
+        "referencia_1h": {
+          "n": 1305,
+          "mae_ghs": 24.95314688904215,
+          "rmse_ghs": 31.11127086013632
+        },
+        "ridge_7_dias": {
+          "n": 1305,
+          "mae_ghs": 24.997269182882064,
+          "rmse_ghs": 31.094865213836123
+        },
+        "mezcla_calibrada": {
+          "n": 1305,
+          "mae_ghs": 24.964523712695357,
+          "rmse_ghs": 31.085201715034064
+        }
+      }
+    },
+    {
+      "block": 2,
+      "train_n": 6590,
+      "test_n": 1300,
+      "result": {
+        "n": 1300,
+        "referencia_1h": {
+          "n": 1300,
+          "mae_ghs": 25.10483708476923,
+          "rmse_ghs": 31.582580073381248
+        },
+        "ridge_7_dias": {
+          "n": 1300,
+          "mae_ghs": 25.11676065064154,
+          "rmse_ghs": 31.57794690856214
+        },
+        "mezcla_calibrada": {
+          "n": 1300,
+          "mae_ghs": 25.10110166280315,
+          "rmse_ghs": 31.568836616321615
+        }
+      }
+    },
+    {
+      "block": 3,
+      "train_n": 7642,
+      "test_n": 1308,
+      "result": {
+        "n": 1308,
+        "referencia_1h": {
+          "n": 1308,
+          "mae_ghs": 24.187080081116214,
+          "rmse_ghs": 30.460505516269553
+        },
+        "ridge_7_dias": {
+          "n": 1308,
+          "mae_ghs": 24.19465181911985,
+          "rmse_ghs": 30.488504969449703
+        },
+        "mezcla_calibrada": {
+          "n": 1308,
+          "mae_ghs": 24.175278799841408,
+          "rmse_ghs": 30.463977759489644
+        }
+      }
+    },
+    {
+      "block": 4,
+      "train_n": 8378,
+      "test_n": 1308,
+      "result": {
+        "n": 1308,
+        "referencia_1h": {
+          "n": 1308,
+          "mae_ghs": 24.609406637461774,
+          "rmse_ghs": 30.86836496801995
+        },
+        "ridge_7_dias": {
+          "n": 1308,
+          "mae_ghs": 24.568712924917723,
+          "rmse_ghs": 30.842748259090182
+        },
+        "mezcla_calibrada": {
+          "n": 1308,
+          "mae_ghs": 24.582780992577444,
+          "rmse_ghs": 30.84741932575982
+        }
+      }
+    },
+    {
+      "block": 5,
+      "train_n": 8492,
+      "test_n": 1306,
+      "result": {
+        "n": 1306,
+        "referencia_1h": {
+          "n": 1306,
+          "mae_ghs": 23.766626377641657,
+          "rmse_ghs": 29.948685104275174
+        },
+        "ridge_7_dias": {
+          "n": 1306,
+          "mae_ghs": 23.770024972434406,
+          "rmse_ghs": 29.954954416211695
+        },
+        "mezcla_calibrada": {
+          "n": 1306,
+          "mae_ghs": 23.761680734655897,
+          "rmse_ghs": 29.944180830461352
+        }
+      }
+    }
+  ],
+  "blocks_won_vs_reference": {
+    "mae": 4,
+    "rmse": 4
+  },
+  "conclusion": {
+    "blend_beats_reference_mae": true,
+    "blend_beats_reference_rmse": true,
+    "ordinary_mae_not_worse": true,
+    "promotion_recommended": false
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "title": "TEOS NEURONA - Selector por episodio operativo",
+  "snapshot_sha256": "dfdd8f2533d89190e94f5ef113c2a24a43325df1d51c93ad810ff417b53379a5",
+  "validation": {
+    "prospective_predictions": 9922,
+    "event_and_habitual_counts_verified": true,
+    "selector_previous_metrics_reproduced": true,
+    "same_fixed_models": true,
+    "future_data_used_for_training": false,
+    "previous_reports_modified": false,
+    "raw_modified": false,
+    "bitaxe_modified": false
+  },
+  "groups": {
+    "funcionamiento_habitual": {
+      "ridge_reducido": {
+        "n": 9858,
+        "mae_ghs": 24.460585378472032,
+        "rmse_ghs": 30.86192879374007,
+        "bias_ghs": 1.2554438313076761
+      },
+      "referencia_1h": {
+        "n": 9858,
+        "mae_ghs": 24.182946591164534,
+        "rmse_ghs": 30.297365675961803,
+        "bias_ghs": -0.0033409279062688074
+      },
+      "seleccion_tendencia_previa": {
+        "n": 9858,
+        "mae_ghs": 24.30703005353778,
+        "rmse_ghs": 30.69884015264987,
+        "bias_ghs": 1.135833879493424
+      }
+    },
+    "anomalia_telemetria_22_octubre": {
+      "ridge_reducido": {
+        "n": 61,
+        "mae_ghs": 2203.0541525849976,
+        "rmse_ghs": 10466.83739491612,
+        "bias_ghs": -629.0673837394229
+      },
+      "referencia_1h": {
+        "n": 61,
+        "mae_ghs": 2355.0936599606557,
+        "rmse_ghs": 10392.922858860094,
+        "bias_ghs": -292.0311239147541
+      },
+      "seleccion_tendencia_previa": {
+        "n": 61,
+        "mae_ghs": 2179.0508386386396,
+        "rmse_ghs": 10391.606406728008,
+        "bias_ghs": -502.3394475511257
+      }
+    },
+    "reinicio_bitaxe_29_octubre": {
+      "ridge_reducido": {
+        "n": 3,
+        "mae_ghs": 2225.4380584102437,
+        "rmse_ghs": 2397.5763054580857,
+        "bias_ghs": 68.0388029228374
+      },
+      "referencia_1h": {
+        "n": 3,
+        "mae_ghs": 725.1712239333334,
+        "rmse_ghs": 885.2101076648711,
+        "bias_ghs": -11.624348933333371
+      },
+      "seleccion_tendencia_previa": {
+        "n": 3,
+        "mae_ghs": 1512.6695829998741,
+        "rmse_ghs": 1630.7391896176516,
+        "bias_ghs": 780.8072783332073
+      }
+    }
+  },
+  "warning": "Los grupos de eventos son análisis retrospectivos. El episodio del reinicio contiene solo tres muestras; sus métricas no permiten generalizaciones."
+}

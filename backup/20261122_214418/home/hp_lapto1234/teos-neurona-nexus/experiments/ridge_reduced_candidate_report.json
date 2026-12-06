@@ -1,0 +1,200 @@
+{
+  "title": "TEOS NEURONA — Evaluación de Ridge reducido",
+  "generated_at_utc": "2026-10-30T19:25:35.422321+00:00",
+  "integrity": {
+    "snapshot_sha256": "dfdd8f2533d89190e94f5ef113c2a24a43325df1d51c93ad810ff417b53379a5",
+    "original_script_sha256": "b1e1a69fd272c09574a89ac866918889065fab5746ed214b98bdd6eaf8bdab7d",
+    "original_report_sha256": "835002b3e7720fcbf9c6d0b6ad450a86ff474d01bf5126aaf75c8d8dc9a752ba",
+    "ablation_report_sha256": "e3d1aee793f10d4d988ae0166b70b0469b6da7038b101ba5fe5a723b3a1445a3",
+    "fold_stability_report_sha256": "9213fe00a9c193a87f4a7724627a11c2079717dceafce54b5af3a2a93d3b1922",
+    "original_files_modified": false
+  },
+  "validation": {
+    "original_experiment_reproduced": true,
+    "out_of_sample_targets": 422,
+    "five_chronological_folds_verified": true,
+    "global_original_metrics_verified": true,
+    "same_targets_for_all_three_methods": true,
+    "training_scaling_only": true,
+    "ridge_alpha": 10.0
+  },
+  "candidate_definition": {
+    "original_feature_count": 16,
+    "reduced_feature_count": 10,
+    "removed_features": [
+      "expectedHashrate",
+      "frequency",
+      "voltage",
+      "fanrpm",
+      "errorPercentage",
+      "hashRate_10m"
+    ],
+    "retained_features": [
+      "hashRate_1h",
+      "hashRate_1m",
+      "hashRate",
+      "temp",
+      "vrTemp",
+      "power",
+      "wifiRSSI",
+      "delta_hashRate",
+      "delta_hashRate_10m",
+      "delta_hashRate_1h"
+    ]
+  },
+  "global": {
+    "ridge_original": {
+      "n": 422,
+      "mae_ghs": 25.579732692528705,
+      "rmse_ghs": 31.67018046921353
+    },
+    "ridge_reducido": {
+      "n": 422,
+      "mae_ghs": 25.367528989113676,
+      "rmse_ghs": 31.507050131388464
+    },
+    "referencia_1h": {
+      "n": 422,
+      "mae_ghs": 25.21754665545024,
+      "rmse_ghs": 31.283846857961862
+    },
+    "mae_delta_reducido_vs_original_ghs": -0.21220370341502814,
+    "mae_improvement_reducido_vs_original_pct": 0.8295774860736068,
+    "mae_delta_reducido_vs_referencia_ghs": 0.14998233366343783,
+    "mae_improvement_reducido_vs_referencia_pct": -0.5947538660784923
+  },
+  "fold_summary": {
+    "reduced_beats_original_by_mae": 5,
+    "total_folds": 5,
+    "reduced_beats_baseline_by_mae": 2
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "train_samples": 422,
+      "test_samples": 84,
+      "ridge_original": {
+        "n": 84,
+        "mae_ghs": 23.752189542887276,
+        "rmse_ghs": 29.271549321448234
+      },
+      "ridge_reducido": {
+        "n": 84,
+        "mae_ghs": 23.37224692398299,
+        "rmse_ghs": 28.956645202289575
+      },
+      "referencia_1h": {
+        "n": 84,
+        "mae_ghs": 22.745801658333342,
+        "rmse_ghs": 28.41489574784734
+      },
+      "mae_delta_reducido_vs_original_ghs": -0.3799426189042876,
+      "mae_delta_reducido_vs_referencia_ghs": 0.6264452656496466,
+      "reducido_supera_original": true,
+      "reducido_supera_referencia": false
+    },
+    {
+      "fold": 2,
+      "train_samples": 506,
+      "test_samples": 84,
+      "ridge_original": {
+        "n": 84,
+        "mae_ghs": 28.874768413163686,
+        "rmse_ghs": 35.569910768247965
+      },
+      "ridge_reducido": {
+        "n": 84,
+        "mae_ghs": 28.516802268275374,
+        "rmse_ghs": 35.23172943587702
+      },
+      "referencia_1h": {
+        "n": 84,
+        "mae_ghs": 28.39011855476191,
+        "rmse_ghs": 35.18781829235324
+      },
+      "mae_delta_reducido_vs_original_ghs": -0.35796614488831224,
+      "mae_delta_reducido_vs_referencia_ghs": 0.12668371351346508,
+      "reducido_supera_original": true,
+      "reducido_supera_referencia": false
+    },
+    {
+      "fold": 3,
+      "train_samples": 590,
+      "test_samples": 85,
+      "ridge_original": {
+        "n": 85,
+        "mae_ghs": 25.986294351693918,
+        "rmse_ghs": 31.99018203649379
+      },
+      "ridge_reducido": {
+        "n": 85,
+        "mae_ghs": 25.835437049082035,
+        "rmse_ghs": 31.889651000848257
+      },
+      "referencia_1h": {
+        "n": 85,
+        "mae_ghs": 25.366289204705886,
+        "rmse_ghs": 31.161430628275692
+      },
+      "mae_delta_reducido_vs_original_ghs": -0.15085730261188246,
+      "mae_delta_reducido_vs_referencia_ghs": 0.469147844376149,
+      "reducido_supera_original": true,
+      "reducido_supera_referencia": false
+    },
+    {
+      "fold": 4,
+      "train_samples": 675,
+      "test_samples": 84,
+      "ridge_original": {
+        "n": 84,
+        "mae_ghs": 24.139775102689526,
+        "rmse_ghs": 30.887395682279674
+      },
+      "ridge_reducido": {
+        "n": 84,
+        "mae_ghs": 24.087323008188633,
+        "rmse_ghs": 30.90792831674512
+      },
+      "referencia_1h": {
+        "n": 84,
+        "mae_ghs": 24.413166596428578,
+        "rmse_ghs": 30.805147343532493
+      },
+      "mae_delta_reducido_vs_original_ghs": -0.052452094500893054,
+      "mae_delta_reducido_vs_referencia_ghs": -0.32584358823994464,
+      "reducido_supera_original": true,
+      "reducido_supera_referencia": true
+    },
+    {
+      "fold": 5,
+      "train_samples": 759,
+      "test_samples": 85,
+      "ridge_original": {
+        "n": 85,
+        "mae_ghs": 25.14595999316386,
+        "rmse_ghs": 30.27120134680156
+      },
+      "ridge_reducido": {
+        "n": 85,
+        "mae_ghs": 25.024350816428843,
+        "rmse_ghs": 30.201480963749386
+      },
+      "referencia_1h": {
+        "n": 85,
+        "mae_ghs": 25.171138990588236,
+        "rmse_ghs": 30.471347050082024
+      },
+      "mae_delta_reducido_vs_original_ghs": -0.12160917673501714,
+      "mae_delta_reducido_vs_referencia_ghs": -0.1467881741593935,
+      "reducido_supera_original": true,
+      "reducido_supera_referencia": true
+    }
+  ],
+  "conclusion": {
+    "reduced_improves_global_mae_vs_original": true,
+    "reduced_beats_original_in_majority_of_folds": true,
+    "reduced_beats_baseline_globally": false,
+    "promotion_authorized": false
+  },
+  "warning": "Esta variante fue seleccionada tras analizar el mismo histórico utilizado para evaluarla. El resultado es exploratorio y no autoriza sustituir el modelo original. Se requiere validación con datos futuros independientes."
+}

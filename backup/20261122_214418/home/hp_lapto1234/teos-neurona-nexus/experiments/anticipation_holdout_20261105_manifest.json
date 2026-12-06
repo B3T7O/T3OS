@@ -1,0 +1,21 @@
+{
+  "project": "TEOS NEURONA NEXUS",
+  "purpose": "Evaluación prospectiva de anticipación",
+  "cutoff_utc": "2026-11-05T00:37:10.103606+00:00",
+  "context_rows": 2,
+  "holdout_rows": 694,
+  "first_holdout_timestamp": "2026-11-05T00:38:16.102684+00:00",
+  "last_holdout_timestamp": "2026-11-05T13:20:41.873236+00:00",
+  "horizon_pairs": {
+    "5_minutos": 689,
+    "10_minutos": 681,
+    "15_minutos": 680
+  },
+  "target_tolerance_seconds": 90,
+  "training_snapshot_sha256": "f46afa0c88270dd110907899de5913c32e5353bc67d75a1a2043a4c2c9a200cc",
+  "source_raw_sha256": "5f0849d74adf26f3122890ec5ad6329fc1cb9865be746cfaf53b4f11cc4a8b88",
+  "holdout_sha256": "3ef9a3675edacee4c1e133b9c795f13634f76da62f77a202e26617c4173672b8",
+  "invalid_records": 4,
+  "duplicate_timestamps": 0,
+  "used_for_training": false
+}

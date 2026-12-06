@@ -1,0 +1,391 @@
+{
+  "title": "TEOS NEURONA — Evaluación prospectiva Ridge residual",
+  "integrity": {
+    "snapshot_sha256": "dfdd8f2533d89190e94f5ef113c2a24a43325df1d51c93ad810ff417b53379a5",
+    "raw_sha256": "53edf286cc6c2bb629e62b604a0abb0198c93c2dde6212b60da81dcc0dbf0b05",
+    "original_script_sha256": "b1e1a69fd272c09574a89ac866918889065fab5746ed214b98bdd6eaf8bdab7d",
+    "original_report_sha256": "835002b3e7720fcbf9c6d0b6ad450a86ff474d01bf5126aaf75c8d8dc9a752ba",
+    "original_files_modified": false
+  },
+  "validation": {
+    "training_samples": 844,
+    "training_cutoff_utc": "2026-10-21T02:08:23.192715+00:00",
+    "future_raw_rows": 14229,
+    "valid_future_pairs": 14229,
+    "skipped_pairs": 0,
+    "invalid_raw_records": 4,
+    "duplicate_raw_timestamps": 0,
+    "historical_context_matches": true,
+    "future_data_used_for_training": false,
+    "model_refitted_during_evaluation": false,
+    "rolling_one_step_ahead": true,
+    "ridge_alpha": 10.0,
+    "features": [
+      "hashRate_1h",
+      "hashRate_1m",
+      "hashRate",
+      "temp",
+      "vrTemp",
+      "power",
+      "wifiRSSI",
+      "delta_hashRate",
+      "delta_hashRate_10m",
+      "delta_hashRate_1h"
+    ],
+    "promotion_authorized": false
+  },
+  "candidate_definition": {
+    "training_target": "hashRate_actual - baseline_1h_previo",
+    "final_prediction": "baseline_1h_previo + residuo_estimado",
+    "scaling": "Solo con muestras históricas de entrenamiento"
+  },
+  "evaluation_period_utc": {
+    "first_target": "2026-10-21T02:09:29.061667+00:00",
+    "last_target": "2026-11-03T02:39:33.942499+00:00"
+  },
+  "global": {
+    "referencia_1h": {
+      "n": 14229,
+      "mae_ghs": 34.485523953665044,
+      "rmse_ghs": 681.2833495731543
+    },
+    "ridge_reducido_absoluto": {
+      "n": 14229,
+      "mae_ghs": 34.416455066843234,
+      "rmse_ghs": 686.9015772606182
+    },
+    "ridge_residual": {
+      "n": 14229,
+      "mae_ghs": 34.45940018158369,
+      "rmse_ghs": 686.9489021755343
+    },
+    "ridge_reducido_absoluto_delta_mae_vs_referencia": -0.06906888682181034,
+    "ridge_reducido_absoluto_delta_rmse_vs_referencia": 5.6182276874639,
+    "ridge_residual_delta_mae_vs_referencia": -0.026123772081355412,
+    "ridge_residual_delta_rmse_vs_referencia": 5.665552602379989
+  },
+  "by_interval": {
+    "hasta_120_segundos": {
+      "referencia_1h": {
+        "n": 14208,
+        "mae_ghs": 34.49365145104167,
+        "rmse_ghs": 681.785267161331
+      },
+      "ridge_reducido_absoluto": {
+        "n": 14208,
+        "mae_ghs": 34.42636165985825,
+        "rmse_ghs": 687.4076497316393
+      },
+      "ridge_residual": {
+        "n": 14208,
+        "mae_ghs": 34.469361860845844,
+        "rmse_ghs": 687.4550091265768
+      },
+      "ridge_reducido_absoluto_delta_mae_vs_referencia": -0.06728979118341982,
+      "ridge_reducido_absoluto_delta_rmse_vs_referencia": 5.622382570308218,
+      "ridge_residual_delta_mae_vs_referencia": -0.02428959019582777,
+      "ridge_residual_delta_rmse_vs_referencia": 5.669741965245748
+    },
+    "superiores_a_120_segundos": {
+      "referencia_1h": {
+        "n": 21,
+        "mae_ghs": 28.986691442857126,
+        "rmse_ghs": 35.66421860203518
+      },
+      "ridge_reducido_absoluto": {
+        "n": 21,
+        "mae_ghs": 27.71393727839771,
+        "rmse_ghs": 35.753367852159116
+      },
+      "ridge_residual": {
+        "n": 21,
+        "mae_ghs": 27.719612612219915,
+        "rmse_ghs": 35.760857764780575
+      },
+      "ridge_reducido_absoluto_delta_mae_vs_referencia": -1.272754164459414,
+      "ridge_reducido_absoluto_delta_rmse_vs_referencia": 0.08914925012393837,
+      "ridge_residual_delta_mae_vs_referencia": -1.2670788306372103,
+      "ridge_residual_delta_rmse_vs_referencia": 0.0966391627453973
+    }
+  },
+  "by_utc_day": {
+    "2026-10-21": {
+      "referencia_1h": {
+        "n": 949,
+        "mae_ghs": 24.535635077344573,
+        "rmse_ghs": 30.405089791660853
+      },
+      "ridge_reducido_absoluto": {
+        "n": 949,
+        "mae_ghs": 24.78155850255241,
+        "rmse_ghs": 30.706970369143637
+      },
+      "ridge_residual": {
+        "n": 949,
+        "mae_ghs": 24.781584530284505,
+        "rmse_ghs": 30.707480519309712
+      },
+      "ridge_reducido_absoluto_delta_mae_vs_referencia": 0.24592342520783816,
+      "ridge_reducido_absoluto_delta_rmse_vs_referencia": 0.30188057748278396,
+      "ridge_residual_delta_mae_vs_referencia": 0.2459494529399322,
+      "ridge_residual_delta_rmse_vs_referencia": 0.3023907276488593
+    },
+    "2026-10-22": {
+      "referencia_1h": {
+        "n": 1315,
+        "mae_ghs": 132.89172251885935,
+        "rmse_ghs": 2238.6153770543847
+      },
+      "ridge_reducido_absoluto": {
+        "n": 1315,
+        "mae_ghs": 126.0237669983085,
+        "rmse_ghs": 2254.557042043947
+      },
+      "ridge_residual": {
+        "n": 1315,
+        "mae_ghs": 126.49681482113442,
+        "rmse_ghs": 2254.72034052101
+      },
+      "ridge_reducido_absoluto_delta_mae_vs_referencia": -6.867955520550851,
+      "ridge_reducido_absoluto_delta_rmse_vs_referencia": 15.941664989562469,
+      "ridge_residual_delta_mae_vs_referencia": -6.394907697724932,
+      "ridge_residual_delta_rmse_vs_referencia": 16.104963466625122
+    },
+    "2026-10-23": {
+      "referencia_1h": {
+        "n": 1309,
+        "mae_ghs": 23.827559644461417,
+        "rmse_ghs": 29.67089716746746
+      },
+      "ridge_reducido_absoluto": {
+        "n": 1309,
+        "mae_ghs": 23.926840068508085,
+        "rmse_ghs": 29.812321539699116
+      },
+      "ridge_residual": {
+        "n": 1309,
+        "mae_ghs": 23.92686554082945,
+        "rmse_ghs": 29.812466601598388
+      },
+      "ridge_reducido_absoluto_delta_mae_vs_referencia": 0.09928042404666826,
+      "ridge_reducido_absoluto_delta_rmse_vs_referencia": 0.1414243722316577,
+      "ridge_residual_delta_mae_vs_referencia": 0.09930589636803333,
+      "ridge_residual_delta_rmse_vs_referencia": 0.14156943413092904
+    },
+    "2026-10-24": {
+      "referencia_1h": {
+        "n": 898,
+        "mae_ghs": 24.543289354899777,
+        "rmse_ghs": 30.816684680423446
+      },
+      "ridge_reducido_absoluto": {
+        "n": 898,
+        "mae_ghs": 24.90295041271309,
+        "rmse_ghs": 31.215998367550995
+      },
+      "ridge_residual": {
+        "n": 898,
+        "mae_ghs": 24.90242833105782,
+        "rmse_ghs": 31.21550008495727
+      },
+      "ridge_reducido_absoluto_delta_mae_vs_referencia": 0.35966105781331237,
+      "ridge_reducido_absoluto_delta_rmse_vs_referencia": 0.3993136871275489,
+      "ridge_residual_delta_mae_vs_referencia": 0.359138976158043,
+      "ridge_residual_delta_rmse_vs_referencia": 0.39881540453382414
+    },
+    "2026-10-26": {
+      "referencia_1h": {
+        "n": 1119,
+        "mae_ghs": 24.377740583646112,
+        "rmse_ghs": 30.858674907328552
+      },
+      "ridge_reducido_absoluto": {
+        "n": 1119,
+        "mae_ghs": 24.803891821000306,
+        "rmse_ghs": 31.43158818076627
+      },
+      "ridge_residual": {
+        "n": 1119,
+        "mae_ghs": 24.804879594163047,
+        "rmse_ghs": 31.43304008176884
+      },
+      "ridge_reducido_absoluto_delta_mae_vs_referencia": 0.426151237354194,
+      "ridge_reducido_absoluto_delta_rmse_vs_referencia": 0.5729132734377167,
+      "ridge_residual_delta_mae_vs_referencia": 0.42713901051693526,
+      "ridge_residual_delta_rmse_vs_referencia": 0.5743651744402882
+    },
+    "2026-10-27": {
+      "referencia_1h": {
+        "n": 1305,
+        "mae_ghs": 23.80754516291187,
+        "rmse_ghs": 30.026600955395242
+      },
+      "ridge_reducido_absoluto": {
+        "n": 1305,
+        "mae_ghs": 24.14340956634657,
+        "rmse_ghs": 30.449387224362642
+      },
+      "ridge_residual": {
+        "n": 1305,
+        "mae_ghs": 24.143862103044224,
+        "rmse_ghs": 30.45039715441742
+      },
+      "ridge_reducido_absoluto_delta_mae_vs_referencia": 0.33586440343469803,
+      "ridge_reducido_absoluto_delta_rmse_vs_referencia": 0.4227862689673998,
+      "ridge_residual_delta_mae_vs_referencia": 0.33631694013235247,
+      "ridge_residual_delta_rmse_vs_referencia": 0.4237961990221777
+    },
+    "2026-10-28": {
+      "referencia_1h": {
+        "n": 659,
+        "mae_ghs": 23.929173285584227,
+        "rmse_ghs": 29.70337047405197
+      },
+      "ridge_reducido_absoluto": {
+        "n": 659,
+        "mae_ghs": 24.254933238716497,
+        "rmse_ghs": 30.165920932551508
+      },
+      "ridge_residual": {
+        "n": 659,
+        "mae_ghs": 24.25483798895611,
+        "rmse_ghs": 30.16592785087867
+      },
+      "ridge_reducido_absoluto_delta_mae_vs_referencia": 0.3257599531322697,
+      "ridge_reducido_absoluto_delta_rmse_vs_referencia": 0.462550458499539,
+      "ridge_residual_delta_mae_vs_referencia": 0.32566470337188136,
+      "ridge_residual_delta_rmse_vs_referencia": 0.4625573768267017
+    },
+    "2026-10-29": {
+      "referencia_1h": {
+        "n": 1312,
+        "mae_ghs": 25.825114833079265,
+        "rmse_ghs": 52.245616188655674
+      },
+      "ridge_reducido_absoluto": {
+        "n": 1312,
+        "mae_ghs": 29.669347536568527,
+        "rmse_ghs": 118.80967575425748
+      },
+      "ridge_residual": {
+        "n": 1312,
+        "mae_ghs": 29.66027523603449,
+        "rmse_ghs": 118.67082435050204
+      },
+      "ridge_reducido_absoluto_delta_mae_vs_referencia": 3.8442327034892614,
+      "ridge_reducido_absoluto_delta_rmse_vs_referencia": 66.56405956560181,
+      "ridge_residual_delta_mae_vs_referencia": 3.835160402955225,
+      "ridge_residual_delta_rmse_vs_referencia": 66.42520816184637
+    },
+    "2026-10-30": {
+      "referencia_1h": {
+        "n": 1299,
+        "mae_ghs": 24.198903473210162,
+        "rmse_ghs": 30.207315070117186
+      },
+      "ridge_reducido_absoluto": {
+        "n": 1299,
+        "mae_ghs": 24.404504913234707,
+        "rmse_ghs": 30.48572483383666
+      },
+      "ridge_residual": {
+        "n": 1299,
+        "mae_ghs": 24.404421573453913,
+        "rmse_ghs": 30.485393048424122
+      },
+      "ridge_reducido_absoluto_delta_mae_vs_referencia": 0.2056014400245445,
+      "ridge_reducido_absoluto_delta_rmse_vs_referencia": 0.27840976371947335,
+      "ridge_residual_delta_mae_vs_referencia": 0.20551810024375072,
+      "ridge_residual_delta_rmse_vs_referencia": 0.2780779783069356
+    },
+    "2026-10-31": {
+      "referencia_1h": {
+        "n": 1310,
+        "mae_ghs": 24.928711172061067,
+        "rmse_ghs": 31.042016518559898
+      },
+      "ridge_reducido_absoluto": {
+        "n": 1310,
+        "mae_ghs": 25.387866277022884,
+        "rmse_ghs": 31.551382148178142
+      },
+      "ridge_residual": {
+        "n": 1310,
+        "mae_ghs": 25.387307926478478,
+        "rmse_ghs": 31.551029955850684
+      },
+      "ridge_reducido_absoluto_delta_mae_vs_referencia": 0.4591551049618161,
+      "ridge_reducido_absoluto_delta_rmse_vs_referencia": 0.5093656296182445,
+      "ridge_residual_delta_mae_vs_referencia": 0.4585967544174103,
+      "ridge_residual_delta_rmse_vs_referencia": 0.5090134372907862
+    },
+    "2026-11-01": {
+      "referencia_1h": {
+        "n": 1301,
+        "mae_ghs": 24.540141804073787,
+        "rmse_ghs": 31.116551506963333
+      },
+      "ridge_reducido_absoluto": {
+        "n": 1301,
+        "mae_ghs": 24.720263821618936,
+        "rmse_ghs": 31.434552666716048
+      },
+      "ridge_residual": {
+        "n": 1301,
+        "mae_ghs": 24.720053975855105,
+        "rmse_ghs": 31.4334656454922
+      },
+      "ridge_reducido_absoluto_delta_mae_vs_referencia": 0.18012201754514834,
+      "ridge_reducido_absoluto_delta_rmse_vs_referencia": 0.3180011597527148,
+      "ridge_residual_delta_mae_vs_referencia": 0.1799121717813179,
+      "ridge_residual_delta_rmse_vs_referencia": 0.3169141385288654
+    },
+    "2026-11-02": {
+      "referencia_1h": {
+        "n": 1306,
+        "mae_ghs": 24.49100656929556,
+        "rmse_ghs": 30.780222387189212
+      },
+      "ridge_reducido_absoluto": {
+        "n": 1306,
+        "mae_ghs": 24.521135189211687,
+        "rmse_ghs": 30.86880898606458
+      },
+      "ridge_residual": {
+        "n": 1306,
+        "mae_ghs": 24.52185023433391,
+        "rmse_ghs": 30.86939441822816
+      },
+      "ridge_reducido_absoluto_delta_mae_vs_referencia": 0.03012861991612681,
+      "ridge_reducido_absoluto_delta_rmse_vs_referencia": 0.08858659887536646,
+      "ridge_residual_delta_mae_vs_referencia": 0.030843665038350565,
+      "ridge_residual_delta_rmse_vs_referencia": 0.08917203103894877
+    },
+    "2026-11-03": {
+      "referencia_1h": {
+        "n": 147,
+        "mae_ghs": 23.299712925850343,
+        "rmse_ghs": 29.307977840252992
+      },
+      "ridge_reducido_absoluto": {
+        "n": 147,
+        "mae_ghs": 23.616268747065998,
+        "rmse_ghs": 29.972409447755776
+      },
+      "ridge_residual": {
+        "n": 147,
+        "mae_ghs": 23.615367683778047,
+        "rmse_ghs": 29.970693893273385
+      },
+      "ridge_reducido_absoluto_delta_mae_vs_referencia": 0.31655582121565473,
+      "ridge_reducido_absoluto_delta_rmse_vs_referencia": 0.6644316075027845,
+      "ridge_residual_delta_mae_vs_referencia": 0.31565475792770314,
+      "ridge_residual_delta_rmse_vs_referencia": 0.662716053020393
+    }
+  },
+  "conclusion": {
+    "residual_beats_reference_mae": true,
+    "residual_beats_reference_rmse": false,
+    "promotion_recommended": false
+  }
+}

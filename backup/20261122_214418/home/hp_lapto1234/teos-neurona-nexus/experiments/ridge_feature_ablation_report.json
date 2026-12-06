@@ -1,0 +1,232 @@
+{
+  "title": "TEOS NEURONA — Ablación individual Ridge",
+  "snapshot_sha256": "dfdd8f2533d89190e94f5ef113c2a24a43325df1d51c93ad810ff417b53379a5",
+  "ridge_alpha": 10.0,
+  "validation": {
+    "original_experiment_reproduced": true,
+    "oos_predictions": 422,
+    "five_chronological_folds": true,
+    "global_metrics_verified": true,
+    "same_targets_all_variants": true,
+    "original_files_modified": false
+  },
+  "full_model": {
+    "n": 422,
+    "mae_ghs": 25.579732692528705,
+    "rmse_ghs": 31.67018046921353
+  },
+  "baseline_1h": {
+    "n": 422,
+    "mae_ghs": 25.21754665545024,
+    "rmse_ghs": 31.283846857961862
+  },
+  "feature_ablation": {
+    "hashRate_1h": {
+      "without_feature": {
+        "n": 422,
+        "mae_ghs": 25.585730203607454,
+        "rmse_ghs": 31.685818843587793
+      },
+      "mae_delta_vs_full_ghs": 0.005997511078749795,
+      "rmse_delta_vs_full_ghs": 0.015638374374262298,
+      "constant_training_folds": [],
+      "interpretation": "la característica aporta señal incremental"
+    },
+    "hashRate_10m": {
+      "without_feature": {
+        "n": 422,
+        "mae_ghs": 25.510340091027135,
+        "rmse_ghs": 31.630590019153612
+      },
+      "mae_delta_vs_full_ghs": -0.06939260150156912,
+      "rmse_delta_vs_full_ghs": -0.03959045005991868,
+      "constant_training_folds": [],
+      "interpretation": "eliminarla mejora el MAE"
+    },
+    "hashRate_1m": {
+      "without_feature": {
+        "n": 422,
+        "mae_ghs": 25.618087418094383,
+        "rmse_ghs": 31.664574685455374
+      },
+      "mae_delta_vs_full_ghs": 0.03835472556567865,
+      "rmse_delta_vs_full_ghs": -0.005605783758156235,
+      "constant_training_folds": [],
+      "interpretation": "la característica aporta señal incremental"
+    },
+    "hashRate": {
+      "without_feature": {
+        "n": 422,
+        "mae_ghs": 25.59201828813457,
+        "rmse_ghs": 31.654028640288157
+      },
+      "mae_delta_vs_full_ghs": 0.012285595605867172,
+      "rmse_delta_vs_full_ghs": -0.01615182892537348,
+      "constant_training_folds": [],
+      "interpretation": "la característica aporta señal incremental"
+    },
+    "expectedHashrate": {
+      "without_feature": {
+        "n": 422,
+        "mae_ghs": 25.579732692528705,
+        "rmse_ghs": 31.67018046921353
+      },
+      "mae_delta_vs_full_ghs": 0.0,
+      "rmse_delta_vs_full_ghs": 0.0,
+      "constant_training_folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "interpretation": "sin diferencia apreciable en MAE"
+    },
+    "temp": {
+      "without_feature": {
+        "n": 422,
+        "mae_ghs": 25.624484532631442,
+        "rmse_ghs": 31.709325935888913
+      },
+      "mae_delta_vs_full_ghs": 0.04475184010273736,
+      "rmse_delta_vs_full_ghs": 0.03914546667538232,
+      "constant_training_folds": [],
+      "interpretation": "la característica aporta señal incremental"
+    },
+    "vrTemp": {
+      "without_feature": {
+        "n": 422,
+        "mae_ghs": 25.556476972922354,
+        "rmse_ghs": 31.6498688159128
+      },
+      "mae_delta_vs_full_ghs": -0.02325571960635031,
+      "rmse_delta_vs_full_ghs": -0.02031165330073037,
+      "constant_training_folds": [],
+      "interpretation": "eliminarla mejora el MAE"
+    },
+    "power": {
+      "without_feature": {
+        "n": 422,
+        "mae_ghs": 25.508781451561063,
+        "rmse_ghs": 31.64850083512591
+      },
+      "mae_delta_vs_full_ghs": -0.07095124096764138,
+      "rmse_delta_vs_full_ghs": -0.02167963408762219,
+      "constant_training_folds": [],
+      "interpretation": "eliminarla mejora el MAE"
+    },
+    "voltage": {
+      "without_feature": {
+        "n": 422,
+        "mae_ghs": 25.557122805260523,
+        "rmse_ghs": 31.65496256369626
+      },
+      "mae_delta_vs_full_ghs": -0.022609887268181694,
+      "rmse_delta_vs_full_ghs": -0.015217905517271646,
+      "constant_training_folds": [],
+      "interpretation": "eliminarla mejora el MAE"
+    },
+    "frequency": {
+      "without_feature": {
+        "n": 422,
+        "mae_ghs": 25.579732692528705,
+        "rmse_ghs": 31.67018046921353
+      },
+      "mae_delta_vs_full_ghs": 0.0,
+      "rmse_delta_vs_full_ghs": 0.0,
+      "constant_training_folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "interpretation": "sin diferencia apreciable en MAE"
+    },
+    "fanrpm": {
+      "without_feature": {
+        "n": 422,
+        "mae_ghs": 25.530807045555992,
+        "rmse_ghs": 31.640991514319943
+      },
+      "mae_delta_vs_full_ghs": -0.0489256469727124,
+      "rmse_delta_vs_full_ghs": -0.02918895489358775,
+      "constant_training_folds": [],
+      "interpretation": "eliminarla mejora el MAE"
+    },
+    "errorPercentage": {
+      "without_feature": {
+        "n": 422,
+        "mae_ghs": 25.506682515719028,
+        "rmse_ghs": 31.593068557993472
+      },
+      "mae_delta_vs_full_ghs": -0.07305017680967651,
+      "rmse_delta_vs_full_ghs": -0.077111911220058,
+      "constant_training_folds": [],
+      "interpretation": "eliminarla mejora el MAE"
+    },
+    "wifiRSSI": {
+      "without_feature": {
+        "n": 422,
+        "mae_ghs": 25.56813007576721,
+        "rmse_ghs": 31.65710134910086
+      },
+      "mae_delta_vs_full_ghs": -0.011602616761493323,
+      "rmse_delta_vs_full_ghs": -0.013079120112671205,
+      "constant_training_folds": [],
+      "interpretation": "eliminarla mejora el MAE"
+    },
+    "delta_hashRate": {
+      "without_feature": {
+        "n": 422,
+        "mae_ghs": 25.551810572914064,
+        "rmse_ghs": 31.634765010284756
+      },
+      "mae_delta_vs_full_ghs": -0.027922119614640195,
+      "rmse_delta_vs_full_ghs": -0.03541545892877451,
+      "constant_training_folds": [],
+      "interpretation": "eliminarla mejora el MAE"
+    },
+    "delta_hashRate_10m": {
+      "without_feature": {
+        "n": 422,
+        "mae_ghs": 25.659634674501696,
+        "rmse_ghs": 31.694022077778286
+      },
+      "mae_delta_vs_full_ghs": 0.07990198197299136,
+      "rmse_delta_vs_full_ghs": 0.023841608564755035,
+      "constant_training_folds": [],
+      "interpretation": "la característica aporta señal incremental"
+    },
+    "delta_hashRate_1h": {
+      "without_feature": {
+        "n": 422,
+        "mae_ghs": 25.538753816119243,
+        "rmse_ghs": 31.634846159185987
+      },
+      "mae_delta_vs_full_ghs": -0.04097887640946141,
+      "rmse_delta_vs_full_ghs": -0.035334310027543836,
+      "constant_training_folds": [],
+      "interpretation": "eliminarla mejora el MAE"
+    }
+  },
+  "ranking_by_contribution_to_mae": [
+    "delta_hashRate_10m",
+    "temp",
+    "hashRate_1m",
+    "hashRate",
+    "hashRate_1h",
+    "expectedHashrate",
+    "frequency",
+    "wifiRSSI",
+    "voltage",
+    "vrTemp",
+    "delta_hashRate",
+    "delta_hashRate_1h",
+    "fanrpm",
+    "hashRate_10m",
+    "power",
+    "errorPercentage"
+  ],
+  "interpretation": "Delta positivo: retirar la característica empeora el MAE; delta negativo: retirarla mejora el MAE. Es una medición de contribución incremental condicionada a las demás características y a alpha=10."
+}

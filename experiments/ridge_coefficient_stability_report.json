@@ -1,0 +1,989 @@
+{
+  "title": "TEOS NEURONA — Estabilidad de coeficientes Ridge",
+  "generated_at_utc": "2026-10-30T19:15:51.371371+00:00",
+  "integrity": {
+    "snapshot_sha256": "dfdd8f2533d89190e94f5ef113c2a24a43325df1d51c93ad810ff417b53379a5",
+    "original_script_sha256": "b1e1a69fd272c09574a89ac866918889065fab5746ed214b98bdd6eaf8bdab7d",
+    "original_report_sha256": "835002b3e7720fcbf9c6d0b6ad450a86ff474d01bf5126aaf75c8d8dc9a752ba",
+    "original_files_modified": false
+  },
+  "validation": {
+    "original_experiment_reproduced": true,
+    "out_of_sample_predictions": 422,
+    "five_folds_verified": true,
+    "global_metrics_verified": true,
+    "ridge_alpha": 10.0
+  },
+  "methodology": {
+    "feature_count": 16,
+    "features": [
+      "hashRate_1h",
+      "hashRate_10m",
+      "hashRate_1m",
+      "hashRate",
+      "expectedHashrate",
+      "temp",
+      "vrTemp",
+      "power",
+      "voltage",
+      "frequency",
+      "fanrpm",
+      "errorPercentage",
+      "wifiRSSI",
+      "delta_hashRate",
+      "delta_hashRate_10m",
+      "delta_hashRate_1h"
+    ],
+    "coefficient_units": "GH/s por una desviación estándar de la característica en el conjunto de entrenamiento del tramo.",
+    "raw_unit_beta": "Coeficiente expresado por unidad original de cada variable.",
+    "importance_share": "Porcentaje de valor absoluto del coeficiente estandarizado respecto a la suma de valores absolutos del tramo.",
+    "near_zero_threshold": 1e-08,
+    "high_correlation_threshold": 0.9
+  },
+  "overall_metrics": {
+    "ridge": {
+      "n": 422,
+      "mae_ghs": 25.579732692528808,
+      "rmse_ghs": 31.670180469213626
+    },
+    "previous_hashRate_1h": {
+      "n": 422,
+      "mae_ghs": 25.21754665545024,
+      "rmse_ghs": 31.283846857961862
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "train_samples": 422,
+      "test_samples": 84,
+      "ridge_metrics": {
+        "n": 84,
+        "mae_ghs": 23.752189542887393,
+        "rmse_ghs": 29.271549321448283
+      },
+      "baseline_1h_metrics": {
+        "n": 84,
+        "mae_ghs": 22.745801658333342,
+        "rmse_ghs": 28.41489574784734
+      },
+      "intercept_standardized_model": 1068.7658383345984,
+      "coefficients": {
+        "hashRate_1h": {
+          "standardized_beta": -0.31170079328595857,
+          "raw_unit_beta": -0.24440838280885052,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 1.608426389006012
+        },
+        "hashRate_10m": {
+          "standardized_beta": -2.139293725427124,
+          "raw_unit_beta": -0.7172264057229032,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 11.039100816965977
+        },
+        "hashRate_1m": {
+          "standardized_beta": 2.2098866520888385,
+          "raw_unit_beta": 0.24179755635963918,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 11.403371709326848
+        },
+        "hashRate": {
+          "standardized_beta": 1.6856817072966952,
+          "raw_unit_beta": 0.05672084628445008,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 8.698389609144606
+        },
+        "expectedHashrate": {
+          "standardized_beta": 0.0,
+          "raw_unit_beta": 0.0,
+          "sign": "cercano_a_cero",
+          "absolute_importance_share_pct": 0.0
+        },
+        "temp": {
+          "standardized_beta": 0.1382016080493617,
+          "raw_unit_beta": 1.353949238615402,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 0.7131425975734679
+        },
+        "vrTemp": {
+          "standardized_beta": 0.8626560606172362,
+          "raw_unit_beta": 1.7944372390614631,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 4.451444469888801
+        },
+        "power": {
+          "standardized_beta": -1.8629757210791678,
+          "raw_unit_beta": -53.07691168930393,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 9.61325532820266
+        },
+        "voltage": {
+          "standardized_beta": -0.022502732652422492,
+          "raw_unit_beta": -0.007886258759714477,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 0.11611773149931874
+        },
+        "frequency": {
+          "standardized_beta": 0.0,
+          "raw_unit_beta": 0.0,
+          "sign": "cercano_a_cero",
+          "absolute_importance_share_pct": 0.0
+        },
+        "fanrpm": {
+          "standardized_beta": -0.7334697151772551,
+          "raw_unit_beta": -0.007241545985912789,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 3.784822082071246
+        },
+        "errorPercentage": {
+          "standardized_beta": 1.7443850360642834,
+          "raw_unit_beta": 93.47374227696416,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 9.001308257881128
+        },
+        "wifiRSSI": {
+          "standardized_beta": 0.6341114228573351,
+          "raw_unit_beta": 0.2770734632251205,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 3.2721172613705796
+        },
+        "delta_hashRate": {
+          "standardized_beta": -1.2356026900869626,
+          "raw_unit_beta": -0.030145362678854395,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 6.375909256154641
+        },
+        "delta_hashRate_10m": {
+          "standardized_beta": -3.6374082026768133,
+          "raw_unit_beta": -2.6911609076657896,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 18.7696132534542
+        },
+        "delta_hashRate_1h": {
+          "standardized_beta": 2.1613628842338417,
+          "raw_unit_beta": 13.34325335446379,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 11.152981237460525
+        }
+      },
+      "high_correlations_training_only": []
+    },
+    {
+      "fold": 2,
+      "train_samples": 506,
+      "test_samples": 84,
+      "ridge_metrics": {
+        "n": 84,
+        "mae_ghs": 28.87476841316401,
+        "rmse_ghs": 35.56991076824835
+      },
+      "baseline_1h_metrics": {
+        "n": 84,
+        "mae_ghs": 28.39011855476191,
+        "rmse_ghs": 35.18781829235324
+      },
+      "intercept_standardized_model": 1069.3643394752978,
+      "coefficients": {
+        "hashRate_1h": {
+          "standardized_beta": -0.310411028248091,
+          "raw_unit_beta": -0.2617984186582424,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 2.1382808862363794
+        },
+        "hashRate_10m": {
+          "standardized_beta": -2.020224201981757,
+          "raw_unit_beta": -0.6877057071053144,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 13.916408902705601
+        },
+        "hashRate_1m": {
+          "standardized_beta": 2.587431586839436,
+          "raw_unit_beta": 0.2772825307608536,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 17.823643501999374
+        },
+        "hashRate": {
+          "standardized_beta": 0.9783009560454526,
+          "raw_unit_beta": 0.033192780119546114,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 6.739071891565865
+        },
+        "expectedHashrate": {
+          "standardized_beta": 0.0,
+          "raw_unit_beta": 0.0,
+          "sign": "cercano_a_cero",
+          "absolute_importance_share_pct": 0.0
+        },
+        "temp": {
+          "standardized_beta": 0.0001104403950655897,
+          "raw_unit_beta": 0.0010291890666368998,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 0.0007607738267868624
+        },
+        "vrTemp": {
+          "standardized_beta": 0.06135905065719377,
+          "raw_unit_beta": 0.130488146946267,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 0.42267469025947557
+        },
+        "power": {
+          "standardized_beta": -1.4679198240747553,
+          "raw_unit_beta": -42.02086077749139,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 10.11183436381604
+        },
+        "voltage": {
+          "standardized_beta": 0.5997477649674725,
+          "raw_unit_beta": 0.20443321774953774,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 4.1313905296173115
+        },
+        "frequency": {
+          "standardized_beta": 0.0,
+          "raw_unit_beta": 0.0,
+          "sign": "cercano_a_cero",
+          "absolute_importance_share_pct": 0.0
+        },
+        "fanrpm": {
+          "standardized_beta": -0.4019483581030652,
+          "raw_unit_beta": -0.003740229272611617,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 2.7688400642098174
+        },
+        "errorPercentage": {
+          "standardized_beta": 0.8505223147785617,
+          "raw_unit_beta": 40.69659818437568,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 5.858862744898962
+        },
+        "wifiRSSI": {
+          "standardized_beta": 0.763229359286007,
+          "raw_unit_beta": 0.33038692830429733,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 5.257541138233524
+        },
+        "delta_hashRate": {
+          "standardized_beta": -0.021017937730159725,
+          "raw_unit_beta": -0.0005194224652228822,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 0.1447830470784292
+        },
+        "delta_hashRate_10m": {
+          "standardized_beta": -2.903989988854965,
+          "raw_unit_beta": -2.055353544148868,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 20.004270859949887
+        },
+        "delta_hashRate_1h": {
+          "standardized_beta": 1.550637160655514,
+          "raw_unit_beta": 9.517919926836043,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 10.681636605602549
+        }
+      },
+      "high_correlations_training_only": []
+    },
+    {
+      "fold": 3,
+      "train_samples": 590,
+      "test_samples": 85,
+      "ridge_metrics": {
+        "n": 85,
+        "mae_ghs": 25.98629435169388,
+        "rmse_ghs": 31.99018203649381
+      },
+      "baseline_1h_metrics": {
+        "n": 85,
+        "mae_ghs": 25.366289204705886,
+        "rmse_ghs": 31.161430628275692
+      },
+      "intercept_standardized_model": 1069.979087702038,
+      "coefficients": {
+        "hashRate_1h": {
+          "standardized_beta": 0.20333156395724297,
+          "raw_unit_beta": 0.16525890693430942,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 1.3330135102255196
+        },
+        "hashRate_10m": {
+          "standardized_beta": -1.1036442603733447,
+          "raw_unit_beta": -0.3706083050892972,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 7.2353385816177616
+        },
+        "hashRate_1m": {
+          "standardized_beta": 2.2737921322474994,
+          "raw_unit_beta": 0.24454180851352372,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 14.906665609318642
+        },
+        "hashRate": {
+          "standardized_beta": 0.9099569916195515,
+          "raw_unit_beta": 0.029895187010552084,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 5.965551732086717
+        },
+        "expectedHashrate": {
+          "standardized_beta": 0.0,
+          "raw_unit_beta": 0.0,
+          "sign": "cercano_a_cero",
+          "absolute_importance_share_pct": 0.0
+        },
+        "temp": {
+          "standardized_beta": 0.43756039341401076,
+          "raw_unit_beta": 3.943071426093003,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 2.8685852044256244
+        },
+        "vrTemp": {
+          "standardized_beta": 0.05355826445588268,
+          "raw_unit_beta": 0.1182576926404015,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 0.351120547712581
+        },
+        "power": {
+          "standardized_beta": -2.8490793923660136,
+          "raw_unit_beta": -77.57726552360305,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 18.678169034924814
+        },
+        "voltage": {
+          "standardized_beta": 0.44437310804432356,
+          "raw_unit_beta": 0.14807884383515763,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 2.9132484159151484
+        },
+        "frequency": {
+          "standardized_beta": 0.0,
+          "raw_unit_beta": 0.0,
+          "sign": "cercano_a_cero",
+          "absolute_importance_share_pct": 0.0
+        },
+        "fanrpm": {
+          "standardized_beta": 0.0684552964769667,
+          "raw_unit_beta": 0.0005254884882252968,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 0.4487834218866219
+        },
+        "errorPercentage": {
+          "standardized_beta": 0.7080591649370171,
+          "raw_unit_beta": 35.53864434080933,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 4.64193760442682
+        },
+        "wifiRSSI": {
+          "standardized_beta": -0.4105842214812429,
+          "raw_unit_beta": -0.17058635055344665,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 2.691733165614239
+        },
+        "delta_hashRate": {
+          "standardized_beta": 0.042950670491222434,
+          "raw_unit_beta": 0.0010241166255345736,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 0.2815786340485903
+        },
+        "delta_hashRate_10m": {
+          "standardized_beta": -3.635363363827641,
+          "raw_unit_beta": -2.5650744522730884,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 23.83293761307104
+        },
+        "delta_hashRate_1h": {
+          "standardized_beta": 2.1128172956977314,
+          "raw_unit_beta": 12.894783543106515,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 13.851336924725885
+        }
+      },
+      "high_correlations_training_only": []
+    },
+    {
+      "fold": 4,
+      "train_samples": 675,
+      "test_samples": 84,
+      "ridge_metrics": {
+        "n": 84,
+        "mae_ghs": 24.13977510268964,
+        "rmse_ghs": 30.88739568227969
+      },
+      "baseline_1h_metrics": {
+        "n": 84,
+        "mae_ghs": 24.413166596428578,
+        "rmse_ghs": 30.805147343532493
+      },
+      "intercept_standardized_model": 1069.8530261696346,
+      "coefficients": {
+        "hashRate_1h": {
+          "standardized_beta": 0.3972955867635731,
+          "raw_unit_beta": 0.33141536240638875,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 2.595548243117928
+        },
+        "hashRate_10m": {
+          "standardized_beta": -0.6725295107690424,
+          "raw_unit_beta": -0.22415717423537515,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 4.393662674034
+        },
+        "hashRate_1m": {
+          "standardized_beta": 1.9581322601121383,
+          "raw_unit_beta": 0.2143903987353612,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 12.792557775254378
+        },
+        "hashRate": {
+          "standardized_beta": 1.3000967946677915,
+          "raw_unit_beta": 0.042689420129194695,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 8.493585289411602
+        },
+        "expectedHashrate": {
+          "standardized_beta": 0.0,
+          "raw_unit_beta": 0.0,
+          "sign": "cercano_a_cero",
+          "absolute_importance_share_pct": 0.0
+        },
+        "temp": {
+          "standardized_beta": 1.0372898851149086,
+          "raw_unit_beta": 9.238775662928635,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 6.776657049845817
+        },
+        "vrTemp": {
+          "standardized_beta": -0.37918448618236317,
+          "raw_unit_beta": -0.8735427900685462,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 2.477227685677491
+        },
+        "power": {
+          "standardized_beta": -2.044611340865037,
+          "raw_unit_beta": -55.342292331949274,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 13.357529130569768
+        },
+        "voltage": {
+          "standardized_beta": 0.21722408239283117,
+          "raw_unit_beta": 0.07149788482050758,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 1.4191337739503718
+        },
+        "frequency": {
+          "standardized_beta": 0.0,
+          "raw_unit_beta": 0.0,
+          "sign": "cercano_a_cero",
+          "absolute_importance_share_pct": 0.0
+        },
+        "fanrpm": {
+          "standardized_beta": -1.139030538692919,
+          "raw_unit_beta": -0.007732092591429612,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 7.44133288176041
+        },
+        "errorPercentage": {
+          "standardized_beta": 0.6537177081426032,
+          "raw_unit_beta": 32.98884892587783,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 4.270764401604933
+        },
+        "wifiRSSI": {
+          "standardized_beta": -0.5258467662760339,
+          "raw_unit_beta": -0.22095712952985896,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 3.435378332478732
+        },
+        "delta_hashRate": {
+          "standardized_beta": -0.5782689280985577,
+          "raw_unit_beta": -0.013740783448541367,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 3.7778544498886797
+        },
+        "delta_hashRate_10m": {
+          "standardized_beta": -2.961581580201929,
+          "raw_unit_beta": -2.118676315141738,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 19.348133036066045
+        },
+        "delta_hashRate_1h": {
+          "standardized_beta": 1.4419985564602749,
+          "raw_unit_beta": 8.929103839508716,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 9.420635276339844
+        }
+      },
+      "high_correlations_training_only": []
+    },
+    {
+      "fold": 5,
+      "train_samples": 759,
+      "test_samples": 85,
+      "ridge_metrics": {
+        "n": 85,
+        "mae_ghs": 25.145959993163878,
+        "rmse_ghs": 30.271201346801554
+      },
+      "baseline_1h_metrics": {
+        "n": 85,
+        "mae_ghs": 25.171138990588236,
+        "rmse_ghs": 30.471347050082024
+      },
+      "intercept_standardized_model": 1069.7582589664082,
+      "coefficients": {
+        "hashRate_1h": {
+          "standardized_beta": 0.7435216006862168,
+          "raw_unit_beta": 0.6415128053708459,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 5.13326900519041
+        },
+        "hashRate_10m": {
+          "standardized_beta": -1.0758291516365417,
+          "raw_unit_beta": -0.3672721702505893,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 7.42751849291166
+        },
+        "hashRate_1m": {
+          "standardized_beta": 1.0469221028105262,
+          "raw_unit_beta": 0.11424548821253262,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 7.227944388227734
+        },
+        "hashRate": {
+          "standardized_beta": 1.2227863138958548,
+          "raw_unit_beta": 0.04001757870474534,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 8.442109925655833
+        },
+        "expectedHashrate": {
+          "standardized_beta": 0.0,
+          "raw_unit_beta": 0.0,
+          "sign": "cercano_a_cero",
+          "absolute_importance_share_pct": 0.0
+        },
+        "temp": {
+          "standardized_beta": 1.046899362729864,
+          "raw_unit_beta": 9.29917421597368,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 7.227787390837031
+        },
+        "vrTemp": {
+          "standardized_beta": -0.5345577453518843,
+          "raw_unit_beta": -1.2821956358175841,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 3.690583707543608
+        },
+        "power": {
+          "standardized_beta": -1.8822751033426997,
+          "raw_unit_beta": -50.142884120383655,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 12.995216868364176
+        },
+        "voltage": {
+          "standardized_beta": -0.13962790695270763,
+          "raw_unit_beta": -0.044074235654954996,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 0.9639902947788449
+        },
+        "frequency": {
+          "standardized_beta": 0.0,
+          "raw_unit_beta": 0.0,
+          "sign": "cercano_a_cero",
+          "absolute_importance_share_pct": 0.0
+        },
+        "fanrpm": {
+          "standardized_beta": -1.4732472279804687,
+          "raw_unit_beta": -0.009515408734788587,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 10.171290686639258
+        },
+        "errorPercentage": {
+          "standardized_beta": 0.1112338484145521,
+          "raw_unit_beta": 5.6978669795486105,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 0.7679578721956204
+        },
+        "wifiRSSI": {
+          "standardized_beta": -0.9735405151456303,
+          "raw_unit_beta": -0.40332408958741406,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 6.721318314198118
+        },
+        "delta_hashRate": {
+          "standardized_beta": 0.035968334637535175,
+          "raw_unit_beta": 0.00085255282947141,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 0.24832518274219748
+        },
+        "delta_hashRate_10m": {
+          "standardized_beta": -2.8094504175780948,
+          "raw_unit_beta": -1.987970027189012,
+          "sign": "negativo",
+          "absolute_importance_share_pct": 19.396430092767627
+        },
+        "delta_hashRate_1h": {
+          "standardized_beta": 1.3885089054252882,
+          "raw_unit_beta": 8.547083366315778,
+          "sign": "positivo",
+          "absolute_importance_share_pct": 9.586257777947868
+        }
+      },
+      "high_correlations_training_only": []
+    }
+  ],
+  "coefficient_stability": {
+    "hashRate_1h": {
+      "classification": "cambio_de_signo",
+      "signs_by_fold": [
+        "negativo",
+        "negativo",
+        "positivo",
+        "positivo",
+        "positivo"
+      ],
+      "positive_folds": 3,
+      "negative_folds": 2,
+      "near_zero_folds": 0,
+      "chronological_sign_changes": 1,
+      "same_nonzero_sign_in_all_folds": false,
+      "mean_standardized_beta": 0.14440738597459665,
+      "std_standardized_beta": 0.41018454486320094,
+      "min_standardized_beta": -0.31170079328595857,
+      "max_standardized_beta": 0.7435216006862168,
+      "magnitude_variation_pct": 284.04679033201137,
+      "mean_absolute_importance_share_pct": 2.5617076067552498
+    },
+    "hashRate_10m": {
+      "classification": "signo_consistente",
+      "signs_by_fold": [
+        "negativo",
+        "negativo",
+        "negativo",
+        "negativo",
+        "negativo"
+      ],
+      "positive_folds": 0,
+      "negative_folds": 5,
+      "near_zero_folds": 0,
+      "chronological_sign_changes": 0,
+      "same_nonzero_sign_in_all_folds": true,
+      "mean_standardized_beta": -1.4023041700375622,
+      "std_standardized_beta": 0.5750362602866514,
+      "min_standardized_beta": -2.139293725427124,
+      "max_standardized_beta": -0.6725295107690424,
+      "magnitude_variation_pct": 41.006528581545076,
+      "mean_absolute_importance_share_pct": 8.802405893647
+    },
+    "hashRate_1m": {
+      "classification": "signo_consistente",
+      "signs_by_fold": [
+        "positivo",
+        "positivo",
+        "positivo",
+        "positivo",
+        "positivo"
+      ],
+      "positive_folds": 5,
+      "negative_folds": 0,
+      "near_zero_folds": 0,
+      "chronological_sign_changes": 0,
+      "same_nonzero_sign_in_all_folds": true,
+      "mean_standardized_beta": 2.0152329468196877,
+      "std_standardized_beta": 0.5240306441483668,
+      "min_standardized_beta": 1.0469221028105262,
+      "max_standardized_beta": 2.587431586839436,
+      "magnitude_variation_pct": 26.0034774131377,
+      "mean_absolute_importance_share_pct": 12.830836596825396
+    },
+    "hashRate": {
+      "classification": "signo_consistente",
+      "signs_by_fold": [
+        "positivo",
+        "positivo",
+        "positivo",
+        "positivo",
+        "positivo"
+      ],
+      "positive_folds": 5,
+      "negative_folds": 0,
+      "near_zero_folds": 0,
+      "chronological_sign_changes": 0,
+      "same_nonzero_sign_in_all_folds": true,
+      "mean_standardized_beta": 1.2193645527050692,
+      "std_standardized_beta": 0.27489117428530274,
+      "min_standardized_beta": 0.9099569916195515,
+      "max_standardized_beta": 1.6856817072966952,
+      "magnitude_variation_pct": 22.543805597389003,
+      "mean_absolute_importance_share_pct": 7.667741689572924
+    },
+    "expectedHashrate": {
+      "classification": "incluye_coeficiente_cercano_a_cero",
+      "signs_by_fold": [
+        "cercano_a_cero",
+        "cercano_a_cero",
+        "cercano_a_cero",
+        "cercano_a_cero",
+        "cercano_a_cero"
+      ],
+      "positive_folds": 0,
+      "negative_folds": 0,
+      "near_zero_folds": 5,
+      "chronological_sign_changes": 0,
+      "same_nonzero_sign_in_all_folds": false,
+      "mean_standardized_beta": 0.0,
+      "std_standardized_beta": 0.0,
+      "min_standardized_beta": 0.0,
+      "max_standardized_beta": 0.0,
+      "magnitude_variation_pct": null,
+      "mean_absolute_importance_share_pct": 0.0
+    },
+    "temp": {
+      "classification": "signo_consistente",
+      "signs_by_fold": [
+        "positivo",
+        "positivo",
+        "positivo",
+        "positivo",
+        "positivo"
+      ],
+      "positive_folds": 5,
+      "negative_folds": 0,
+      "near_zero_folds": 0,
+      "chronological_sign_changes": 0,
+      "same_nonzero_sign_in_all_folds": true,
+      "mean_standardized_beta": 0.5320123379406422,
+      "std_standardized_beta": 0.43985036941889444,
+      "min_standardized_beta": 0.0001104403950655897,
+      "max_standardized_beta": 1.046899362729864,
+      "magnitude_variation_pct": 82.67672346124604,
+      "mean_absolute_importance_share_pct": 3.517386603301746
+    },
+    "vrTemp": {
+      "classification": "cambio_de_signo",
+      "signs_by_fold": [
+        "positivo",
+        "positivo",
+        "positivo",
+        "negativo",
+        "negativo"
+      ],
+      "positive_folds": 3,
+      "negative_folds": 2,
+      "near_zero_folds": 0,
+      "chronological_sign_changes": 1,
+      "same_nonzero_sign_in_all_folds": false,
+      "mean_standardized_beta": 0.012766228839213033,
+      "std_standardized_beta": 0.4857009109301575,
+      "min_standardized_beta": -0.5345577453518843,
+      "max_standardized_beta": 0.8626560606172362,
+      "magnitude_variation_pct": 3804.5762538602453,
+      "mean_absolute_importance_share_pct": 2.2786102202163914
+    },
+    "power": {
+      "classification": "signo_consistente",
+      "signs_by_fold": [
+        "negativo",
+        "negativo",
+        "negativo",
+        "negativo",
+        "negativo"
+      ],
+      "positive_folds": 0,
+      "negative_folds": 5,
+      "near_zero_folds": 0,
+      "chronological_sign_changes": 0,
+      "same_nonzero_sign_in_all_folds": true,
+      "mean_standardized_beta": -2.021372276345535,
+      "std_standardized_beta": 0.45527710972831725,
+      "min_standardized_beta": -2.8490793923660136,
+      "max_standardized_beta": -1.4679198240747553,
+      "magnitude_variation_pct": 22.523169782036323,
+      "mean_absolute_importance_share_pct": 12.951200945175492
+    },
+    "voltage": {
+      "classification": "cambio_de_signo",
+      "signs_by_fold": [
+        "negativo",
+        "positivo",
+        "positivo",
+        "positivo",
+        "negativo"
+      ],
+      "positive_folds": 3,
+      "negative_folds": 2,
+      "near_zero_folds": 0,
+      "chronological_sign_changes": 2,
+      "same_nonzero_sign_in_all_folds": false,
+      "mean_standardized_beta": 0.21984286315989943,
+      "std_standardized_beta": 0.27665828947384435,
+      "min_standardized_beta": -0.13962790695270763,
+      "max_standardized_beta": 0.5997477649674725,
+      "magnitude_variation_pct": 125.84365282425433,
+      "mean_absolute_importance_share_pct": 1.9087761491521995
+    },
+    "frequency": {
+      "classification": "incluye_coeficiente_cercano_a_cero",
+      "signs_by_fold": [
+        "cercano_a_cero",
+        "cercano_a_cero",
+        "cercano_a_cero",
+        "cercano_a_cero",
+        "cercano_a_cero"
+      ],
+      "positive_folds": 0,
+      "negative_folds": 0,
+      "near_zero_folds": 5,
+      "chronological_sign_changes": 0,
+      "same_nonzero_sign_in_all_folds": false,
+      "mean_standardized_beta": 0.0,
+      "std_standardized_beta": 0.0,
+      "min_standardized_beta": 0.0,
+      "max_standardized_beta": 0.0,
+      "magnitude_variation_pct": null,
+      "mean_absolute_importance_share_pct": 0.0
+    },
+    "fanrpm": {
+      "classification": "cambio_de_signo",
+      "signs_by_fold": [
+        "negativo",
+        "negativo",
+        "positivo",
+        "negativo",
+        "negativo"
+      ],
+      "positive_folds": 1,
+      "negative_folds": 4,
+      "near_zero_folds": 0,
+      "chronological_sign_changes": 2,
+      "same_nonzero_sign_in_all_folds": false,
+      "mean_standardized_beta": -0.7358481086953482,
+      "std_standardized_beta": 0.5412415728220281,
+      "min_standardized_beta": -1.4732472279804687,
+      "max_standardized_beta": 0.0684552964769667,
+      "magnitude_variation_pct": 73.5534366979137,
+      "mean_absolute_importance_share_pct": 4.92301382731347
+    },
+    "errorPercentage": {
+      "classification": "signo_consistente",
+      "signs_by_fold": [
+        "positivo",
+        "positivo",
+        "positivo",
+        "positivo",
+        "positivo"
+      ],
+      "positive_folds": 5,
+      "negative_folds": 0,
+      "near_zero_folds": 0,
+      "chronological_sign_changes": 0,
+      "same_nonzero_sign_in_all_folds": true,
+      "mean_standardized_beta": 0.8135836144674033,
+      "std_standardized_beta": 0.5287236452733481,
+      "min_standardized_beta": 0.1112338484145521,
+      "max_standardized_beta": 1.7443850360642834,
+      "magnitude_variation_pct": 64.98700758857672,
+      "mean_absolute_importance_share_pct": 4.908166176201492
+    },
+    "wifiRSSI": {
+      "classification": "cambio_de_signo",
+      "signs_by_fold": [
+        "positivo",
+        "positivo",
+        "negativo",
+        "negativo",
+        "negativo"
+      ],
+      "positive_folds": 2,
+      "negative_folds": 3,
+      "near_zero_folds": 0,
+      "chronological_sign_changes": 1,
+      "same_nonzero_sign_in_all_folds": false,
+      "mean_standardized_beta": -0.10252614415191301,
+      "std_standardized_beta": 0.6818993561315816,
+      "min_standardized_beta": -0.9735405151456303,
+      "max_standardized_beta": 0.763229359286007,
+      "magnitude_variation_pct": 665.0980213604943,
+      "mean_absolute_importance_share_pct": 4.275617642379039
+    },
+    "delta_hashRate": {
+      "classification": "cambio_de_signo",
+      "signs_by_fold": [
+        "negativo",
+        "negativo",
+        "positivo",
+        "negativo",
+        "positivo"
+      ],
+      "positive_folds": 2,
+      "negative_folds": 3,
+      "near_zero_folds": 0,
+      "chronological_sign_changes": 3,
+      "same_nonzero_sign_in_all_folds": false,
+      "mean_standardized_beta": -0.3511941101573845,
+      "std_standardized_beta": 0.4996003764624041,
+      "min_standardized_beta": -1.2356026900869626,
+      "max_standardized_beta": 0.042950670491222434,
+      "magnitude_variation_pct": 142.2576182267159,
+      "mean_absolute_importance_share_pct": 2.1656901139825075
+    },
+    "delta_hashRate_10m": {
+      "classification": "signo_consistente",
+      "signs_by_fold": [
+        "negativo",
+        "negativo",
+        "negativo",
+        "negativo",
+        "negativo"
+      ],
+      "positive_folds": 0,
+      "negative_folds": 5,
+      "near_zero_folds": 0,
+      "chronological_sign_changes": 0,
+      "same_nonzero_sign_in_all_folds": true,
+      "mean_standardized_beta": -3.189558710627889,
+      "std_standardized_beta": 0.3680533487527414,
+      "min_standardized_beta": -3.6374082026768133,
+      "max_standardized_beta": -2.8094504175780948,
+      "magnitude_variation_pct": 11.539318825715778,
+      "mean_absolute_importance_share_pct": 20.27027697106176
+    },
+    "delta_hashRate_1h": {
+      "classification": "signo_consistente",
+      "signs_by_fold": [
+        "positivo",
+        "positivo",
+        "positivo",
+        "positivo",
+        "positivo"
+      ],
+      "positive_folds": 5,
+      "negative_folds": 0,
+      "near_zero_folds": 0,
+      "chronological_sign_changes": 0,
+      "same_nonzero_sign_in_all_folds": true,
+      "mean_standardized_beta": 1.73106496049453,
+      "std_standardized_beta": 0.33596112166978626,
+      "min_standardized_beta": 1.3885089054252882,
+      "max_standardized_beta": 2.1613628842338417,
+      "magnitude_variation_pct": 19.40777090039469,
+      "mean_absolute_importance_share_pct": 10.938569564415335
+    }
+  },
+  "ranking_by_mean_absolute_importance": [
+    "delta_hashRate_10m",
+    "power",
+    "hashRate_1m",
+    "delta_hashRate_1h",
+    "hashRate_10m",
+    "hashRate",
+    "fanrpm",
+    "errorPercentage",
+    "wifiRSSI",
+    "temp",
+    "hashRate_1h",
+    "vrTemp",
+    "delta_hashRate",
+    "voltage",
+    "expectedHashrate",
+    "frequency"
+  ],
+  "interpretation_warning": "Los coeficientes representan asociaciones condicionadas a las demás características, no causalidad. La multicolinealidad puede redistribuir pesos entre variables correlacionadas. La importancia relativa no demuestra capacidad predictiva individual ni superioridad frente a la referencia."
+}

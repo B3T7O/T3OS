@@ -1,0 +1,117 @@
+{
+  "title": "TEOS NEURONA — Auditoría de calidad de hashrate",
+  "generated_at_utc": "2026-10-21T02:05:20.875483+00:00",
+  "source": "data/raw/bitaxe_samples.jsonl",
+  "read_only_source": true,
+  "data_quality": {
+    "valid_unique_samples": 843,
+    "invalid_lines": 0,
+    "duplicate_timestamps": 0,
+    "first_timestamp": "2026-10-20T03:37:39.481650+00:00",
+    "last_timestamp": "2026-10-21T02:05:08.538815+00:00",
+    "sampling_interval_seconds": {
+      "count": 842,
+      "mean": 96.02025791567696,
+      "median": 65.870585,
+      "p90": 67.1826045,
+      "min": 12.053185,
+      "max": 23618.088199
+    }
+  },
+  "split": {
+    "historical_samples": 590,
+    "test_samples": 253,
+    "train_fraction": 0.7,
+    "baseline": "mean_of_previous_5",
+    "abrupt_change_threshold_ghs": 67.14923094000008,
+    "threshold_basis": "90th percentile of historical absolute changes"
+  },
+  "test_metrics": {
+    "count": 253,
+    "mae_ghs": 28.22187210853755,
+    "rmse_ghs": 34.58413853475844,
+    "mean_absolute_relative_error_pct": 2.6357994459024363,
+    "median_absolute_error_ghs": 23.35881347999998,
+    "p90_absolute_error_ghs": 52.88172363199993
+  },
+  "test_segments": {
+    "stable": {
+      "count": 226,
+      "mae_ghs": 25.072822830884956,
+      "rmse_ghs": 30.115684139951682,
+      "mean_absolute_relative_error_pct": 2.3492926943354853,
+      "median_absolute_error_ghs": 20.977948029999993,
+      "p90_absolute_error_ghs": 48.55049438999998
+    },
+    "abrupt_change": {
+      "count": 27,
+      "mae_ghs": 54.580580877037015,
+      "rmse_ghs": 60.1332304776457,
+      "mean_absolute_relative_error_pct": 5.033967070129509,
+      "median_absolute_error_ghs": 49.47683103999998,
+      "p90_absolute_error_ghs": 91.98312499200006
+    }
+  },
+  "absolute_error_outliers": {
+    "method": "median absolute error + 3 * 1.4826 * MAD",
+    "cutoff_ghs": 77.58353319058725,
+    "count": 7,
+    "examples": [
+      {
+        "timestamp": "2026-10-20T21:31:24.049384+00:00",
+        "actual_ghs": 989.5604248,
+        "predicted_ghs": 1081.47270508,
+        "absolute_error_ghs": 91.91228028,
+        "change_from_previous_ghs": 113.38696290000007
+      },
+      {
+        "timestamp": "2026-10-20T22:48:49.941638+00:00",
+        "actual_ghs": 1138.1660156,
+        "predicted_ghs": 1046.07662354,
+        "absolute_error_ghs": 92.08939206000014,
+        "change_from_previous_ghs": 97.06677239999999
+      },
+      {
+        "timestamp": "2026-10-20T23:41:08.645736+00:00",
+        "actual_ghs": 1154.4871826,
+        "predicted_ghs": 1056.73320314,
+        "absolute_error_ghs": 97.75397946000021,
+        "change_from_previous_ghs": 82.46337890000018
+      },
+      {
+        "timestamp": "2026-10-20T23:48:48.077250+00:00",
+        "actual_ghs": 1130.439209,
+        "predicted_ghs": 1050.89243162,
+        "absolute_error_ghs": 79.54677737999987,
+        "change_from_previous_ghs": 102.22412109999982
+      },
+      {
+        "timestamp": "2026-10-21T00:04:11.662417+00:00",
+        "actual_ghs": 1151.0512695,
+        "predicted_ghs": 1042.81342772,
+        "absolute_error_ghs": 108.23784178000005,
+        "change_from_previous_ghs": 101.38525389999995
+      },
+      {
+        "timestamp": "2026-10-21T00:46:22.715628+00:00",
+        "actual_ghs": 1145.0383301,
+        "predicted_ghs": 1053.1273315600001,
+        "absolute_error_ghs": 91.91099853999981,
+        "change_from_previous_ghs": 72.99951169999986
+      },
+      {
+        "timestamp": "2026-10-21T01:16:25.589697+00:00",
+        "actual_ghs": 1120.9862061,
+        "predicted_ghs": 1035.07561034,
+        "absolute_error_ghs": 85.91059575999998,
+        "change_from_previous_ghs": 36.92797859999996
+      }
+    ]
+  },
+  "limitations": [
+    "No se entrena una red neuronal.",
+    "Los grupos estable y cambio brusco se clasifican retrospectivamente.",
+    "El error relativo excluye valores reales iguales a cero.",
+    "La auditoría no demuestra capacidad para predecir bloques Bitcoin."
+  ]
+}

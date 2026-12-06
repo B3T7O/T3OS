@@ -1,0 +1,123 @@
+{
+  "title": "TEOS NEURONA — Evaluación residual con datos nuevos",
+  "integrity": {
+    "snapshot_sha256": "dfdd8f2533d89190e94f5ef113c2a24a43325df1d51c93ad810ff417b53379a5",
+    "raw_sha256": "a13c9b693603d281bc5ef3bf5bb3419232a25a36f0d4e6786d94d1b39a0c692c",
+    "original_script_sha256": "b1e1a69fd272c09574a89ac866918889065fab5746ed214b98bdd6eaf8bdab7d",
+    "original_report_sha256": "835002b3e7720fcbf9c6d0b6ad450a86ff474d01bf5126aaf75c8d8dc9a752ba",
+    "original_files_modified": false
+  },
+  "validation": {
+    "training_samples": 844,
+    "training_cutoff_utc": "2026-10-21T02:08:23.192715+00:00",
+    "fresh_evaluation_cutoff_utc": "2026-11-03T02:26:18.123668+00:00",
+    "future_raw_rows_after_fresh_cutoff": 600,
+    "all_post_training_cutoff_raw_rows": 14817,
+    "valid_future_pairs": 600,
+    "skipped_pairs": 0,
+    "invalid_raw_records": 4,
+    "duplicate_raw_timestamps": 0,
+    "historical_context_matches": true,
+    "future_data_used_for_training": false,
+    "model_refitted_during_evaluation": false,
+    "rolling_one_step_ahead": true,
+    "ridge_alpha": 10.0,
+    "features": [
+      "hashRate_1h",
+      "hashRate_1m",
+      "hashRate",
+      "temp",
+      "vrTemp",
+      "power",
+      "wifiRSSI",
+      "delta_hashRate",
+      "delta_hashRate_10m",
+      "delta_hashRate_1h"
+    ],
+    "promotion_authorized": false
+  },
+  "candidate_definition": {
+    "training_target": "hashRate_actual - baseline_1h_previo",
+    "final_prediction": "baseline_1h_previo + residuo_estimado",
+    "scaling": "Solo con muestras históricas de entrenamiento"
+  },
+  "evaluation_period_utc": {
+    "first_target": "2026-11-03T02:27:24.706550+00:00",
+    "last_target": "2026-11-03T13:29:57.522601+00:00"
+  },
+  "global": {
+    "referencia_1h": {
+      "n": 600,
+      "mae_ghs": 25.413471986666668,
+      "rmse_ghs": 31.4308941207028
+    },
+    "ridge_reducido_absoluto": {
+      "n": 600,
+      "mae_ghs": 25.44094205682681,
+      "rmse_ghs": 31.60159402241994
+    },
+    "ridge_residual": {
+      "n": 600,
+      "mae_ghs": 25.440966117990023,
+      "rmse_ghs": 31.60049535980764
+    },
+    "ridge_reducido_absoluto_delta_mae_vs_referencia": 0.027470070160141802,
+    "ridge_reducido_absoluto_delta_rmse_vs_referencia": 0.1706999017171391,
+    "ridge_residual_delta_mae_vs_referencia": 0.027494131323354765,
+    "ridge_residual_delta_rmse_vs_referencia": 0.16960123910483915
+  },
+  "by_interval": {
+    "hasta_120_segundos": {
+      "referencia_1h": {
+        "n": 600,
+        "mae_ghs": 25.413471986666668,
+        "rmse_ghs": 31.4308941207028
+      },
+      "ridge_reducido_absoluto": {
+        "n": 600,
+        "mae_ghs": 25.44094205682681,
+        "rmse_ghs": 31.60159402241994
+      },
+      "ridge_residual": {
+        "n": 600,
+        "mae_ghs": 25.440966117990023,
+        "rmse_ghs": 31.60049535980764
+      },
+      "ridge_reducido_absoluto_delta_mae_vs_referencia": 0.027470070160141802,
+      "ridge_reducido_absoluto_delta_rmse_vs_referencia": 0.1706999017171391,
+      "ridge_residual_delta_mae_vs_referencia": 0.027494131323354765,
+      "ridge_residual_delta_rmse_vs_referencia": 0.16960123910483915
+    },
+    "superiores_a_120_segundos": {
+      "n": 0
+    }
+  },
+  "by_utc_day": {
+    "2026-11-03": {
+      "referencia_1h": {
+        "n": 600,
+        "mae_ghs": 25.413471986666668,
+        "rmse_ghs": 31.4308941207028
+      },
+      "ridge_reducido_absoluto": {
+        "n": 600,
+        "mae_ghs": 25.44094205682681,
+        "rmse_ghs": 31.60159402241994
+      },
+      "ridge_residual": {
+        "n": 600,
+        "mae_ghs": 25.440966117990023,
+        "rmse_ghs": 31.60049535980764
+      },
+      "ridge_reducido_absoluto_delta_mae_vs_referencia": 0.027470070160141802,
+      "ridge_reducido_absoluto_delta_rmse_vs_referencia": 0.1706999017171391,
+      "ridge_residual_delta_mae_vs_referencia": 0.027494131323354765,
+      "ridge_residual_delta_rmse_vs_referencia": 0.16960123910483915
+    }
+  },
+  "conclusion": {
+    "residual_beats_reference_mae": false,
+    "residual_beats_reference_rmse": false,
+    "promotion_recommended": false
+  }
+}

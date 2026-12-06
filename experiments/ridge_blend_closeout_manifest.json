@@ -1,0 +1,49 @@
+{
+  "project": "TEOS NEURONA NEXUS",
+  "experiment": "Ridge Blend",
+  "status": "CERRADO_NO_APROBADO",
+  "decision": "Mantener referencia hashRate_1h",
+  "lambda_exact": 0.5295912031091149,
+  "holdout_pairs": 502,
+  "last_evaluated_target": "2026-11-05T00:37:10.103606+00:00",
+  "holdout_sha256": "1063ed89a2d5a9c4c0c61bf55d785aee6e7dbdba966c8e70fd899d59b8f8a312",
+  "calibration_sha256": "9595490f6729db57c3f20a41a57464bc45c1886518b20179eef89715952e4ad6",
+  "global_results": {
+    "n": 502,
+    "referencia_1h": {
+      "n": 502,
+      "mae_ghs": 25.346996294223104,
+      "rmse_ghs": 31.80539505248429
+    },
+    "ridge_7_dias": {
+      "n": 502,
+      "mae_ghs": 25.354274837381578,
+      "rmse_ghs": 31.791533381792725
+    },
+    "mezcla_calibrada": {
+      "n": 502,
+      "mae_ghs": 25.347602546200903,
+      "rmse_ghs": 31.794366799088447
+    }
+  },
+  "ordinary_operation_results": {
+    "n": 499,
+    "referencia_1h": {
+      "n": 499,
+      "mae_ghs": 25.309358709619236,
+      "rmse_ghs": 31.80287911407705
+    },
+    "ridge_7_dias": {
+      "n": 499,
+      "mae_ghs": 25.322227010694956,
+      "rmse_ghs": 31.79353101863251
+    },
+    "mezcla_calibrada": {
+      "n": 499,
+      "mae_ghs": 25.312905718755896,
+      "rmse_ghs": 31.79425247009168
+    }
+  },
+  "integration_authorized": false,
+  "verification": "Todas las comprobaciones superadas"
+}

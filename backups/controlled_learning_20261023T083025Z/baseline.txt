@@ -1,0 +1,14 @@
+predictions: sha256=f948abf5844edc6822ad2f05e1dfda38bc55710ef15341982c60b73221b3fafa
+outcomes: sha256=678086ab9b18b3640e6e0130af4aefcbd9f2023e20b59bae594407b2b6491446
+learner_state: sha256=8793dd252f6061c968daa62b428ef1fed13479fc567868939bccbd1992c69c9a
+anomaly_ledger: sha256=06ee763ff99e0e18e8813fd63b461b64698d8b08e454bb72b852b7cca05586da
+raw_samples: sha256=ea457be62d2fa37576c5907c38b1bf84b459c8e4ca4b5946b32ab2bc20127ee2
+predictions: 9165
+outcomes: 9160
+pending_predictions: 5
+adaptive_outcomes: 120
+adaptive_unprocessed: 5
+learner_updates: 115
+learner_bias_GHs: 11.45087881000005
+processed_ids: 115
+backup files and baseline must be retained.

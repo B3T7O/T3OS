@@ -1,0 +1,8 @@
+{
+  "status": "ok",
+  "timestamp": "2026-11-13T19:24:43.040860+00:00",
+  "model": "mlp_lite_v1",
+  "current_hashrate": 1260.4833984,
+  "predicted_hashrate": 1252.481870114259,
+  "samples_used": 100
+}

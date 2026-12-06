@@ -1,0 +1,135 @@
+{
+  "title": "TEOS NEURONA - Comparación direccional emparejada",
+  "validation": {
+    "prospective_predictions": 9922,
+    "habitual_directional_pairs": 9850,
+    "same_fixed_models": true,
+    "future_data_used_for_training": false,
+    "previous_reports_modified": false
+  },
+  "method": {
+    "common_magnitude_quartiles": true,
+    "cutpoints_ghs": [
+      13.732086200000026,
+      29.001586900000007,
+      48.96945189999997
+    ],
+    "magnitude_population": "Subidas y bajadas habituales combinadas",
+    "paired_comparison": "Error absoluto Ridge reducido menos error absoluto referencia."
+  },
+  "groups": {
+    "cuartil_1": {
+      "subida": {
+        "n": 1228,
+        "magnitud_movimiento_mediana_ghs": 6.872985799999924,
+        "mae_reducido_ghs": 16.977895782925458,
+        "mae_referencia_ghs": 17.26927443566775,
+        "diferencia_mae_ghs": -0.2913786527422934,
+        "mediana_diferencia_error_emparejado_ghs": -0.23848433920534262,
+        "victorias_reducido": 644,
+        "derrotas_reducido": 584,
+        "empates": 0,
+        "sesgo_reducido_ghs": -2.886366718363414,
+        "sesgo_referencia_ghs": -4.02163045065147
+      },
+      "bajada": {
+        "n": 1235,
+        "magnitud_movimiento_mediana_ghs": 6.376586999999972,
+        "mae_reducido_ghs": 16.952257712656902,
+        "mae_referencia_ghs": 17.18237191109312,
+        "diferencia_mae_ghs": -0.23011419843621927,
+        "mediana_diferencia_error_emparejado_ghs": -0.15733513429722734,
+        "victorias_reducido": 631,
+        "derrotas_reducido": 604,
+        "empates": 0,
+        "sesgo_reducido_ghs": 4.8884319029959515,
+        "sesgo_referencia_ghs": 3.432187074170039
+      }
+    },
+    "cuartil_2": {
+      "subida": {
+        "n": 1231,
+        "magnitud_movimiento_mediana_ghs": 20.617431600000145,
+        "mae_reducido_ghs": 18.232841504761172,
+        "mae_referencia_ghs": 18.82792315337124,
+        "diferencia_mae_ghs": -0.5950816486100725,
+        "mediana_diferencia_error_emparejado_ghs": -0.6312756466818428,
+        "victorias_reducido": 680,
+        "derrotas_reducido": 551,
+        "empates": 0,
+        "sesgo_reducido_ghs": -8.499338807240981,
+        "sesgo_referencia_ghs": -9.351212599350124
+      },
+      "bajada": {
+        "n": 1231,
+        "magnitud_movimiento_mediana_ghs": 20.63452140000004,
+        "mae_reducido_ghs": 19.599402581255053,
+        "mae_referencia_ghs": 19.225455986271324,
+        "diferencia_mae_ghs": 0.3739465949837285,
+        "mediana_diferencia_error_emparejado_ghs": 0.5307231596459587,
+        "victorias_reducido": 561,
+        "derrotas_reducido": 670,
+        "empates": 0,
+        "sesgo_reducido_ghs": 11.682595090277854,
+        "sesgo_referencia_ghs": 9.910156797481719
+      }
+    },
+    "cuartil_3": {
+      "subida": {
+        "n": 1216,
+        "magnitud_movimiento_mediana_ghs": 37.79434205000001,
+        "mae_reducido_ghs": 22.967836009722447,
+        "mae_referencia_ghs": 23.741380090460524,
+        "diferencia_mae_ghs": -0.7735440807380728,
+        "mediana_diferencia_error_emparejado_ghs": -0.8531295467695372,
+        "victorias_reducido": 694,
+        "derrotas_reducido": 522,
+        "empates": 0,
+        "sesgo_reducido_ghs": -18.754430494110718,
+        "sesgo_referencia_ghs": -19.405185800657893
+      },
+      "bajada": {
+        "n": 1246,
+        "magnitud_movimiento_mediana_ghs": 37.79638675000001,
+        "mae_reducido_ghs": 25.384880531639,
+        "mae_referencia_ghs": 24.323581604173352,
+        "diferencia_mae_ghs": 1.0612989274656464,
+        "mediana_diferencia_error_emparejado_ghs": 1.3712853481943057,
+        "victorias_reducido": 497,
+        "derrotas_reducido": 749,
+        "empates": 0,
+        "sesgo_reducido_ghs": 21.60735727663341,
+        "sesgo_referencia_ghs": 19.55233000561798
+      }
+    },
+    "cuartil_4": {
+      "subida": {
+        "n": 1237,
+        "magnitud_movimiento_mediana_ghs": 65.28173829999992,
+        "mae_reducido_ghs": 36.61664979404991,
+        "mae_referencia_ghs": 36.43774700185933,
+        "diferencia_mae_ghs": 0.17890279219058564,
+        "mediana_diferencia_error_emparejado_ghs": 0.05085075968145247,
+        "victorias_reducido": 613,
+        "derrotas_reducido": 624,
+        "empates": 0,
+        "sesgo_reducido_ghs": -35.505991683312516,
+        "sesgo_referencia_ghs": -35.27016429741309
+      },
+      "bajada": {
+        "n": 1226,
+        "magnitud_movimiento_mediana_ghs": 65.28344729999992,
+        "mae_reducido_ghs": 39.01494287718074,
+        "mae_referencia_ghs": 36.525922019820555,
+        "diferencia_mae_ghs": 2.489020857360173,
+        "mediana_diferencia_error_emparejado_ghs": 2.7444258203435083,
+        "victorias_reducido": 379,
+        "derrotas_reducido": 847,
+        "empates": 0,
+        "sesgo_reducido_ghs": 37.308817046392235,
+        "sesgo_referencia_ghs": 34.943920242332794
+      }
+    }
+  },
+  "warning": "Comparación descriptiva retrospectiva. No demuestra causalidad ni modifica los modelos."
+}
