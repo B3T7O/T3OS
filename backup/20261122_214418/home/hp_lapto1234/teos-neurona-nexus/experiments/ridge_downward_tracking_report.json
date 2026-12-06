@@ -1,0 +1,62 @@
+{
+  "title": "TEOS NEURONA - Seguimiento de bajadas",
+  "validation": {
+    "prospective_pairs": 9922,
+    "habitual_downward_pairs": 4938,
+    "same_fixed_models": true,
+    "future_data_used_for_training": false,
+    "previous_reports_modified": false
+  },
+  "method": "Cuatro grupos equilibrados ordenados por magnitud de la caída real entre muestras consecutivas.",
+  "groups": {
+    "cuartil_1": {
+      "n": 1235,
+      "caida_mediana_ghs": 6.376586999999972,
+      "caida_p90_ghs": 12.025585899999987,
+      "mae_reducido_ghs": 16.952257712656902,
+      "mae_referencia_ghs": 17.182371911093117,
+      "diferencia_mae_ghs": -0.2301141984362154,
+      "sesgo_reducido_ghs": 4.8884319029959515,
+      "sesgo_referencia_ghs": 3.432187074170039,
+      "sobreestimacion_reducido_pct": 58.46153846153847,
+      "sobreestimacion_referencia_pct": 55.7085020242915
+    },
+    "cuartil_2": {
+      "n": 1235,
+      "caida_mediana_ghs": 20.647705100000167,
+      "caida_p90_ghs": 27.48718266000005,
+      "mae_reducido_ghs": 19.616172262298985,
+      "mae_referencia_ghs": 19.225390874655872,
+      "diferencia_mae_ghs": 0.39078138764311277,
+      "sesgo_reducido_ghs": 11.706347817416322,
+      "sesgo_referencia_ghs": 9.940048207449388,
+      "sobreestimacion_reducido_pct": 69.47368421052632,
+      "sobreestimacion_referencia_pct": 67.61133603238866
+    },
+    "cuartil_3": {
+      "n": 1234,
+      "caida_mediana_ghs": 37.79611199999994,
+      "caida_p90_ghs": 46.40294796000002,
+      "mae_reducido_ghs": 25.31483817456768,
+      "mae_referencia_ghs": 24.274963676012966,
+      "diferencia_mae_ghs": 1.0398744985547133,
+      "sesgo_reducido_ghs": 21.51925405163429,
+      "sesgo_referencia_ghs": 19.45752883063209,
+      "sobreestimacion_reducido_pct": 82.90113452188007,
+      "sobreestimacion_referencia_pct": 80.71312803889789
+    },
+    "cuartil_4": {
+      "n": 1234,
+      "caida_mediana_ghs": 65.28308104999996,
+      "caida_p90_ghs": 94.52702639,
+      "mae_reducido_ghs": 38.9985920875324,
+      "mae_referencia_ghs": 36.51202308573745,
+      "diferencia_mae_ghs": 2.4865690017949547,
+      "sesgo_reducido_ghs": 37.30352704008776,
+      "sesgo_referencia_ghs": 34.940277397568885,
+      "sobreestimacion_reducido_pct": 94.81361426256078,
+      "sobreestimacion_referencia_pct": 93.51701782820098
+    }
+  },
+  "warning": "Análisis retrospectivo descriptivo. No demuestra causalidad ni modifica los predictores."
+}

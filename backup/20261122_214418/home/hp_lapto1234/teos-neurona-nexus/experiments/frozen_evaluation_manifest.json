@@ -1,0 +1,13 @@
+{
+  "created_at_utc": "2026-10-21T02:08:35.651171+00:00",
+  "source": "data/raw/bitaxe_samples.jsonl",
+  "snapshot": "experiments/frozen_bitaxe_samples.jsonl",
+  "sha256": "dfdd8f2533d89190e94f5ef113c2a24a43325df1d51c93ad810ff417b53379a5",
+  "valid_records_basic_check": 846,
+  "invalid_records_basic_check": 0,
+  "first_timestamp_in_file_order": "2026-10-20T03:37:39.481650+00:00",
+  "last_timestamp_in_file_order": "2026-10-21T02:08:23.192715+00:00",
+  "purpose": "Conjunto fijo para comparar referencias y futuros modelos.",
+  "training_performed": false,
+  "original_data_modified": false
+}

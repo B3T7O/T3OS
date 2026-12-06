@@ -1,0 +1,282 @@
+{
+  "title": "TEOS NEURONA - Auditoría individual de activaciones",
+  "snapshot_sha256": "dfdd8f2533d89190e94f5ef113c2a24a43325df1d51c93ad810ff417b53379a5",
+  "raw_prefix_sha256": "8dcc6c52c582777ff10060f62b3c6db47412db842bbe7c380e078c16016fc780",
+  "batch_start_exclusive_utc": "2026-10-30T22:49:22.416615+00:00",
+  "batch_end_inclusive_utc": "2026-11-02T17:57:40.379187+00:00",
+  "validation": {
+    "batch_predictions_reproduced": 3649,
+    "activations_reproduced": 16,
+    "training_samples": 844,
+    "fixed_coefficients": true,
+    "fixed_historical_limits": true,
+    "future_data_used_for_training": false,
+    "all_activations_preserved": true,
+    "original_reports_modified": false,
+    "raw_modified": false,
+    "bitaxe_modified": false
+  },
+  "definitions": {
+    "mejoro": "Error absoluto de Ridge reducido mayor que el de referencia 1h.",
+    "empeoro": "Error absoluto de referencia 1h mayor que el de Ridge reducido.",
+    "benefit_positive": "Error Ridge reducido menos error referencia 1h.",
+    "feature_counts": "No necesariamente excluyentes si una muestra activa más de una característica."
+  },
+  "summary": {
+    "n": 16,
+    "mejoro": 8,
+    "empeoro": 8,
+    "empato": 0,
+    "mae_ridge_reducido_ghs": 28.77471103456066,
+    "mae_referencia_activaciones_ghs": 28.798168168750074,
+    "beneficio_mae_ghs": -0.023457134189413864,
+    "beneficio_total_error_absoluto_ghs": -0.3753141470306218
+  },
+  "by_context": {
+    "apagon_y_recuperacion_1_noviembre": {
+      "n": 2,
+      "mejoro": 2,
+      "empeoro": 0,
+      "empato": 0,
+      "beneficio_total_ghs": 4.051185610149787
+    },
+    "funcionamiento_habitual": {
+      "n": 14,
+      "mejoro": 6,
+      "empeoro": 8,
+      "empato": 0,
+      "beneficio_total_ghs": -4.426499757180409
+    }
+  },
+  "feature_activation_counts": {
+    "delta_hashRate_1h": 9,
+    "delta_hashRate": 7
+  },
+  "individual_activations": [
+    {
+      "timestamp": "2026-10-30T23:28:15.328908+00:00",
+      "context": "funcionamiento_habitual",
+      "features_outside_range": [
+        "delta_hashRate_1h"
+      ],
+      "actual_ghs": 1076.3181152,
+      "ridge_reducido_prediction_ghs": 1067.7196855148802,
+      "reference_1h_prediction_ghs": 1070.6536865,
+      "ridge_reducido_absolute_error_ghs": 8.598429685119754,
+      "reference_1h_absolute_error_ghs": 5.664428699999917,
+      "benefit_of_protection_ghs": 2.9340009851198374,
+      "outcome": "mejoro"
+    },
+    {
+      "timestamp": "2026-10-31T08:00:53.408228+00:00",
+      "context": "funcionamiento_habitual",
+      "features_outside_range": [
+        "delta_hashRate"
+      ],
+      "actual_ghs": 1054.8439941,
+      "ridge_reducido_prediction_ghs": 1070.4163702847088,
+      "reference_1h_prediction_ghs": 1070.8114014,
+      "ridge_reducido_absolute_error_ghs": 15.5723761847089,
+      "reference_1h_absolute_error_ghs": 15.967407300000104,
+      "benefit_of_protection_ghs": -0.3950311152912036,
+      "outcome": "empeoro"
+    },
+    {
+      "timestamp": "2026-10-31T15:12:30.585424+00:00",
+      "context": "funcionamiento_habitual",
+      "features_outside_range": [
+        "delta_hashRate"
+      ],
+      "actual_ghs": 1110.6760254,
+      "ridge_reducido_prediction_ghs": 1072.3179447940568,
+      "reference_1h_prediction_ghs": 1070.0234375,
+      "ridge_reducido_absolute_error_ghs": 38.358080605943314,
+      "reference_1h_absolute_error_ghs": 40.65258790000007,
+      "benefit_of_protection_ghs": -2.294507294056757,
+      "outcome": "empeoro"
+    },
+    {
+      "timestamp": "2026-10-31T22:03:46.329788+00:00",
+      "context": "funcionamiento_habitual",
+      "features_outside_range": [
+        "delta_hashRate"
+      ],
+      "actual_ghs": 1059.9989014,
+      "ridge_reducido_prediction_ghs": 1070.5850711000369,
+      "reference_1h_prediction_ghs": 1071.0703125,
+      "ridge_reducido_absolute_error_ghs": 10.586169700036862,
+      "reference_1h_absolute_error_ghs": 11.071411099999978,
+      "benefit_of_protection_ghs": -0.4852413999631153,
+      "outcome": "empeoro"
+    },
+    {
+      "timestamp": "2026-10-31T22:58:19.164776+00:00",
+      "context": "funcionamiento_habitual",
+      "features_outside_range": [
+        "delta_hashRate_1h"
+      ],
+      "actual_ghs": 1115.003418,
+      "ridge_reducido_prediction_ghs": 1067.21185883835,
+      "reference_1h_prediction_ghs": 1072.5585938,
+      "ridge_reducido_absolute_error_ghs": 47.79155916164996,
+      "reference_1h_absolute_error_ghs": 42.444824200000085,
+      "benefit_of_protection_ghs": 5.346734961649872,
+      "outcome": "mejoro"
+    },
+    {
+      "timestamp": "2026-11-01T03:12:47.476945+00:00",
+      "context": "funcionamiento_habitual",
+      "features_outside_range": [
+        "delta_hashRate"
+      ],
+      "actual_ghs": 1153.6276855,
+      "ridge_reducido_prediction_ghs": 1076.5377400976072,
+      "reference_1h_prediction_ghs": 1071.7767334,
+      "ridge_reducido_absolute_error_ghs": 77.08994540239291,
+      "reference_1h_absolute_error_ghs": 81.85095210000009,
+      "benefit_of_protection_ghs": -4.761006697607172,
+      "outcome": "empeoro"
+    },
+    {
+      "timestamp": "2026-11-01T11:48:28.039459+00:00",
+      "context": "apagon_y_recuperacion_1_noviembre",
+      "features_outside_range": [
+        "delta_hashRate_1h"
+      ],
+      "actual_ghs": 1035.9462891,
+      "ridge_reducido_prediction_ghs": 1074.2290285593517,
+      "reference_1h_prediction_ghs": 1073.6934814,
+      "ridge_reducido_absolute_error_ghs": 38.28273945935166,
+      "reference_1h_absolute_error_ghs": 37.74719230000005,
+      "benefit_of_protection_ghs": 0.5355471593516086,
+      "outcome": "mejoro"
+    },
+    {
+      "timestamp": "2026-11-01T11:49:33.878839+00:00",
+      "context": "apagon_y_recuperacion_1_noviembre",
+      "features_outside_range": [
+        "delta_hashRate_1h"
+      ],
+      "actual_ghs": 977.5853882,
+      "ridge_reducido_prediction_ghs": 1078.0654431507983,
+      "reference_1h_prediction_ghs": 1074.5498047,
+      "ridge_reducido_absolute_error_ghs": 100.48005495079826,
+      "reference_1h_absolute_error_ghs": 96.96441650000008,
+      "benefit_of_protection_ghs": 3.5156384507981784,
+      "outcome": "mejoro"
+    },
+    {
+      "timestamp": "2026-11-01T11:51:42.710166+00:00",
+      "context": "funcionamiento_habitual",
+      "features_outside_range": [
+        "delta_hashRate"
+      ],
+      "actual_ghs": 1087.5111084,
+      "ridge_reducido_prediction_ghs": 1080.0262204314301,
+      "reference_1h_prediction_ghs": 1073.3364258,
+      "ridge_reducido_absolute_error_ghs": 7.484887968569865,
+      "reference_1h_absolute_error_ghs": 14.174682600000096,
+      "benefit_of_protection_ghs": -6.689794631430232,
+      "outcome": "empeoro"
+    },
+    {
+      "timestamp": "2026-11-01T11:52:48.519185+00:00",
+      "context": "funcionamiento_habitual",
+      "features_outside_range": [
+        "delta_hashRate_1h"
+      ],
+      "actual_ghs": 1028.2145996,
+      "ridge_reducido_prediction_ghs": 1078.0208837437372,
+      "reference_1h_prediction_ghs": 1074.4293213,
+      "ridge_reducido_absolute_error_ghs": 49.80628414373723,
+      "reference_1h_absolute_error_ghs": 46.214721700000155,
+      "benefit_of_protection_ghs": 3.5915624437370752,
+      "outcome": "mejoro"
+    },
+    {
+      "timestamp": "2026-11-01T11:59:22.631790+00:00",
+      "context": "funcionamiento_habitual",
+      "features_outside_range": [
+        "delta_hashRate_1h"
+      ],
+      "actual_ghs": 1095.2508545,
+      "ridge_reducido_prediction_ghs": 1080.082829817339,
+      "reference_1h_prediction_ghs": 1075.0898438,
+      "ridge_reducido_absolute_error_ghs": 15.168024682661098,
+      "reference_1h_absolute_error_ghs": 20.161010700000134,
+      "benefit_of_protection_ghs": -4.992986017339035,
+      "outcome": "empeoro"
+    },
+    {
+      "timestamp": "2026-11-01T12:14:39.302384+00:00",
+      "context": "funcionamiento_habitual",
+      "features_outside_range": [
+        "delta_hashRate_1h"
+      ],
+      "actual_ghs": 1067.0955811,
+      "ridge_reducido_prediction_ghs": 1069.6035261235327,
+      "reference_1h_prediction_ghs": 1071.3040771,
+      "ridge_reducido_absolute_error_ghs": 2.507945023532784,
+      "reference_1h_absolute_error_ghs": 4.208496000000196,
+      "benefit_of_protection_ghs": -1.7005509764674116,
+      "outcome": "empeoro"
+    },
+    {
+      "timestamp": "2026-11-01T12:22:17.180076+00:00",
+      "context": "funcionamiento_habitual",
+      "features_outside_range": [
+        "delta_hashRate_1h"
+      ],
+      "actual_ghs": 1082.1102295,
+      "ridge_reducido_prediction_ghs": 1071.2159765793795,
+      "reference_1h_prediction_ghs": 1071.317749,
+      "ridge_reducido_absolute_error_ghs": 10.894252920620602,
+      "reference_1h_absolute_error_ghs": 10.79248050000001,
+      "benefit_of_protection_ghs": 0.10177242062059122,
+      "outcome": "mejoro"
+    },
+    {
+      "timestamp": "2026-11-02T05:02:47.884512+00:00",
+      "context": "funcionamiento_habitual",
+      "features_outside_range": [
+        "delta_hashRate_1h"
+      ],
+      "actual_ghs": 1079.7530518,
+      "ridge_reducido_prediction_ghs": 1066.2658058240409,
+      "reference_1h_prediction_ghs": 1069.9051514,
+      "ridge_reducido_absolute_error_ghs": 13.48724597595924,
+      "reference_1h_absolute_error_ghs": 9.847900400000071,
+      "benefit_of_protection_ghs": 3.639345575959169,
+      "outcome": "mejoro"
+    },
+    {
+      "timestamp": "2026-11-02T11:49:14.048846+00:00",
+      "context": "funcionamiento_habitual",
+      "features_outside_range": [
+        "delta_hashRate"
+      ],
+      "actual_ghs": 1053.366333,
+      "ridge_reducido_prediction_ghs": 1074.8894569444117,
+      "reference_1h_prediction_ghs": 1073.2169189,
+      "ridge_reducido_absolute_error_ghs": 21.523123944411736,
+      "reference_1h_absolute_error_ghs": 19.85058590000017,
+      "benefit_of_protection_ghs": 1.6725380444115672,
+      "outcome": "mejoro"
+    },
+    {
+      "timestamp": "2026-11-02T15:01:26.122029+00:00",
+      "context": "funcionamiento_habitual",
+      "features_outside_range": [
+        "delta_hashRate"
+      ],
+      "actual_ghs": 1067.7288818,
+      "ridge_reducido_prediction_ghs": 1070.4931385434763,
+      "reference_1h_prediction_ghs": 1070.8864746,
+      "ridge_reducido_absolute_error_ghs": 2.7642567434763805,
+      "reference_1h_absolute_error_ghs": 3.157592799999975,
+      "benefit_of_protection_ghs": -0.3933360565235944,
+      "outcome": "empeoro"
+    }
+  ],
+  "raw_invalid_lines_before_batch_end": 4
+}

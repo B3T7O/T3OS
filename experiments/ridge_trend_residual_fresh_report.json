@@ -1,0 +1,130 @@
+{
+  "title": "TEOS NEURONA - Ridge residual condicionado",
+  "integrity": {
+    "snapshot_sha256": "dfdd8f2533d89190e94f5ef113c2a24a43325df1d51c93ad810ff417b53379a5",
+    "raw_sha256": "9b432f19c92de5d8255700df0fbe9212ed7d30290542ab4a68d3b5aae89625b9",
+    "original_files_modified": false
+  },
+  "validation": {
+    "training_samples": 844,
+    "training_up": 403,
+    "training_down": 440,
+    "training_stable": 1,
+    "training_cutoff_utc": "2026-10-21T02:08:23.192715+00:00",
+    "fresh_evaluation_cutoff_utc": "2026-11-03T13:29:57.522601+00:00",
+    "fresh_raw_rows": 548,
+    "valid_future_pairs": 548,
+    "skipped_pairs": 0,
+    "invalid_raw_records": 4,
+    "duplicate_raw_timestamps": 0,
+    "future_data_used_for_training": false,
+    "model_refitted_during_evaluation": false,
+    "rolling_one_step_ahead": true,
+    "stable_regime_uses_reference": true,
+    "ridge_alpha": 10.0,
+    "features": [
+      "hashRate_1h",
+      "hashRate_1m",
+      "hashRate",
+      "temp",
+      "vrTemp",
+      "power",
+      "wifiRSSI",
+      "delta_hashRate",
+      "delta_hashRate_10m",
+      "delta_hashRate_1h"
+    ],
+    "promotion_authorized": false
+  },
+  "evaluation_period_utc": {
+    "first_target": "2026-11-03T13:31:13.774755+00:00",
+    "last_target": "2026-11-03T23:35:24.026790+00:00"
+  },
+  "global": {
+    "n": 548,
+    "referencia_1h": {
+      "n": 548,
+      "mae_ghs": 23.62212922974453,
+      "rmse_ghs": 30.478614359861858
+    },
+    "ridge_condicionado": {
+      "n": 548,
+      "mae_ghs": 24.09093894889825,
+      "rmse_ghs": 31.05747036597632
+    },
+    "delta_mae_vs_referencia_ghs": 0.46880971915371816,
+    "delta_rmse_vs_referencia_ghs": 0.5788560061144636
+  },
+  "by_trend": {
+    "subida": {
+      "n": 262,
+      "referencia_1h": {
+        "n": 262,
+        "mae_ghs": 24.04007982824429,
+        "rmse_ghs": 30.787104647727556
+      },
+      "ridge_condicionado": {
+        "n": 262,
+        "mae_ghs": 24.067143811917987,
+        "rmse_ghs": 30.70021368584287
+      },
+      "delta_mae_vs_referencia_ghs": 0.027063983673695446,
+      "delta_rmse_vs_referencia_ghs": -0.08689096188468781
+    },
+    "bajada": {
+      "n": 285,
+      "referencia_1h": {
+        "n": 285,
+        "mae_ghs": 23.30266884105263,
+        "rmse_ghs": 30.244621873527272
+      },
+      "ridge_condicionado": {
+        "n": 285,
+        "mae_ghs": 24.179219586223603,
+        "rmse_ghs": 31.434695627961734
+      },
+      "delta_mae_vs_referencia_ghs": 0.8765507451709738,
+      "delta_rmse_vs_referencia_ghs": 1.1900737544344615
+    },
+    "estable": {
+      "n": 1,
+      "referencia_1h": {
+        "n": 1,
+        "mae_ghs": 5.165283200000204,
+        "rmse_ghs": 5.165283200000204
+      },
+      "ridge_condicionado": {
+        "n": 1,
+        "mae_ghs": 5.165283200000204,
+        "rmse_ghs": 5.165283200000204
+      },
+      "delta_mae_vs_referencia_ghs": 0.0,
+      "delta_rmse_vs_referencia_ghs": 0.0
+    }
+  },
+  "by_interval": {
+    "hasta_120_segundos": {
+      "n": 548,
+      "referencia_1h": {
+        "n": 548,
+        "mae_ghs": 23.62212922974453,
+        "rmse_ghs": 30.478614359861858
+      },
+      "ridge_condicionado": {
+        "n": 548,
+        "mae_ghs": 24.09093894889825,
+        "rmse_ghs": 31.05747036597632
+      },
+      "delta_mae_vs_referencia_ghs": 0.46880971915371816,
+      "delta_rmse_vs_referencia_ghs": 0.5788560061144636
+    },
+    "superiores_a_120_segundos": {
+      "n": 0
+    }
+  },
+  "conclusion": {
+    "beats_reference_mae": false,
+    "beats_reference_rmse": false,
+    "promotion_recommended": false
+  }
+}

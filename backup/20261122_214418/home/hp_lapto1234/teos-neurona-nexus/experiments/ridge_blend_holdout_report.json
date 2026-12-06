@@ -1,0 +1,102 @@
+{
+  "title": "TEOS - Holdout final Ridge blend",
+  "integrity": {
+    "snapshot_sha256": "f46afa0c88270dd110907899de5913c32e5353bc67d75a1a2043a4c2c9a200cc",
+    "raw_sha256": "aff4547c8e9126f5403ffd8540730fb93c1ca0c9b29a48fc190334801a695c02",
+    "calibration_report_sha256": "9595490f6729db57c3f20a41a57464bc45c1886518b20179eef89715952e4ad6",
+    "original_experiments_modified": false
+  },
+  "validation": {
+    "training_pairs": 8797,
+    "training_window_days": 7,
+    "training_start_utc": "2026-10-28T11:53:12.015883+00:00",
+    "training_end_exclusive_utc": "2026-11-04T11:53:12.015883+00:00",
+    "holdout_pairs": 502,
+    "holdout_start_exclusive_utc": "2026-11-04T11:53:12.015883+00:00",
+    "holdout_end_inclusive_utc": "2026-11-05T00:37:10.103606+00:00",
+    "holdout_was_used_for_calibration": false,
+    "future_data_used_for_training": false,
+    "model_refitted_during_holdout": false,
+    "lambda_fixed": 0.5295912031091149,
+    "invalid_raw_records": 4,
+    "duplicate_raw_timestamps": 0,
+    "features": [
+      "hashRate_1h",
+      "hashRate_1m",
+      "hashRate",
+      "temp",
+      "vrTemp",
+      "power",
+      "wifiRSSI",
+      "delta_hashRate",
+      "delta_hashRate_10m",
+      "delta_hashRate_1h"
+    ],
+    "promotion_authorized": false
+  },
+  "evaluation_period_utc": {
+    "first_target": "2026-11-04T11:54:19.066912+00:00",
+    "last_target": "2026-11-05T00:37:10.103606+00:00"
+  },
+  "global": {
+    "n": 502,
+    "referencia_1h": {
+      "n": 502,
+      "mae_ghs": 25.346996294223104,
+      "rmse_ghs": 31.80539505248429
+    },
+    "ridge_7_dias": {
+      "n": 502,
+      "mae_ghs": 25.354274837381578,
+      "rmse_ghs": 31.791533381792725
+    },
+    "mezcla_calibrada": {
+      "n": 502,
+      "mae_ghs": 25.347602546200903,
+      "rmse_ghs": 31.794366799088447
+    }
+  },
+  "ordinary_operation_120s": {
+    "n": 499,
+    "referencia_1h": {
+      "n": 499,
+      "mae_ghs": 25.309358709619236,
+      "rmse_ghs": 31.80287911407705
+    },
+    "ridge_7_dias": {
+      "n": 499,
+      "mae_ghs": 25.322227010694956,
+      "rmse_ghs": 31.79353101863251
+    },
+    "mezcla_calibrada": {
+      "n": 499,
+      "mae_ghs": 25.312905718755896,
+      "rmse_ghs": 31.79425247009168
+    }
+  },
+  "long_gaps": {
+    "n": 3,
+    "referencia_1h": {
+      "n": 3,
+      "mae_ghs": 31.607381199999963,
+      "rmse_ghs": 32.22114563880202
+    },
+    "ridge_7_dias": {
+      "n": 3,
+      "mae_ghs": 30.684896676256738,
+      "rmse_ghs": 31.45749444679759
+    },
+    "mezcla_calibrada": {
+      "n": 3,
+      "mae_ghs": 31.118841511221262,
+      "rmse_ghs": 31.81337780434174
+    }
+  },
+  "conclusion": {
+    "beats_reference_mae": false,
+    "beats_reference_rmse": true,
+    "ordinary_mae_not_worse": false,
+    "ordinary_rmse_not_worse": true,
+    "promotion_recommended": false
+  }
+}

@@ -1,0 +1,188 @@
+TEOS NEURONA NEXUS - DIAGNOSTICO
+2026-11-20T14:08:38.906210
+
+===== GIT =====
+ M data/config/rules.json
+?? TEOS_DIAGNOSTICO.txt
+?? bitaxe_guardian.py
+?? core/generate_hub.py
+?? data/critical_backups/
+?? data/overclock_watchdog.jsonl
+?? data/processed/avalanche_effect.png
+?? data/processed/epoch_pulse.png
+?? data/processed/fourier_analysis.png
+?? data/processed/merkle_tree.png
+?? data/processed/nonces_10k_scatter.png
+?? master_status.sh
+?? tools/latency_sniper.py
+?? tools/overclock_watchdog.py
+?? tools/taproot_verify_full_bak.py
+?? tools/taproot_verify_test.py
+?? update_hub.sh
+?? verificar_todo.sh
+?? web/teos_hub.html
+32fc9c4 feat(mlp): Eliminada fuga de información (hashRate actual) de las entradas. Ahora predice basado en datos históricos.
+
+
+===== PROCESOS =====
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.2  0.3  22460  7484 ?        Ss   Nov17   9:45 /sbin/init
+root           2  0.0  0.0   3820   852 hvc0     Sl+  Nov17   0:26 /init
+root           3  0.0  0.0   3680   644 hvc0     S+   Nov17   0:00 init-watcher
+root           7  0.0  0.0   3820   644 hvc0     Sl+  Nov17   0:00 plan9 --control-socket 7 --log-level 4 --server-fd 8 --pipe-fd 10 --log-truncate
+root          54  0.3  1.4  99708 27752 ?        S<s  Nov17  13:05 /usr/lib/systemd/systemd-journald
+root         106  0.0  0.1  25192  2976 ?        Ss   Nov17   3:49 /usr/lib/systemd/systemd-udevd
+root         118  0.0  0.2 526768  5016 ?        Ssl  Nov17   0:14 snapfuse /var/lib/snapd/snaps/core24_2124.snap /snap/core24/2124 -o ro,nodev,allow_other,suid
+root         120  0.0  0.0 152948  1216 ?        Ssl  Nov17   0:00 snapfuse /var/lib/snapd/snaps/core24_1643.snap /snap/core24/1643 -o ro,nodev,allow_other,suid
+root         128  0.0  0.0 152948  1188 ?        Ssl  Nov17   0:00 snapfuse /var/lib/snapd/snaps/docker_3579.snap /snap/docker/3579 -o ro,nodev,allow_other,suid
+root         132  0.1  0.6 751060 12484 ?        Ssl  Nov17   6:25 snapfuse /var/lib/snapd/snaps/docker_3618.snap /snap/docker/3618 -o ro,nodev,allow_other,suid
+root         138  0.0  0.0 152948  1212 ?        Ssl  Nov17   0:00 snapfuse /var/lib/snapd/snaps/snapd_27738.snap /snap/snapd/27738 -o ro,nodev,allow_other,suid
+root         143  0.1  0.7 751060 14856 ?        Ssl  Nov17   5:48 snapfuse /var/lib/snapd/snaps/snapd_28254.snap /snap/snapd/28254 -o ro,nodev,allow_other,suid
+systemd+     209  0.0  0.2  21352  4800 ?        Ss   Nov17   0:48 /usr/lib/systemd/systemd-resolved
+systemd+     210  0.0  0.1  91044  2928 ?        Ssl  Nov17   1:30 /usr/lib/systemd/systemd-timesyncd
+root         228  0.0  0.0   4248  1752 ?        Ss   Nov17   0:27 /usr/sbin/cron -f -P
+message+     229  0.0  0.1   9772  2708 ?        Ss   Nov17   1:28 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+root         233  0.0  0.1  29692  2032 ?        Ss   Nov17   0:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers
+root         239  0.5  1.0 2175740 20576 ?       Ssl  Nov17  23:47 dockerd --group docker --exec-root=/run/snap.docker --data-root=/var/snap/docker/common/var-lib-docker --pidfile=/run/snap.docker/docker.pid --config-file=/var/snap/docker/3618/config/daemon.json
+root         250  0.4  0.8 2002732 16308 ?       Ssl  Nov17  17:54 /snap/snapd/current/usr/lib/snapd/snapd
+root         255  0.0  0.1  18036  3372 ?        Ss   Nov17   0:53 /usr/lib/systemd/systemd-logind
+hp_lapt+     257  0.8  0.6  34096 11988 ?        Ss   Nov17  34:19 /usr/bin/python3 -u tools/log_streamer.py
+hp_lapt+     259  0.2  0.5  29196 11172 ?        Ss   Nov17   8:22 /usr/bin/python3 /home/hp_lapto1234/teos-neurona-nexus/tools/latency_sniper_rt.py
+hp_lapt+     260  0.0  0.2 532916  4964 ?        Ssl  Nov17   3:50 /usr/bin/python3 /home/hp_lapto1234/teos-neurona-nexus/core/lite_proxy.py
+hp_lapt+     261  0.3  0.7 722404 13656 ?        Ss   Nov17  12:45 /usr/bin/python3 -u /home/hp_lapto1234/teos-neurona-nexus/web/server.py
+hp_lapt+     262  0.1  0.4  27620  8232 ?        Ss   Nov17   4:29 /usr/bin/python3 -u -m core.collector
+hp_lapt+     263 44.0 29.6 816936 565628 ?       Rsl  Nov17 1787:46 /usr/bin/python3 -u -m core.scheduler
+hp_lapt+     264  0.5  0.7  32152 14312 ?        Ss   Nov17  20:35 /usr/bin/python3 -u -m core.scheduler_lite
+syslog       290  0.0  0.1 222524  2912 ?        Ssl  Nov17   1:05 /usr/sbin/rsyslogd -n -iNONE
+root         300  0.5  0.7 1867020 14196 ?       Ssl  Nov17  22:44 /usr/bin/containerd
+root         306  0.0  0.0   3128  1396 tty1     Ss+  Nov17   0:00 /sbin/agetty -o -p -- \u --noclear - linux
+root         337  0.0  0.1 107052  2084 ?        Ssl  Nov17   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+hp_lapt+     348  0.0  0.3  20328  5916 ?        Ss   Nov17   0:40 /usr/lib/systemd/systemd --user
+hp_lapt+     357  0.0  0.0  21176  1200 ?        S    Nov17   0:00 (sd-pam)
+root         392  0.4  0.8 2056920 16272 ?       Ssl  Nov17  18:09 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+root         526  0.0  0.0   3828   560 ?        Ss   Nov17   0:00 /init
+root         527  0.0  0.0   3896   580 ?        S    Nov17   0:10 /init
+hp_lapt+     528  0.1  0.1   6416  2380 pts/0    Ss   Nov17   5:05 -bash
+root         530  0.0  0.0   6676  1768 pts/1    Ss   Nov17   0:00 /bin/login -f
+hp_lapt+     815  0.0  0.0   6276  1508 pts/1    S+   Nov17   0:00 -bash
+root        1057  0.0  0.0  42852  1728 ?        Ss   Nov17   0:57 /usr/lib/postfix/sbin/master -w
+postfix     1060  0.0  0.0  43344  1904 ?        S    Nov17   0:20 qmgr -l -t unix -u
+root        1180  0.3  0.6 1969044 11440 ?       Ssl  Nov17  13:45 /snap/docker/3618/bin/containerd --config /run/snap.docker/containerd/
+
+===== SERVICIOS =====
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+
+===== RED LOCAL =====
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             172.21.178.123/20 fe80::215:5dff:fe96:b6c4/64 
+docker0          DOWN           172.17.0.1/16 
+
+
+===== PUERTOS =====
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:36839      0.0.0.0:*          
+LISTEN 0      5          127.0.0.1:8765       0.0.0.0:*          
+LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*          
+LISTEN 0      5            0.0.0.0:3333       0.0.0.0:*          
+LISTEN 0      100        127.0.0.1:25         0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*          
+LISTEN 0      100            [::1]:25            [::]:*          
+LISTEN 0      4096            [::]:22            [::]:*          
+
+
+===== RECURSOS =====
+               total        used        free      shared  buff/cache   available
+Mem:           1.8Gi       1.0Gi       151Mi       1.5Mi       751Mi       825Mi
+Swap:          1.0Gi       307Mi       716Mi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   25G  931G   3% /
+
+
+===== CONFIGURACION BITAXE =====
+start_teos.sh:11: export BITAXE_IP=192.168.1.100
+core/bitaxe_control.py:18: BITAXE_IP = os.environ.get("BITAXE_IP", "192.168.1.100")
+core/bitaxe_control.py:19: BASE = f"http://{BITAXE_IP}"
+core/neurona_mlp_lite.py:16: # INPUT_SIZE reducido de 10 a 9 (eliminamos hashRate actual)
+core/neurona_mlp_lite.py:17: INPUT_SIZE = 9
+core/neurona_mlp_lite.py:46:         with urllib.request.urlopen("http://192.168.18.45/api/system/info", timeout=5) as r:
+core/neurona_mlp_lite.py:103:             W1 = np.random.randn(INPUT_SIZE, HIDDEN_SIZE) * np.sqrt(2.0 / INPUT_SIZE)
+core/neurona_mlp_lite.py:110:         W1 = np.random.randn(INPUT_SIZE, HIDDEN_SIZE) * np.sqrt(2.0 / INPUT_SIZE)
+
+===== DATOS =====
+data/raw/bitaxe_samples.marked.jsonl EXISTE 25708033
+data/processed/learning_predictions_v2.jsonl EXISTE 39992367
+data/processed/model_weights.json EXISTE 1153
+data/processed/integrity_state.json EXISTE 230
+data/guardian/PAUSE_LEARNING NO EXISTE 
+
+===== PREDICCIONES =====
+{"prediction_id": "2026-11-20T18:27:36.397209+00:00|mlp_lite", "source_timestamp": "2026-11-20T18:27:36.397209+00:00", "method": "mlp_lite", "predicted_hashRate_GHs": 1183.7377720123334, "current_hashRate_GHs": 1181.1088867}
+{"prediction_id": "2026-11-20T18:33:04.899752+00:00|mlp_lite", "source_timestamp": "2026-11-20T18:33:04.899752+00:00", "method": "mlp_lite", "predicted_hashRate_GHs": 1183.7377720123334, "current_hashRate_GHs": 1279.8209229}
+{"prediction_id": "2026-11-20T18:38:38.103650+00:00|mlp_lite", "source_timestamp": "2026-11-20T18:38:38.103650+00:00", "method": "mlp_lite", "predicted_hashRate_GHs": 1183.7377720123334, "current_hashRate_GHs": 1284.9996338}
+{"prediction_id": "2026-11-20T18:44:29.507253+00:00|mlp_lite", "source_timestamp": "2026-11-20T18:44:29.507253+00:00", "method": "mlp_lite", "predicted_hashRate_GHs": 1183.7377720123334, "current_hashRate_GHs": 1288.4837646}
+{"prediction_id": "2026-11-20T18:50:14.202638+00:00|mlp_lite", "source_timestamp": "2026-11-20T18:50:14.202638+00:00", "method": "mlp_lite", "predicted_hashRate_GHs": 1183.7377720123334, "current_hashRate_GHs": 1206.8883057}
+{"prediction_id": "2026-11-20T18:56:45.251149+00:00|mlp_lite", "source_timestamp": "2026-11-20T18:56:45.251149+00:00", "method": "mlp_lite", "predicted_hashRate_GHs": 1183.7377720123334, "current_hashRate_GHs": 1155.5316162}
+{"prediction_id": "2026-11-20T19:02:17.569490+00:00|mlp_lite", "source_timestamp": "2026-11-20T19:02:17.569490+00:00", "method": "mlp_lite", "predicted_hashRate_GHs": 1183.7377720123334, "current_hashRate_GHs": 1209.7252197}
+{"prediction_id": "2026-11-20T19:08:23.468995+00:00|mlp_lite", "source_timestamp": "2026-11-20T19:08:23.468995+00:00", "method": "mlp_lite", "predicted_hashRate_GHs": 1183.7377720123334, "current_hashRate_GHs": 1111.3273926}
+
+===== JSON Y PESOS =====
+W1 (9, 12)
+W2 (12, 1)
+X_mean (9, 1)
+X_std (9, 1)
+Y_mean 1183.7377720123334
+Y_std 63.83641848910606
+
+===== INTEGRIDAD =====
+data/processed/integrity_state.json 56106f3b0add13c2224763dfd1fbdc2022a12c169d86b2254c0e2bf9d011c6d4
+data/processed/learning_predictions_v2.jsonl d1155b2dcaca5b34dfc5652e7b4078a6db304ca0286821cdc82e312a95e843c7
+
+===== ARCHIVOS DEL PROYECTO =====
+core/__init__.py
+core/ai_bridge.py
+core/analyzer.py
+core/anomaly_memory.py
+core/audit_reader.py
+core/best_of_both.py
+core/bestshare_tracker.py
+core/bitaxe_control.py
+core/collector.py
+core/compare_learning_methods.py
+core/contextual_adaptation.py
+core/contextual_error_learner.py
+core/continuous_learning_evaluator.py
+core/controlled_adaptation.py
+core/ensemble_learner.py
+core/episodes.py
+core/evolution_history.py
+core/evolve_lab.py
+core/evolve_predictor.py
+core/generate_hub.py
+core/guardian.py
+core/history.py
+core/integrity_guard.py
+core/learning_loop.py
+core/learning_loop_v2.py
+core/lite_proxy.py
+core/log_parser.py
+core/meta_learner_lite.py
+core/neurona_mlp_lite.py
+core/neurona_ridge_live.py
+core/online_error_learner.py
+core/prospective_eval.py
+core/prospective_report.py
+core/reference_guard.py
+core/rete_engine.py
+core/sample_quality.py
+core/scheduler.py
+core/scheduler_lite.py
+core/trend_memory.py
+core/validate_learning_temporal.py
+core/validation.py
+core/wallet_watcher.py
+
+===== FIN DEL DIAGNOSTICO =====

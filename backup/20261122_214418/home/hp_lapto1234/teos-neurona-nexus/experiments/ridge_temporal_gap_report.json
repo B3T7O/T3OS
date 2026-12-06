@@ -1,0 +1,159 @@
+{
+  "title": "TEOS NEURONA — Diagnóstico temporal independiente de Ridge",
+  "generated_at_utc": "2026-10-30T17:23:38.882266+00:00",
+  "snapshot_sha256": "dfdd8f2533d89190e94f5ef113c2a24a43325df1d51c93ad810ff417b53379a5",
+  "original_script_sha256": "b1e1a69fd272c09574a89ac866918889065fab5746ed214b98bdd6eaf8bdab7d",
+  "original_report_sha256": "835002b3e7720fcbf9c6d0b6ad450a86ff474d01bf5126aaf75c8d8dc9a752ba",
+  "validation": {
+    "original_experiment_reproduced": true,
+    "out_of_sample_predictions": 422,
+    "expected_out_of_sample_predictions": 422,
+    "five_folds_verified": true,
+    "global_metrics_verified": true,
+    "metric_tolerance": 1e-10,
+    "same_targets_for_ridge_and_baseline": true,
+    "all_evaluated_samples_in_global_metrics": true,
+    "original_files_modified": false
+  },
+  "interval_definition": {
+    "origin": "timestamp de la muestra anterior",
+    "target": "timestamp de la muestra evaluada",
+    "threshold_seconds": 120.0,
+    "groups": {
+      "hasta_120_segundos": "<= 120 segundos",
+      "superiores_a_120_segundos": "> 120 segundos"
+    }
+  },
+  "interval_distribution": {
+    "count": 422,
+    "min_seconds": 12.053185,
+    "median_seconds": 65.8711605,
+    "p90_seconds": 67.1887764,
+    "max_seconds": 558.967317
+  },
+  "global": {
+    "n": 422,
+    "ridge": {
+      "n": 422,
+      "mae_ghs": 25.579732692528808,
+      "rmse_ghs": 31.670180469213626
+    },
+    "previous_hashRate_1h": {
+      "n": 422,
+      "mae_ghs": 25.21754665545024,
+      "rmse_ghs": 31.283846857961862
+    },
+    "mae_difference_ridge_minus_baseline_ghs": 0.362186037078569,
+    "mae_improvement_pct": -1.4362461266639122
+  },
+  "by_interval": {
+    "hasta_120_segundos": {
+      "n": 413,
+      "ridge": {
+        "n": 413,
+        "mae_ghs": 25.524320870612545,
+        "rmse_ghs": 31.57293926845448
+      },
+      "previous_hashRate_1h": {
+        "n": 413,
+        "mae_ghs": 25.175801351331724,
+        "rmse_ghs": 31.243041144475942
+      },
+      "mae_difference_ridge_minus_baseline_ghs": 0.3485195192808206,
+      "mae_improvement_pct": -1.3843433002079395
+    },
+    "superiores_a_120_segundos": {
+      "n": 9,
+      "ridge": {
+        "n": 9,
+        "mae_ghs": 28.12251963157501,
+        "rmse_ghs": 35.849818873757386
+      },
+      "previous_hashRate_1h": {
+        "n": 9,
+        "mae_ghs": 27.13319227777778,
+        "rmse_ghs": 33.10230318353153
+      },
+      "mae_difference_ridge_minus_baseline_ghs": 0.9893273537972291,
+      "mae_improvement_pct": -3.646188563693234
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "train_samples": 422,
+      "test_samples": 84,
+      "ridge": {
+        "n": 84,
+        "mae_ghs": 23.752189542887393,
+        "rmse_ghs": 29.271549321448283
+      },
+      "previous_hashRate_1h": {
+        "n": 84,
+        "mae_ghs": 22.745801658333342,
+        "rmse_ghs": 28.41489574784734
+      }
+    },
+    {
+      "fold": 2,
+      "train_samples": 506,
+      "test_samples": 84,
+      "ridge": {
+        "n": 84,
+        "mae_ghs": 28.87476841316401,
+        "rmse_ghs": 35.56991076824835
+      },
+      "previous_hashRate_1h": {
+        "n": 84,
+        "mae_ghs": 28.39011855476191,
+        "rmse_ghs": 35.18781829235324
+      }
+    },
+    {
+      "fold": 3,
+      "train_samples": 590,
+      "test_samples": 85,
+      "ridge": {
+        "n": 85,
+        "mae_ghs": 25.98629435169388,
+        "rmse_ghs": 31.99018203649381
+      },
+      "previous_hashRate_1h": {
+        "n": 85,
+        "mae_ghs": 25.366289204705886,
+        "rmse_ghs": 31.161430628275692
+      }
+    },
+    {
+      "fold": 4,
+      "train_samples": 675,
+      "test_samples": 84,
+      "ridge": {
+        "n": 84,
+        "mae_ghs": 24.13977510268964,
+        "rmse_ghs": 30.88739568227969
+      },
+      "previous_hashRate_1h": {
+        "n": 84,
+        "mae_ghs": 24.413166596428578,
+        "rmse_ghs": 30.805147343532493
+      }
+    },
+    {
+      "fold": 5,
+      "train_samples": 759,
+      "test_samples": 85,
+      "ridge": {
+        "n": 85,
+        "mae_ghs": 25.145959993163878,
+        "rmse_ghs": 30.271201346801554
+      },
+      "previous_hashRate_1h": {
+        "n": 85,
+        "mae_ghs": 25.171138990588236,
+        "rmse_ghs": 30.471347050082024
+      }
+    }
+  ],
+  "warning": "El resultado global conserva todas las predicciones. Los grupos por intervalo son un diagnóstico descriptivo; los grupos pequeños no permiten conclusiones estadísticas firmes ni demuestran causalidad."
+}

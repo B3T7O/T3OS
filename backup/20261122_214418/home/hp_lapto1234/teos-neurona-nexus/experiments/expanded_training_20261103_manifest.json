@@ -1,0 +1,12 @@
+{
+  "cutoff_utc": "2026-11-03T23:35:24.026790+00:00",
+  "historical_records": 16211,
+  "usable_training_pairs": 16209,
+  "first_timestamp": "2026-10-20T03:37:39.481650+00:00",
+  "last_timestamp": "2026-11-03T23:35:24.026790+00:00",
+  "source_raw_sha256": "7333183f5de1ec9bdb8cb57deda95f467f7b9537b8e6c963fa7a396ec2e655d1",
+  "snapshot_sha256": "f46afa0c88270dd110907899de5913c32e5353bc67d75a1a2043a4c2c9a200cc",
+  "future_rows_at_freeze": 2,
+  "invalid_records": 4,
+  "duplicate_timestamps": 0
+}

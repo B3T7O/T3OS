@@ -1,0 +1,92 @@
+[1mdiff --git a/core/lite_proxy.py b/core/lite_proxy.py[m
+[1mindex bf1bf99..1f6931c 100644[m
+[1m--- a/core/lite_proxy.py[m
+[1m+++ b/core/lite_proxy.py[m
+[36m@@ -1,6 +1,7 @@[m
+ #!/usr/bin/env python3[m
+ import socket[m
+ import threading[m
+[32m+[m[32mimport time[m
+ import sys[m
+ [m
+ # Configuración[m
+[36m@@ -9,28 +10,67 @@[m [mLISTEN_PORT = 3333[m
+ UPSTREAM_HOST = "solo.ckpool.org"[m
+ UPSTREAM_PORT = 3333[m
+ [m
+[31m-def forward(source, destination):[m
+[32m+[m
+[32m+[m[32mimport json[m
+[32m+[m[32mfrom pathlib import Path[m
+[32m+[m
+[32m+[m[32mNOTIFY_LOG = Path(__file__).resolve().parent.parent / "data" / "processed" / "proxy_notifies.jsonl"[m
+[32m+[m[32mDEBUG_LOG = Path(__file__).resolve().parent.parent / "data" / "logs" / "proxy_debug.log"[m
+[32m+[m
+[32m+[m[32mdef log_clean_jobs_notify():[m
+[32m+[m[32m    """Graba timestamp local cuando el proxy ve un mining.notify con clean_jobs=true."""[m
+[32m+[m[32m    NOTIFY_LOG.parent.mkdir(parents=True, exist_ok=True)[m
+[32m+[m[32m    with NOTIFY_LOG.open("a", encoding="utf-8") as f:[m
+[32m+[m[32m        f.write(json.dumps({"t_local": time.time()}) + "\n")[m
+[32m+[m
+[32m+[m[32mdef forward(source, destination, watch=False):[m
+[32m+[m[32m    buf = b""[m
+[32m+[m[32m    dbg = 0[m
+     try:[m
+         while True:[m
+             data = source.recv(4096)[m
+             if not data:[m
+                 break[m
+             destination.sendall(data)[m
+[32m+[m[32m            if watch:[m
+[32m+[m[32m                buf += data[m
+[32m+[m[32m                while True:[m
+[32m+[m[32m                    idx = buf.find(b'"mining.notify"')[m
+[32m+[m[32m                    if idx == -1:[m
+[32m+[m[32m                        if len(buf) > 256:[m
+[32m+[m[32m                            buf = buf[-64:][m
+[32m+[m[32m                        break[m
+[32m+[m[32m                    end = buf.find(b']}', idx)[m
+[32m+[m[32m                    if end == -1:[m
+[32m+[m[32m                        buf = buf[idx:][m
+[32m+[m[32m                        break[m
+[32m+[m[32m                    seg = buf[idx:end + 2][m
+[32m+[m[32m                    buf = buf[end + 2:][m
+[32m+[m[32m                    if dbg < 20:[m
+[32m+[m[32m                        dbg += 1[m
+[32m+[m[32m                        try:[m
+[32m+[m[32m                            DEBUG_LOG.parent.mkdir(parents=True, exist_ok=True)[m
+[32m+[m[32m                            with DEBUG_LOG.open("a", encoding="utf-8") as f:[m
+[32m+[m[32m                                f.write(json.dumps({"tail": seg[-40:].decode("utf-8", errors="replace")}) + "\n")[m
+[32m+[m[32m                        except Exception:[m
+[32m+[m[32m                            pass[m
+[32m+[m[32m                    if seg.rstrip().endswith(b"true]}"):[m
+[32m+[m[32m                        log_clean_jobs_notify()[m
+     except Exception:[m
+         pass[m
+     finally:[m
+         source.close()[m
+         destination.close()[m
+ [m
+[32m+[m
+ def handle_client(client_socket):[m
+     try:[m
+[32m+[m[32m        client_socket.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)[m
+         upstream_socket = socket.create_connection((UPSTREAM_HOST, UPSTREAM_PORT), timeout=10)[m
+         upstream_socket.settimeout(None)[m
+         upstream_socket.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)[m
+[31m-        client_socket.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)[m
+[31m-        # Crear hilos para bidireccionalidad[m
+         t1 = threading.Thread(target=forward, args=(client_socket, upstream_socket))[m
+[31m-        t2 = threading.Thread(target=forward, args=(upstream_socket, client_socket))[m
+[32m+[m[32m        t2 = threading.Thread(target=forward, args=(upstream_socket, client_socket, True))[m
+         t1.start()[m
+         t2.start()[m
+         t1.join()[m
+[36m@@ -39,6 +79,7 @@[m [mdef handle_client(client_socket):[m
+         print(f"Error conectando a upstream: {e}")[m
+         client_socket.close()[m
+ [m
+[32m+[m
+ def main():[m
+     server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)[m
+     server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)[m

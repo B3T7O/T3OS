@@ -1,0 +1,61 @@
+{
+  "title": "TEOS NEURONA - Sensibilidad al movimiento",
+  "validation": {
+    "prospective_predictions": 9922,
+    "habitual_upward_pairs": 4912,
+    "habitual_downward_pairs": 4938,
+    "fixed_models": true,
+    "future_data_used_for_training": false,
+    "original_reports_modified": false,
+    "raw_modified": false,
+    "bitaxe_modified": false
+  },
+  "method": "Regresión descriptiva del residuo (predicción menos real) contra el cambio real entre muestras consecutivas.",
+  "groups": {
+    "subida": {
+      "ridge_reducido": {
+        "n": 4912,
+        "pendiente_residuo_vs_cambio": -0.5193659231129357,
+        "intercepto_ghs": 1.2421137532142055,
+        "correlacion_pearson": -0.5308816218653272,
+        "r_squared": 0.2818352964343591,
+        "cambio_medio_ghs": 34.037803811197065,
+        "sesgo_medio_ghs": -16.435961643925108,
+        "mae_ghs": 23.720921884539028
+      },
+      "referencia_1h": {
+        "n": 4912,
+        "pendiente_residuo_vs_cambio": -0.49755687437840723,
+        "intercepto_ghs": -0.09923312416070279,
+        "correlacion_pearson": -0.5059967565766594,
+        "r_squared": 0.2560327176660997,
+        "cambio_medio_ghs": 34.037803811197065,
+        "sesgo_medio_ghs": -17.03497639916531,
+        "mae_ghs": 24.0893431677728
+      }
+    },
+    "bajada": {
+      "ridge_reducido": {
+        "n": 4938,
+        "pendiente_residuo_vs_cambio": -0.5161493287561477,
+        "intercepto_ghs": 1.3714480836084115,
+        "correlacion_pearson": -0.5116572535821413,
+        "r_squared": 0.26179314514321983,
+        "cambio_medio_ghs": -33.86358428720129,
+        "sesgo_medio_ghs": 18.850114382724616,
+        "mae_ghs": 25.217655723471452
+      },
+      "referencia_1h": {
+        "n": 4938,
+        "pendiente_residuo_vs_cambio": -0.5026908967995902,
+        "intercepto_ghs": -0.08455924425870034,
+        "correlacion_pearson": -0.5087847058753655,
+        "r_squared": 0.25886187693268026,
+        "cambio_medio_ghs": -33.86358428720129,
+        "sesgo_medio_ghs": 16.938356309923044,
+        "mae_ghs": 24.29621885467801
+      }
+    }
+  },
+  "warning": "Las pendientes y correlaciones describen asociaciones; no constituyen un nuevo predictor ni prueban causalidad."
+}

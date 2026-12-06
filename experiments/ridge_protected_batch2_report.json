@@ -1,0 +1,152 @@
+{
+  "title": "TEOS NEURONA - Segunda validación prospectiva Ridge protegido",
+  "snapshot_sha256": "dfdd8f2533d89190e94f5ef113c2a24a43325df1d51c93ad810ff417b53379a5",
+  "raw_prefix_sha256": "8dcc6c52c582777ff10060f62b3c6db47412db842bbe7c380e078c16016fc780",
+  "batch_start_exclusive_utc": "2026-10-30T22:49:22.416615+00:00",
+  "batch_end_inclusive_utc": "2026-11-02T17:57:40.379187+00:00",
+  "validation": {
+    "prospective_predictions": 3649,
+    "training_samples": 844,
+    "protection_activations": 16,
+    "activation_target": 16,
+    "fixed_training": true,
+    "fixed_coefficients": true,
+    "fixed_historical_limits": true,
+    "future_data_used_for_training": false,
+    "selection_uses_only_prior_features": true,
+    "all_observations_preserved": true,
+    "original_reports_modified": false,
+    "raw_modified": false,
+    "bitaxe_modified": false
+  },
+  "protection_rule": {
+    "features": [
+      "delta_hashRate",
+      "delta_hashRate_10m",
+      "delta_hashRate_1h"
+    ],
+    "historical_training_ranges": {
+      "delta_hashRate": {
+        "minimum": -141.7031250000001,
+        "maximum": 124.51940920000015
+      },
+      "delta_hashRate_10m": {
+        "minimum": -4.666870099999869,
+        "maximum": 5.166381800000181
+      },
+      "delta_hashRate_1h": {
+        "minimum": -1.5708008000001428,
+        "maximum": 0.5526123000001917
+      }
+    },
+    "outside_feature_counts": {
+      "delta_hashRate_1h": 9,
+      "delta_hashRate": 7
+    },
+    "route_counts": {
+      "ridge_reducido": 3633,
+      "referencia_1h": 16
+    }
+  },
+  "outage_window_utc": {
+    "start": "2026-11-01T11:39:00+00:00",
+    "end": "2026-11-01T11:50:36.832364+00:00",
+    "description": "Apagón del 1 de noviembre y recuperación inicial de las ventanas temporales."
+  },
+  "metrics": {
+    "global_todas_las_muestras": {
+      "ridge_original": {
+        "n": 3649,
+        "mae_ghs": 25.08261460578133,
+        "rmse_ghs": 31.541392889290663,
+        "bias_ghs": -3.336226569809657,
+        "max_abs_error_ghs": 103.98820294171105
+      },
+      "ridge_reducido": {
+        "n": 3649,
+        "mae_ghs": 24.933737904292567,
+        "rmse_ghs": 31.336945867910146,
+        "bias_ghs": -1.8495261451523235,
+        "max_abs_error_ghs": 107.42858836079392
+      },
+      "baseline_1h": {
+        "n": 3649,
+        "mae_ghs": 24.696718969169638,
+        "rmse_ghs": 31.0214733833219,
+        "bias_ghs": -0.25575797909016323,
+        "max_abs_error_ghs": 101.37994379999998
+      },
+      "ridge_protegido": {
+        "n": 3649,
+        "mae_ghs": 24.933840758265447,
+        "rmse_ghs": 31.334915383979606,
+        "bias_ghs": -1.8531045412189542,
+        "max_abs_error_ghs": 107.42858836079392
+      }
+    },
+    "by_operational_context": {
+      "funcionamiento_habitual": {
+        "ridge_original": {
+          "n": 3645,
+          "mae_ghs": 25.054647345257344,
+          "rmse_ghs": 31.49213572526386,
+          "bias_ghs": -3.367758566862885,
+          "max_abs_error_ghs": 103.98820294171105
+        },
+        "ridge_reducido": {
+          "n": 3645,
+          "mae_ghs": 24.909043917497982,
+          "rmse_ghs": 31.294105329404875,
+          "bias_ghs": -1.8783353774335076,
+          "max_abs_error_ghs": 107.42858836079392
+        },
+        "baseline_1h": {
+          "n": 3645,
+          "mae_ghs": 24.672582623758576,
+          "rmse_ghs": 30.983078148621352,
+          "bias_ghs": -0.2857875497942403,
+          "max_abs_error_ghs": 101.37994379999998
+        },
+        "ridge_protegido": {
+          "n": 3645,
+          "mae_ghs": 24.91025832072355,
+          "rmse_ghs": 31.295291058976183,
+          "bias_ghs": -1.880806264028017,
+          "max_abs_error_ghs": 107.42858836079392
+        }
+      },
+      "apagon_y_recuperacion_1_noviembre": {
+        "ridge_original": {
+          "n": 4,
+          "mae_ghs": 50.567780758261364,
+          "rmse_ghs": 61.83976578537927,
+          "bias_ghs": 25.397305744944077,
+          "max_abs_error_ghs": 103.95543832482679
+        },
+        "ridge_reducido": {
+          "n": 4,
+          "mae_ghs": 47.43613337085807,
+          "rmse_ghs": 58.54077856744924,
+          "bias_ghs": 24.402886771076822,
+          "max_abs_error_ghs": 100.48005495079826
+        },
+        "baseline_1h": {
+          "n": 4,
+          "mae_ghs": 46.690963725000046,
+          "rmse_ghs": 55.96182476302504,
+          "bias_ghs": 27.108688325000088,
+          "max_abs_error_ghs": 96.96441650000008
+        },
+        "ridge_protegido": {
+          "n": 4,
+          "mae_ghs": 46.423336968320626,
+          "rmse_ghs": 56.950043967110176,
+          "bias_ghs": 23.390090368539376,
+          "max_abs_error_ghs": 96.96441650000008
+        }
+      }
+    }
+  },
+  "raw_invalid_lines_before_batch_end": 4,
+  "warning": "Esta evaluación es prospectiva respecto del primer lote, pero el intervalo incluye un apagón. Se informan por separado el funcionamiento habitual y la recuperación del evento."
+}

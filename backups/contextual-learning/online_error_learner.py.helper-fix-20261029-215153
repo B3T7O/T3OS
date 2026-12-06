@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Aprendiz incremental TEOS basado en errores observados."""
+
+import json
+import math
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+STATE = ROOT / "data/processed/online_error_learner_state.json"
+
+LEARNING_RATE = 0.10
+MAX_ABS_BIAS_GHS = 100.0
+
+
+ANOMALY_LEDGER = ROOT / "data/processed/anomaly_events.jsonl"
+
+# Aprendiz contextual independiente: experimento aislado en modo shadow.
+CONTEXT_STATE = ROOT / "data/processed/online_contextual_learner_shadow_v1_state.json"
+CONTEXT_LEARNING_RATE = 0.05
+CONTEXT_MAX_ABS_BIAS_GHS = 50.0
+CONTEXT_MIN_UPDATES = 5
+
+
+def load_context_state():
+    if not CONTEXT_STATE.exists():
+        return {
+            "version": 1,
+            "contexts": {},
+            "total_updates": 0,
+            "processed_prediction_ids": [],
+            "last_update": None,
+        }
+
+    with CONTEXT_STATE.open(encoding="utf-8") as f:
+        state = json.load(f)
+
+    if not isinstance(state, dict):
+        raise ValueError("Estado contextual inválido.")
+    state.setdefault("contexts", {})
+    state.setdefault("total_updates", 0)
+    state.setdefault("processed_prediction_ids", [])
+    state.setdefault("last_update", None)
+
+    if not isinstance(state["contexts"], dict):
+        raise ValueError("Mapa de contextos inválido.")
+    if not isinstance(state["processed_prediction_ids"], list):
+        raise ValueError("Registro de predicciones procesadas inválido.")
+
+    return state
+
+
+def save_context_state(state):
+    CONTEXT_STATE.parent.mkdir(parents=True, exist_ok=True)
+    temporary = CONTEXT_STATE.with_suffix(".tmp")
+    with temporary.open("w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=2, allow_nan=False)
+        f.write("\n")
+    temporary.replace(CONTEXT_STATE)
+
+
+def predict_contextual(base_prediction_GHs, context_keys):
+    """Combina correcciones aprendidas de contextos independientes."""
+    base = float(base_prediction_GHs)
+    if not math.isfinite(base) or base <= 0:
+        raise ValueError("La predicción base debe ser positiva y finita.")
+
+    raw = [context_keys] if isinstance(context_keys, str) else (context_keys or [])
+    keys = sorted({str(k).strip() for k in raw if k and str(k).strip()}) or ["normal"]
+    state = load_context_state()
+    active = []
+
+    for key in keys:
+        entry = state["contexts"].get(key, {})
+        updates = int(entry.get("updates", 0))
+        bias = float(entry.get("bias_GHs", 0.0))
+        if not math.isfinite(bias):
+            raise ValueError("Sesgo contextual no finito.")
+        if updates >= CONTEXT_MIN_UPDATES:
+            active.append((key, bias))
+
+    correction = sum(b for _, b in active) / len(active) if active else 0.0
+
+    return {
+        "prediction_GHs": max(0.001, base + correction),
+        "base_prediction_GHs": base,
+        "context_keys": keys,
+        "active_context_keys": [k for k, _ in active],
+        "active_context_count": len(active),
+        "learned_bias_GHs": correction,
+        "applied": bool(active),
+        "updates": sum(
+            int(state["contexts"].get(k, {}).get("updates", 0)) for k in keys
+        ),
+        "total_updates": int(state["total_updates"]),
+    }
+
+
+def learn_contextual(
+    prediction_id, predicted_GHs, actual_GHs, target_timestamp, context_key
+):
+    """Actualiza separadamente cada contexto observado."""
+    if not prediction_id:
+        raise ValueError("Falta prediction_id.")
+
+    predicted = float(predicted_GHs)
+    actual = float(actual_GHs)
+    if not math.isfinite(predicted) or not math.isfinite(actual):
+        raise ValueError("Predicción y resultado deben ser finitos.")
+
+    if _is_quarantined_target(target_timestamp):
+        return {"updated": False, "reason": "objetivo_anomalo_en_memoria"}
+
+    raw = [context_key] if isinstance(context_key, str) else (context_key or [])
+    keys = sorted({str(k).strip() for k in raw if k and str(k).strip()})
+    if not keys:
+        return {"updated": False, "reason": "sin_contextos"}
+
+    state = load_context_state()
+    if prediction_id in set(state["processed_prediction_ids"]):
+        return {"updated": False, "reason": "resultado_ya_procesado"}
+
+    error = actual - predicted
+    changes = {}
+
+    for key in keys:
+        entry = state["contexts"].setdefault(
+            key, {"bias_GHs": 0.0, "updates": 0, "last_update": None}
+        )
+        old_bias = float(entry["bias_GHs"])
+        new_bias = old_bias + CONTEXT_LEARNING_RATE * error
+        new_bias = max(
+            -CONTEXT_MAX_ABS_BIAS_GHS,
+            min(CONTEXT_MAX_ABS_BIAS_GHS, new_bias),
+        )
+        entry["bias_GHs"] = new_bias
+        entry["updates"] = int(entry["updates"]) + 1
+        entry["last_update"] = {
+            "prediction_id": str(prediction_id),
+            "target_timestamp": target_timestamp,
+            "error_GHs": error,
+            "bias_before_GHs": old_bias,
+            "bias_after_GHs": new_bias,
+        }
+        changes[key] = new_bias
+
+    state["processed_prediction_ids"].append(str(prediction_id))
+    state["total_updates"] = int(state["total_updates"]) + len(keys)
+    state["last_update"] = {
+        "prediction_id": str(prediction_id),
+        "context_keys": keys,
+        "target_timestamp": target_timestamp,
+    }
+    save_context_state(state)
+
+    return {
+        "updated": True,
+        "context_keys": keys,
+        "error_GHs": error,
+        "biases_after_GHs": changes,
+        "total_updates": state["total_updates"],
+    }
+
+
+if __name__ == "__main__":
+    state = load_state()
+    print("=== ESTADO DEL APRENDIZ ONLINE ===")
+    print("Actualizaciones:", state["updates"])
+    print("Sesgo aprendido (GH/s):", state["bias_GHs"])
+    print("Resultados procesados:", len(state["processed_prediction_ids"]))
+    print("Estado:", STATE.relative_to(ROOT))

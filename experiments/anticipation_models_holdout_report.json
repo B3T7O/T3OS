@@ -1,0 +1,149 @@
+{
+  "title": "TEOS NEURONA - Anticipacion predictiva",
+  "integrity": {
+    "training_sha256": "773bb77d1ee125f32c2816e9d5683f5d059a8b5a115fef3bba2d27b7daad3f37",
+    "holdout_sha256": "3ef9a3675edacee4c1e133b9c795f13634f76da62f77a202e26617c4173672b8",
+    "training_holdout_separated": true,
+    "original_experiments_modified": false
+  },
+  "validation": {
+    "cutoff_utc": "2026-11-05T00:37:10.103606+00:00",
+    "training_records": 17383,
+    "holdout_records": 694,
+    "holdout_context_rows": 2,
+    "horizons_minutes": [
+      5,
+      10,
+      15
+    ],
+    "model": "Ridge",
+    "alpha": 10.0,
+    "features": [
+      "hashRate_1h",
+      "hashRate_1m",
+      "hashRate",
+      "temp",
+      "vrTemp",
+      "power",
+      "wifiRSSI",
+      "delta_hashRate",
+      "delta_hashRate_10m",
+      "delta_hashRate_1h"
+    ],
+    "scaling_fitted_on_training_only": true,
+    "future_data_used_for_training": false,
+    "holdout_used_for_tuning": false,
+    "model_refitted_during_holdout": false,
+    "target_tolerance_seconds": 90,
+    "promotion_authorized": false
+  },
+  "results": {
+    "5_minutos": {
+      "horizon_minutes": 5,
+      "training_pairs": 17295,
+      "holdout_pairs": 689,
+      "metrics": {
+        "persistencia_hashRate_actual": {
+          "n": 689,
+          "mae_ghs": 34.40907072670537,
+          "rmse_ghs": 43.39435743874764
+        },
+        "referencia_hashRate_1h": {
+          "n": 689,
+          "mae_ghs": 25.140940184905666,
+          "rmse_ghs": 31.475045940015992
+        },
+        "ridge_anticipacion": {
+          "n": 689,
+          "mae_ghs": 25.541811620316537,
+          "rmse_ghs": 31.901277443629592
+        },
+        "persistencia_hashRate_actual_delta_mae_ridge": -8.867259106388836,
+        "persistencia_hashRate_actual_delta_rmse_ridge": -11.493079995118048,
+        "referencia_hashRate_1h_delta_mae_ridge": 0.40087143541087045,
+        "referencia_hashRate_1h_delta_rmse_ridge": 0.4262315036136002
+      },
+      "delay_seconds": {
+        "median": 29.315854,
+        "p90": 35.7040418
+      },
+      "prediction_beats_persistence_mae": true,
+      "prediction_beats_persistence_rmse": true,
+      "prediction_beats_reference_1h_mae": false,
+      "prediction_beats_reference_1h_rmse": false
+    },
+    "10_minutos": {
+      "horizon_minutes": 10,
+      "training_pairs": 17255,
+      "holdout_pairs": 681,
+      "metrics": {
+        "persistencia_hashRate_actual": {
+          "n": 681,
+          "mae_ghs": 34.98418158575625,
+          "rmse_ghs": 43.90861682302686
+        },
+        "referencia_hashRate_1h": {
+          "n": 681,
+          "mae_ghs": 24.58585343303965,
+          "rmse_ghs": 30.97816512440089
+        },
+        "ridge_anticipacion": {
+          "n": 681,
+          "mae_ghs": 25.77728514423334,
+          "rmse_ghs": 32.13539546925668
+        },
+        "persistencia_hashRate_actual_delta_mae_ridge": -9.206896441522908,
+        "persistencia_hashRate_actual_delta_rmse_ridge": -11.773221353770182,
+        "referencia_hashRate_1h_delta_mae_ridge": 1.1914317111936903,
+        "referencia_hashRate_1h_delta_rmse_ridge": 1.1572303448557903
+      },
+      "delay_seconds": {
+        "median": 55.349297,
+        "p90": 64.952918
+      },
+      "prediction_beats_persistence_mae": true,
+      "prediction_beats_persistence_rmse": true,
+      "prediction_beats_reference_1h_mae": false,
+      "prediction_beats_reference_1h_rmse": false
+    },
+    "15_minutos": {
+      "horizon_minutes": 15,
+      "training_pairs": 17232,
+      "holdout_pairs": 680,
+      "metrics": {
+        "persistencia_hashRate_actual": {
+          "n": 680,
+          "mae_ghs": 35.01845774691177,
+          "rmse_ghs": 44.18360894008524
+        },
+        "referencia_hashRate_1h": {
+          "n": 680,
+          "mae_ghs": 25.304423791176472,
+          "rmse_ghs": 31.745689781408196
+        },
+        "ridge_anticipacion": {
+          "n": 680,
+          "mae_ghs": 25.645585959695754,
+          "rmse_ghs": 32.30931999721614
+        },
+        "persistencia_hashRate_actual_delta_mae_ridge": -9.372871787216017,
+        "persistencia_hashRate_actual_delta_rmse_ridge": -11.8742889428691,
+        "referencia_hashRate_1h_delta_mae_ridge": 0.3411621685192827,
+        "referencia_hashRate_1h_delta_rmse_ridge": 0.5636302158079474
+      },
+      "delay_seconds": {
+        "median": 19.578879999999998,
+        "p90": 35.882463800000004
+      },
+      "prediction_beats_persistence_mae": true,
+      "prediction_beats_persistence_rmse": true,
+      "prediction_beats_reference_1h_mae": false,
+      "prediction_beats_reference_1h_rmse": false
+    }
+  },
+  "conclusion": {
+    "all_horizons_beat_persistence": true,
+    "all_horizons_beat_reference_1h": false,
+    "promotion_recommended": false
+  }
+}

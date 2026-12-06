@@ -1,0 +1,170 @@
+{
+  "snapshot_sha256": "dfdd8f2533d89190e94f5ef113c2a24a43325df1d51c93ad810ff417b53379a5",
+  "unique_samples": 846,
+  "folds": [
+    {
+      "fold": 1,
+      "start_index": 423,
+      "end_index_exclusive": 507,
+      "results": {
+        "previous_hashRate_1h": {
+          "n": 84,
+          "mae_ghs": 22.30588786428572,
+          "rmse_ghs": 28.066296331619277
+        },
+        "previous_hashRate_10m": {
+          "n": 84,
+          "mae_ghs": 22.534601128571442,
+          "rmse_ghs": 28.11283699162207
+        },
+        "mean_previous_5": {
+          "n": 84,
+          "mae_ghs": 22.473753435714297,
+          "rmse_ghs": 29.501225090787848
+        },
+        "last_hashRate": {
+          "n": 84,
+          "mae_ghs": 29.832833428571416,
+          "rmse_ghs": 37.72026418378714
+        }
+      },
+      "best_by_mae": "previous_hashRate_1h"
+    },
+    {
+      "fold": 2,
+      "start_index": 507,
+      "end_index_exclusive": 592,
+      "results": {
+        "previous_hashRate_1h": {
+          "n": 85,
+          "mae_ghs": 28.5367639882353,
+          "rmse_ghs": 35.25978614967025
+        },
+        "previous_hashRate_10m": {
+          "n": 85,
+          "mae_ghs": 28.23494729294118,
+          "rmse_ghs": 35.11786550056555
+        },
+        "mean_previous_5": {
+          "n": 85,
+          "mae_ghs": 29.865061752235295,
+          "rmse_ghs": 37.94793125657919
+        },
+        "last_hashRate": {
+          "n": 85,
+          "mae_ghs": 38.9035242364706,
+          "rmse_ghs": 49.81014063561427
+        }
+      },
+      "best_by_mae": "previous_hashRate_10m"
+    },
+    {
+      "fold": 3,
+      "start_index": 592,
+      "end_index_exclusive": 676,
+      "results": {
+        "previous_hashRate_1h": {
+          "n": 84,
+          "mae_ghs": 25.003049576190485,
+          "rmse_ghs": 30.747736443960303
+        },
+        "previous_hashRate_10m": {
+          "n": 84,
+          "mae_ghs": 24.950164079761898,
+          "rmse_ghs": 30.716188030909745
+        },
+        "mean_previous_5": {
+          "n": 84,
+          "mae_ghs": 27.655001690476197,
+          "rmse_ghs": 33.78105000980134
+        },
+        "last_hashRate": {
+          "n": 84,
+          "mae_ghs": 35.85586693809523,
+          "rmse_ghs": 43.10727682234389
+        }
+      },
+      "best_by_mae": "previous_hashRate_10m"
+    },
+    {
+      "fold": 4,
+      "start_index": 676,
+      "end_index_exclusive": 761,
+      "results": {
+        "previous_hashRate_1h": {
+          "n": 85,
+          "mae_ghs": 24.78334602470589,
+          "rmse_ghs": 31.217414867939542
+        },
+        "previous_hashRate_10m": {
+          "n": 85,
+          "mae_ghs": 25.229514445882348,
+          "rmse_ghs": 31.79169603137522
+        },
+        "mean_previous_5": {
+          "n": 85,
+          "mae_ghs": 27.396058135764704,
+          "rmse_ghs": 34.9845000565363
+        },
+        "last_hashRate": {
+          "n": 85,
+          "mae_ghs": 34.25564394823529,
+          "rmse_ghs": 42.775340883353095
+        }
+      },
+      "best_by_mae": "previous_hashRate_1h"
+    },
+    {
+      "fold": 5,
+      "start_index": 761,
+      "end_index_exclusive": 846,
+      "results": {
+        "previous_hashRate_1h": {
+          "n": 85,
+          "mae_ghs": 25.171138990588236,
+          "rmse_ghs": 30.471347050082024
+        },
+        "previous_hashRate_10m": {
+          "n": 85,
+          "mae_ghs": 25.17367518117647,
+          "rmse_ghs": 30.610711573412107
+        },
+        "mean_previous_5": {
+          "n": 85,
+          "mae_ghs": 29.378853117882343,
+          "rmse_ghs": 34.67501657781085
+        },
+        "last_hashRate": {
+          "n": 85,
+          "mae_ghs": 34.908006378823515,
+          "rmse_ghs": 41.93153786559266
+        }
+      },
+      "best_by_mae": "previous_hashRate_1h"
+    }
+  ],
+  "overall": {
+    "previous_hashRate_1h": {
+      "n": 423,
+      "mae_ghs": 25.16715581631206,
+      "rmse_ghs": 31.247422462410892
+    },
+    "previous_hashRate_10m": {
+      "n": 423,
+      "mae_ghs": 25.23158845319149,
+      "rmse_ghs": 31.360967693599033
+    },
+    "mean_previous_5": {
+      "n": 423,
+      "mae_ghs": 27.36457006170213,
+      "rmse_ghs": 34.29814502584271
+    },
+    "last_hashRate": {
+      "n": 423,
+      "mae_ghs": 34.76019070614657,
+      "rmse_ghs": 43.256247427741656
+    }
+  },
+  "training_performed": false,
+  "purpose": "Comprobar estabilidad temporal de referencias simples."
+}

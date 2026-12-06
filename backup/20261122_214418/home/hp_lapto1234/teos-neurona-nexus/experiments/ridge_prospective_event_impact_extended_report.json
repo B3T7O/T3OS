@@ -1,0 +1,175 @@
+{
+  "title": "TEOS NEURONA — Impacto de anomalías en evaluación prospectiva",
+  "snapshot_sha256": "dfdd8f2533d89190e94f5ef113c2a24a43325df1d51c93ad810ff417b53379a5",
+  "raw_sha256": "4535c95521dabf72fd1f8cbea8bce6c0bc49b9bc3d1f5dd27bf89a73f7f3ef64",
+  "validation": {
+    "original_prospective_metrics_reproduced": true,
+    "same_future_targets": true,
+    "all_records_preserved_in_global_result": true,
+    "event_groups_partition_all_records": true,
+    "models_retrained": false,
+    "original_files_modified": false
+  },
+  "event_windows_utc": {
+    "anomalia_telemetria_22_octubre": {
+      "start": "2026-10-22T22:35:46.909234+00:00",
+      "end": "2026-10-22T23:41:23.930744+00:00"
+    },
+    "reinicio_bitaxe_29_octubre": {
+      "start": "2026-10-29T02:07:54.967364+00:00",
+      "end": "2026-10-29T02:10:01.696459+00:00"
+    }
+  },
+  "global_official_all_samples": {
+    "n": 9922,
+    "ridge_original": {
+      "n": 9922,
+      "mae_ghs": 41.335774110534025,
+      "rmse_ghs": 827.3925009307843
+    },
+    "ridge_reducido": {
+      "n": 9922,
+      "mae_ghs": 38.51996252206137,
+      "rmse_ghs": 822.3269132778036
+    },
+    "referencia_1h": {
+      "n": 9922,
+      "mae_ghs": 38.72522822264664,
+      "rmse_ghs": 815.6021989168967
+    },
+    "mae_delta_reducido_vs_original_ghs": -2.8158115884726556,
+    "mae_delta_reducido_vs_referencia_ghs": -0.20526570058527227,
+    "reducido_supera_original": true,
+    "reducido_supera_referencia": true,
+    "error_contribution": {
+      "ridge_original": {
+        "absolute_error_contribution_pct": 100.0,
+        "squared_error_contribution_pct": 100.0
+      },
+      "ridge_reducido": {
+        "absolute_error_contribution_pct": 100.0,
+        "squared_error_contribution_pct": 100.0
+      },
+      "referencia_1h": {
+        "absolute_error_contribution_pct": 100.0,
+        "squared_error_contribution_pct": 100.0
+      }
+    }
+  },
+  "sensitivity_groups": {
+    "anomalia_telemetria_22_octubre": {
+      "n": 61,
+      "ridge_original": {
+        "n": 61,
+        "mae_ghs": 2502.007265986583,
+        "rmse_ghs": 10491.690655881113
+      },
+      "ridge_reducido": {
+        "n": 61,
+        "mae_ghs": 2203.0541525849976,
+        "rmse_ghs": 10466.83739491612
+      },
+      "referencia_1h": {
+        "n": 61,
+        "mae_ghs": 2355.093659960656,
+        "rmse_ghs": 10392.922858860093
+      },
+      "mae_delta_reducido_vs_original_ghs": -298.9531134015856,
+      "mae_delta_reducido_vs_referencia_ghs": -152.03950737565856,
+      "reducido_supera_original": true,
+      "reducido_supera_referencia": true,
+      "error_contribution": {
+        "ridge_original": {
+          "absolute_error_contribution_pct": 37.21286467676029,
+          "squared_error_contribution_pct": 98.85494658049508
+        },
+        "ridge_reducido": {
+          "absolute_error_contribution_pct": 35.16170524133757,
+          "squared_error_contribution_pct": 99.60303194109737
+        },
+        "referencia_1h": {
+          "absolute_error_contribution_pct": 37.389082645754485,
+          "squared_error_contribution_pct": 99.82728133755676
+        }
+      }
+    },
+    "reinicio_bitaxe_29_octubre": {
+      "n": 3,
+      "ridge_original": {
+        "n": 3,
+        "mae_ghs": 4188.477588810468,
+        "rmse_ghs": 4755.083073609411
+      },
+      "ridge_reducido": {
+        "n": 3,
+        "mae_ghs": 2225.4380584102437,
+        "rmse_ghs": 2397.5763054580857
+      },
+      "referencia_1h": {
+        "n": 3,
+        "mae_ghs": 725.1712239333333,
+        "rmse_ghs": 885.2101076648711
+      },
+      "mae_delta_reducido_vs_original_ghs": -1963.039530400224,
+      "mae_delta_reducido_vs_referencia_ghs": 1500.2668344769104,
+      "reducido_supera_original": true,
+      "reducido_supera_referencia": false,
+      "error_contribution": {
+        "ridge_original": {
+          "absolute_error_contribution_pct": 3.0637417358877115,
+          "squared_error_contribution_pct": 0.9986540984258968
+        },
+        "ridge_reducido": {
+          "absolute_error_contribution_pct": 1.7468342037101225,
+          "squared_error_contribution_pct": 0.25702649836211466
+        },
+        "referencia_1h": {
+          "absolute_error_contribution_pct": 0.5661983615941424,
+          "squared_error_contribution_pct": 0.03561705315891033
+        }
+      }
+    },
+    "resto_sin_eventos": {
+      "n": 9858,
+      "ridge_original": {
+        "n": 9858,
+        "mae_ghs": 24.847400561280743,
+        "rmse_ghs": 31.76042579470775
+      },
+      "ridge_reducido": {
+        "n": 9858,
+        "mae_ghs": 24.460585378472032,
+        "rmse_ghs": 30.861928793740073
+      },
+      "referencia_1h": {
+        "n": 9858,
+        "mae_ghs": 24.182946591164537,
+        "rmse_ghs": 30.297365675961803
+      },
+      "mae_delta_reducido_vs_original_ghs": -0.38681518280871074,
+      "mae_delta_reducido_vs_referencia_ghs": 0.27763878730749525,
+      "reducido_supera_original": true,
+      "reducido_supera_referencia": false,
+      "error_contribution": {
+        "ridge_original": {
+          "absolute_error_contribution_pct": 59.72339358735199,
+          "squared_error_contribution_pct": 0.1463993210790252
+        },
+        "ridge_reducido": {
+          "absolute_error_contribution_pct": 63.09146055495232,
+          "squared_error_contribution_pct": 0.13994156054051884
+        },
+        "referencia_1h": {
+          "absolute_error_contribution_pct": 62.04471899265137,
+          "squared_error_contribution_pct": 0.13710160928433066
+        }
+      }
+    }
+  },
+  "counts": {
+    "anomalia_telemetria_22_octubre": 61,
+    "reinicio_bitaxe_29_octubre": 3,
+    "resto_sin_eventos": 9858
+  },
+  "warning": "El resultado global conserva todas las muestras. La sección resto_sin_eventos es únicamente un análisis de sensibilidad y no sustituye la métrica oficial. Las ventanas se basan en los episodios observados."
+}

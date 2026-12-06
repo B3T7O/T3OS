@@ -1,0 +1,125 @@
+{
+  "title": "TEOS NEURONA - Selección por tendencia previa",
+  "validation": {
+    "prospective_predictions": 9922,
+    "habitual_predictions": 9858,
+    "official_metrics_reproduced": true,
+    "fixed_predictors": true,
+    "future_data_used_for_training": false,
+    "selection_uses_only_previous_samples": true,
+    "original_reports_modified": false,
+    "raw_modified": false,
+    "bitaxe_modified": false
+  },
+  "selection_rule": {
+    "past_variable": "hashRate de la muestra anterior menos hashRate de dos muestras anteriores.",
+    "positive": "ridge_reducido",
+    "negative_or_neutral": "referencia_1h",
+    "trained_gate": false
+  },
+  "results": {
+    "global_todas_las_muestras": {
+      "ridge_reducido": {
+        "n": 9922,
+        "mae_ghs": 38.519962522061356,
+        "rmse_ghs": 822.3269132778036,
+        "sesgo_ghs": -2.599559434620561
+      },
+      "referencia_1h": {
+        "n": 9922,
+        "mae_ghs": 38.72522822264664,
+        "rmse_ghs": 815.6021989168967,
+        "sesgo_ghs": -1.8022280258919556
+      },
+      "seleccion_tendencia_previa": {
+        "n": 9922,
+        "mae_ghs": 38.00431487338562,
+        "rmse_ghs": 815.8616277918309,
+        "sesgo_ghs": -1.7237688048350004
+      }
+    },
+    "funcionamiento_habitual": {
+      "ridge_reducido": {
+        "n": 9858,
+        "mae_ghs": 24.460585378472032,
+        "rmse_ghs": 30.86192879374007,
+        "sesgo_ghs": 1.2554438313076755
+      },
+      "referencia_1h": {
+        "n": 9858,
+        "mae_ghs": 24.182946591164537,
+        "rmse_ghs": 30.297365675961803,
+        "sesgo_ghs": -0.003340927906269615
+      },
+      "seleccion_tendencia_previa": {
+        "n": 9858,
+        "mae_ghs": 24.30703005353778,
+        "rmse_ghs": 30.69884015264987,
+        "sesgo_ghs": 1.1358338794934233
+      }
+    },
+    "por_tendencia_previa": {
+      "tendencia_previa_alcista": {
+        "ridge_reducido": {
+          "n": 4944,
+          "mae_ghs": 45.700975295880276,
+          "rmse_ghs": 1152.2490544434525,
+          "sesgo_ghs": -9.827643450661988
+        },
+        "referencia_1h": {
+          "n": 4944,
+          "mae_ghs": 47.14775973183657,
+          "rmse_ghs": 1151.880408342791,
+          "sesgo_ghs": -9.985101458616507
+        },
+        "seleccion_tendencia_previa": {
+          "n": 4944,
+          "mae_ghs": 45.700975295880276,
+          "rmse_ghs": 1152.2490544434525,
+          "sesgo_ghs": -9.827643450661988
+        }
+      },
+      "tendencia_previa_bajista": {
+        "ridge_reducido": {
+          "n": 4970,
+          "mae_ghs": 31.398462318279545,
+          "rmse_ghs": 171.05547600034672,
+          "sesgo_ghs": 4.616013310890469
+        },
+        "referencia_1h": {
+          "n": 4970,
+          "mae_ghs": 30.366548829778672,
+          "rmse_ghs": 90.08577891470368,
+          "sesgo_ghs": 6.3699889044668
+        },
+        "seleccion_tendencia_previa": {
+          "n": 4970,
+          "mae_ghs": 30.366548829778672,
+          "rmse_ghs": 90.08577891470368,
+          "sesgo_ghs": 6.3699889044668
+        }
+      },
+      "tendencia_previa_neutra": {
+        "ridge_reducido": {
+          "n": 8,
+          "mae_ghs": 24.88606990143529,
+          "rmse_ghs": 32.988640137325376,
+          "sesgo_ghs": -18.318205669747044
+        },
+        "referencia_1h": {
+          "n": 8,
+          "mae_ghs": 26.430328362499978,
+          "rmse_ghs": 34.58960281911009,
+          "sesgo_ghs": -21.776214587499993
+        },
+        "seleccion_tendencia_previa": {
+          "n": 8,
+          "mae_ghs": 26.430328362499978,
+          "rmse_ghs": 34.58960281911009,
+          "sesgo_ghs": -21.776214587499993
+        }
+      }
+    }
+  },
+  "warning": "La regla es exploratoria. La tendencia previa puede servir como señal de selección, pero su rendimiento debe confirmarse en una evaluación cronológica independiente antes de aprobarla."
+}
