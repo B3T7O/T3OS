@@ -92,3 +92,7 @@ gym/data/*.jsonl
 *.backup
 *.backup_*
 *.backup-*
+
+# salidas de instalacion y logs de ejecucion
+*.out
+gym/data/*.log
