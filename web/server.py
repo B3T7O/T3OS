@@ -308,6 +308,30 @@ class Handler(SimpleHTTPRequestHandler):
         super().end_headers()
 
     def do_GET(self):
+        if self.path == "/":
+            self.send_response(200)
+            self.send_header("Content-type", "text/html")
+            self.end_headers()
+            self.wfile.write((Path(__file__).parent / "unified_center.html").read_bytes())
+            return
+        if self.path == "/unified_center.html":
+            self.send_response(200)
+            self.send_header("Content-type", "text/html")
+            self.end_headers()
+            self.wfile.write((Path(__file__).parent / "unified_center.html").read_bytes())
+            return
+        if self.path == "/pitch.html":
+            self.send_response(200)
+            self.send_header("Content-type", "text/html")
+            self.end_headers()
+            self.wfile.write((Path(__file__).parent / "pitch.html").read_bytes())
+            return
+        if self.path == "/neuron_center.html":
+            self.send_response(200)
+            self.send_header("Content-type", "text/html")
+            self.end_headers()
+            self.wfile.write((Path(__file__).parent / "neuron_center.html").read_bytes())
+            return
         # FAST /api/bestshare - estado del mejor share
         if self.path.startswith("/api/bestshare"):
             try:

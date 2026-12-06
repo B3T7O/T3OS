@@ -16,7 +16,7 @@ import json
 import os
 import time
 
-T3OS_DIR = os.environ.get("T3OS_DIR") or os.path.expanduser("~/T3OS")
+T3OS_DIR = "/home/hp_lapto1234/T3OS"
 STATUS_PATH = os.path.join(T3OS_DIR, "gym", "state", "status.json")
 _HERE = os.path.dirname(os.path.abspath(__file__))
 

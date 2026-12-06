@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import socket
 import threading
+import time
 import sys
 
 # Configuración
@@ -9,28 +10,67 @@ LISTEN_PORT = 3333
 UPSTREAM_HOST = "solo.ckpool.org"
 UPSTREAM_PORT = 3333
 
-def forward(source, destination):
+
+import json
+from pathlib import Path
+
+NOTIFY_LOG = Path(__file__).resolve().parent.parent / "data" / "processed" / "proxy_notifies.jsonl"
+DEBUG_LOG = Path(__file__).resolve().parent.parent / "data" / "logs" / "proxy_debug.log"
+
+def log_clean_jobs_notify():
+    """Graba timestamp local cuando el proxy ve un mining.notify con clean_jobs=true."""
+    NOTIFY_LOG.parent.mkdir(parents=True, exist_ok=True)
+    with NOTIFY_LOG.open("a", encoding="utf-8") as f:
+        f.write(json.dumps({"t_local": time.time()}) + "\n")
+
+def forward(source, destination, watch=False):
+    buf = b""
+    dbg = 0
     try:
         while True:
             data = source.recv(4096)
             if not data:
                 break
             destination.sendall(data)
+            if watch:
+                buf += data
+                while True:
+                    idx = buf.find(b'"mining.notify"')
+                    if idx == -1:
+                        if len(buf) > 256:
+                            buf = buf[-64:]
+                        break
+                    end = buf.find(b']}', idx)
+                    if end == -1:
+                        buf = buf[idx:]
+                        break
+                    seg = buf[idx:end + 2]
+                    buf = buf[end + 2:]
+                    if dbg < 20:
+                        dbg += 1
+                        try:
+                            DEBUG_LOG.parent.mkdir(parents=True, exist_ok=True)
+                            with DEBUG_LOG.open("a", encoding="utf-8") as f:
+                                f.write(json.dumps({"tail": seg[-40:].decode("utf-8", errors="replace")}) + "\n")
+                        except Exception:
+                            pass
+                    if seg.rstrip().endswith(b"true]}"):
+                        log_clean_jobs_notify()
     except Exception:
         pass
     finally:
         source.close()
         destination.close()
 
+
 def handle_client(client_socket):
     try:
+        client_socket.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
         upstream_socket = socket.create_connection((UPSTREAM_HOST, UPSTREAM_PORT), timeout=10)
         upstream_socket.settimeout(None)
         upstream_socket.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-        client_socket.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-        # Crear hilos para bidireccionalidad
         t1 = threading.Thread(target=forward, args=(client_socket, upstream_socket))
-        t2 = threading.Thread(target=forward, args=(upstream_socket, client_socket))
+        t2 = threading.Thread(target=forward, args=(upstream_socket, client_socket, True))
         t1.start()
         t2.start()
         t1.join()
@@ -38,6 +78,7 @@ def handle_client(client_socket):
     except Exception as e:
         print(f"Error conectando a upstream: {e}")
         client_socket.close()
+
 
 def main():
     server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)

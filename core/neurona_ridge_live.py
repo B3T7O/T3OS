@@ -51,14 +51,32 @@ def read_jsonl(path):
     rows = []
     if not path.exists():
         return rows
-    with path.open(encoding="utf-8") as f:
-        for line in f:
+    # --- OPTIMIZACIÓN: Leer solo las últimas ~10,000 líneas ---
+    max_lines = 10000
+    estimated_bytes_per_line = 500
+    max_bytes = max_lines * estimated_bytes_per_line
+    
+    try:
+        size = path.stat().st_size
+        with path.open("rb") as f:
+            if size > max_bytes:
+                f.seek(size - max_bytes)
+                f.readline()  # Saltar línea cortada
+            data = f.read().decode("utf-8", errors="ignore")
+            
+        for line in data.splitlines():
+            line = line.strip()
+            if not line:
+                continue
             try:
                 item = json.loads(line)
                 if isinstance(item, dict):
                     rows.append(item)
             except (json.JSONDecodeError, TypeError):
                 continue
+    except (OSError, FileNotFoundError):
+        pass
+    # -----------------------------------------------------------------------
     return rows
 
 

@@ -1,180 +1,102 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""T3OS - ECG de Bitcoin (monitor en vivo del epoch de dificultad).
+
+Lee mempool.space (sin API key, sin dependencias externas) y escribe
+gym/state/ecg.json con las 3 metricas que pide el reporte:
+  - progreso_pct         progreso del epoch actual (ciclo de 2016 bloques)
+  - cambio_estimado_pct  cambio de dificultad estimado al retarget
+  - bloques_restantes    bloques que faltan para el retarget
+  - promedio_min/str     tiempo promedio por bloque en el epoch actual
+Regla T3OS: si mempool.space no responde, ok=False y el bot muestra
+"sin dato" - nunca inventa numeros.
 """
-T3OS - Bitcoin ECG: Monitor en Vivo del Epoch (1 epoch = 2016 bloques)
-======================================================================
-Metricas que pide el informe del bot @T3OS:
-- PROMEDIO EPOCH    : minutos promedio por bloque en este epoch
-- CAMBIO ESTIMADO   : % de cambio de dificultad estimado al retarget
-- BLOQUES RESTANTES : bloques que faltan para el ajuste de dificultad
-Fuentes (en orden):
-1) mempool.space /api/v1/difficulty-adjustment  (datos exactos del retarget)
-2) blockchain.info /q/getblockcount             (solo altura -> estimado)
-3) variable T3OS_HEIGHT_FILE (archivo con la altura que guarda el bot)
-4) cache local gym/state/ecg_cache.json (ultima buena lectura, 5 min)
-Uso desde el gym (el gemelo aprende de esto):
-pulse()      -> dict listo para status.json
-featurize(p) -> vector [4] normalizado para el gemelo
-Uso desde el bot:
-from gym.bot_sections import seccion_ecg
-"""
+import datetime
 import json
 import os
+import pathlib
+import re
 import time
 import urllib.request
-from datetime import datetime, timezone
 
-T3OS_DIR = os.environ.get("T3OS_DIR") or os.path.expanduser("~/T3OS")
-STATE_DIR = os.path.join(T3OS_DIR, "gym", "state")
-CACHE_PATH = os.path.join(STATE_DIR, "ecg_cache.json")
-EPOCH_LEN = 2016
-TARGET_MIN = 10.0
-_UA = {"User-Agent": "Mozilla/5.0 (compatible; T3OS-ECG/1.0)"}
+BASE = pathlib.Path(__file__).resolve().parent.parent
+STATE = BASE / "gym" / "state"
+# URLs sobreescribibles por entorno (default: mempool.space publico)
+ADJ_URL = os.environ.get("T3OS_MEMPOOL_ADJ", "https://mempool.space/api/v1/difficulty-adjustment")
+TIP_URL = os.environ.get("T3OS_MEMPOOL_TIP", "https://mempool.space/api/blocks/tip/height")
 
-def _http_get(url, timeout=6.0):
-    req = urllib.request.Request(url, headers=_UA)
+
+def _fetch(url, timeout=10):
+    req = urllib.request.Request(url, headers={"User-Agent": "T3OS-gym/1.0"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read().decode("utf-8", "replace").strip()
+        return r.read().decode()
 
-def _parse_hms(s):
-    """'00:09:45' -> 9.75 minutos."""
+
+def _parse_timeavg(s):
+    """'9 min 48 sec' -> 9.8 (minutos). None si no se puede parsear."""
+    total = 0.0
+    m = re.search(r"(\d+)\s*hour", s)
+    if m:
+        total += int(m.group(1)) * 60
+    m = re.search(r"(\d+)\s*min", s)
+    if m:
+        total += int(m.group(1))
+    m = re.search(r"(\d+)\s*sec", s)
+    if m:
+        total += int(m.group(1)) / 60.0
+    return round(total, 2) if total > 0 else None
+
+
+def refresh_ecg():
+    ts = int(time.time())
+    ecg = {"ts": ts, "ts_h": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+           "ok": False, "fuente": "mempool.space"}
+    # altura de punta (fallback: calcula el epoch desde el bloque actual)
     try:
-        parts = [float(x) for x in str(s).split(":")]
-        while len(parts) < 3:
-            parts.insert(0, 0.0)
-        h, m, sec = parts[-3:]
-        return h * 60.0 + m + sec / 60.0
-    except Exception:
-        return None
-
-def _load_cache(max_age_s):
+        tip = int(_fetch(TIP_URL).strip())
+        en_epoch = tip % 2016
+        ecg.update({
+            "bloque": tip,
+            "epoch_num": tip // 2016,
+            "progreso_pct": round(en_epoch / 2016 * 100.0, 1),
+            "bloques_restantes": 2016 - en_epoch,
+            "ok": True,
+        })
+    except Exception as e:
+        print(f"[ecg] tip fallo: {e}", flush=True)
+    # ajuste de dificultad (fuente principal de las 3 metricas)
     try:
-        with open(CACHE_PATH) as f:
-            c = json.load(f)
-        age = time.time() - float(c.get("ts_epoch", 0))
-        if age <= float(max_age_s) and isinstance(c.get("pulse"), dict):
-            p = dict(c["pulse"])
-            p["fuente"] = "cache(+" + str(int(age // 60)) + "m)"
-            p["edad_s"] = int(age)
-            return p
-    except Exception:
-        pass
-    return None
+        adj = json.loads(_fetch(ADJ_URL))
+        if isinstance(adj, dict):
+            if adj.get("progressPercent") is not None:
+                ecg["progreso_pct"] = round(float(adj["progressPercent"]), 1)
+            if adj.get("difficultyChange") is not None:
+                ecg["cambio_estimado_pct"] = round(float(adj["difficultyChange"]), 2)
+            if adj.get("remainingBlocks") is not None:
+                ecg["bloques_restantes"] = int(adj["remainingBlocks"])
+            if adj.get("nextRetargetHeight") is not None:
+                ecg["retarget_altura"] = int(adj["nextRetargetHeight"])
+            if adj.get("estimatedRetargetDate") is not None:
+                ecg["retarget_est"] = datetime.datetime.fromtimestamp(
+                    int(adj["estimatedRetargetDate"]), datetime.timezone.utc
+                ).strftime("%Y-%m-%d %H:%M")
+            ta = adj.get("timeAvg")
+            if isinstance(ta, str) and ta:
+                ecg["promedio_str"] = ta
+                pm = _parse_timeavg(ta)
+                if pm:
+                    ecg["promedio_min"] = pm
+            elif adj.get("expectedBlockTime"):
+                ecg["promedio_min"] = round(float(adj["expectedBlockTime"]) / 60000.0, 2)
+    except Exception as e:
+        print(f"[ecg] difficulty-adjustment fallo: {e}", flush=True)
+    # escritura atomica (el bot nunca lee un JSON a medias)
+    STATE.mkdir(parents=True, exist_ok=True)
+    tmp = STATE / "ecg.json.tmp"
+    tmp.write_text(json.dumps(ecg, ensure_ascii=False, indent=1))
+    os.replace(tmp, STATE / "ecg.json")
+    return ecg
 
-def _save_cache(pulse):
-    try:
-        os.makedirs(STATE_DIR, exist_ok=True)
-        tmp = CACHE_PATH + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump({"ts_epoch": time.time(), "pulse": pulse}, f, ensure_ascii=False, indent=1)
-        os.replace(tmp, CACHE_PATH)
-    except Exception:
-        pass
 
-def _from_height(h, fuente):
-    off = h % EPOCH_LEN
-    return {
-        "bloque": int(h),
-        "epoch_num": h // EPOCH_LEN + 1,
-        "progreso_pct": round(100.0 * off / EPOCH_LEN, 2),
-        "promedio_epoch_min": TARGET_MIN,
-        "cambio_estimado_pct": 0.0,
-        "bloques_restantes": EPOCH_LEN - off,
-        "siguiente_retarget": (h // EPOCH_LEN + 1) * EPOCH_LEN,
-        "fuente": fuente,
-    }
-
-def _from_mempool():
-    raw = _http_get("https://mempool.space/api/v1/difficulty-adjustment")
-    d = json.loads(raw)
-    h = None
-    try:
-        h = int(_http_get("https://mempool.space/api/blocks/tip/height"))
-    except Exception:
-        h = None
-    if h is None:
-        try:
-            h = int(d.get("nextRetargetHeight")) - int(d.get("remainingBlocks"))
-        except Exception:
-            h = None
-    prom = _parse_hms(d.get("timeAvg")) or TARGET_MIN
-    return {
-        "bloque": h,
-        "epoch_num": (h // EPOCH_LEN + 1) if h else None,
-        "progreso_pct": round(float(d.get("progressPercent", 0.0)), 2),
-        "promedio_epoch_min": round(float(prom), 2),
-        "cambio_estimado_pct": round(float(d.get("difficultyChange", 0.0)), 2),
-        "bloques_restantes": int(d.get("remainingBlocks", 0)),
-        "siguiente_retarget": d.get("nextRetargetHeight"),
-        "fuente": "mempool.space",
-    }
-
-def _from_blockchaininfo():
-    h = int(float(_http_get("https://blockchain.info/q/getblockcount", timeout=6.0)))
-    return _from_height(h, "blockchain.info(estimado)")
-
-def _from_local_height():
-    hf = os.environ.get("T3OS_HEIGHT_FILE")
-    if not hf:
-        return None
-    try:
-        h = int(float(open(hf).read().strip().split()[0]))
-        if h > 0:
-            return _from_height(h, "altura local(estimado)")
-    except Exception:
-        pass
-    return None
-
-def pulse(refresh_s=None, verbose=False):
-    """Snapshot del ECG. Usa la cache si es reciente (default 300 s).
-    Devuelve None si no hay red ni cache."""
-    rs = os.environ.get("T3OS_ECG_REFRESH_S")
-    try:
-        refresh_s = float(rs) if rs else float(refresh_s if refresh_s is not None else 300)
-    except Exception:
-        refresh_s = 300.0
-    c = _load_cache(refresh_s)
-    if c:
-        return c
-    for fn in (_from_mempool, _from_blockchaininfo, _from_local_height):
-        try:
-            p = fn()
-            if p and p.get("bloque") and p["bloque"] > 0:
-                p["ts"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-                p["edad_s"] = 0
-                _save_cache(p)
-                return p
-        except Exception as e:
-            if verbose:
-                print("[ecg] fallo %s -> %r" % (fn.__name__, e))
-    c = _load_cache(10 ** 9)  # cache vieja mejor que nada
-    if c:
-        return c
-    return None
-
-def featurize(p):
-    """Vector [4] normalizado para el gemelo:
-    [progreso_epoch, desviacion del promedio, cambio estimado, bloques restantes]"""
-    if not p:
-        p = {}
-    prog = float(p.get("progreso_pct", 0.0)) / 100.0
-    prom = float(p.get("promedio_epoch_min", TARGET_MIN)) / TARGET_MIN - 1.0
-    cam = max(-1.0, min(1.0, float(p.get("cambio_estimado_pct", 0.0)) / 10.0))
-    res = float(p.get("bloques_restantes", EPOCH_LEN)) / EPOCH_LEN
-    feats = [round(prog, 4), round(prom, 4), round(cam, 4), round(res, 4)]
-    try:
-        import numpy as np
-        return np.array(feats, dtype=float)
-    except Exception:
-        return feats
-
-def eta_str(p):
-    """Tiempo estimado hasta el retarget: restantes * promedio."""
-    try:
-        mins = float(p["bloques_restantes"]) * float(p.get("promedio_epoch_min", 10.0))
-        d = int(mins // 1440)
-        h = int((mins % 1440) // 60)
-        m = int(mins % 60)
-        return ("%dd %02dh" % (d, h)) if d else ("%dh %02dm" % (h, m))
-    except Exception:
-        return "-"
+if __name__ == "__main__":
+    print(json.dumps(refresh_ecg(), ensure_ascii=False, indent=1))
