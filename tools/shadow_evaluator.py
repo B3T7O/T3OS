@@ -74,7 +74,7 @@ def main():
                 history.pop(0)
                 
             if len(history) == 5:
-                window = [item for sublist in history for item in sublist] # flatten
+                window = history[-1]  # Usar solo el último frame (6 features)
                 
                 # 3. Obtener predicciones
                 v4_model = load_v4()
