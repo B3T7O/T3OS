@@ -1,0 +1,14 @@
+{
+  "version": "shadow_learner_v1",
+  "historical_outcomes": 7986,
+  "signals_available": 7987,
+  "processed_total": 1000,
+  "new_updates": 500,
+  "remaining": 6986,
+  "class_counts": {
+    "positivo": 106,
+    "negativo": 14,
+    "neutral": 880
+  },
+  "mean_post_change_pct": 0.831506
+}
