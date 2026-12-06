@@ -1,0 +1,19 @@
+{
+  "version": "shadow_learner_v2",
+  "results": [
+    {
+      "partition": "validation",
+      "samples": 1198,
+      "mae": 2.4280268371144826,
+      "rmse": 3.286768044912018,
+      "accuracy": 0.6360601001669449
+    },
+    {
+      "partition": "test",
+      "samples": 1200,
+      "mae": 2.5642818548220436,
+      "rmse": 5.5380007169580105,
+      "accuracy": 0.635
+    }
+  ]
+}

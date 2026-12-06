@@ -1,0 +1,44 @@
+{
+  "ok": false,
+  "passed": 6,
+  "total": 7,
+  "experiments": {
+    "shor_ecdlp": {
+      "ok": true,
+      "ms": 3,
+      "detail": "orden r=79"
+    },
+    "grover": {
+      "ok": true,
+      "ms": 112,
+      "detail": "solucion medida"
+    },
+    "shor_factor": {
+      "ok": true,
+      "ms": 17,
+      "detail": "{15: [3, 5], 21: [3, 7], 35: [5, 7]}"
+    },
+    "xmss": {
+      "ok": false,
+      "ms": 0,
+      "detail": "NameError: name 'state' is not defined"
+    },
+    "lamport": {
+      "ok": true,
+      "ms": 6,
+      "detail": "ok"
+    },
+    "riemann": {
+      "ok": true,
+      "ms": 6528,
+      "detail": "pi(x) vs li(x)"
+    },
+    "tx_report": {
+      "ok": true,
+      "ms": 0,
+      "detail": "ECDSA 141 vB | PQ desde 530 hasta 4419 vB"
+    }
+  },
+  "ts": 1796453466.5807676,
+  "generated": "2026-12-05 01:51:06"
+}
