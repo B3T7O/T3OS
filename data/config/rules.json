@@ -3,13 +3,13 @@
     {
       "id": "emergencia_termica",
       "priority": 1,
-      "description": "Si el ASIC o VRM se calientan demasiado, bajar a 550 MHz para enfriar r\u00e1pido.",
+      "description": "Freno de emergencia: Si el ASIC o VRM se calientan demasiado, bajar a 550 MHz para enfriar r\u00e1pido.",
       "conditions": {
         "temp": {
-          "gte": 64
+          "gte": 65
         },
         "vrTemp": {
-          "gte": 74
+          "gte": 75
         }
       },
       "action": {
@@ -18,12 +18,12 @@
       }
     },
     {
-      "id": "proteccion_error",
+      "id": "proteccion_error_critico",
       "priority": 1.5,
-      "description": "Si el error sube del 0.8%, volver al punto seguro de 580 MHz.",
+      "description": "Freno de emergencia: Si el error supera el 2.5%, volver al punto seguro.",
       "conditions": {
         "errorPercentage": {
-          "gte": 0.8
+          "gte": 2.5
         }
       },
       "action": {

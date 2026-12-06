@@ -31,11 +31,25 @@ def analyze():
     samples = []
     damaged = 0
 
-    with DATA_FILE.open("r", encoding="utf-8") as file:
-        for line in file:
+    # --- OPTIMIZACIÓN DE MEMORIA: Leer solo las últimas ~15,000 líneas ---
+    max_lines = 15000
+    estimated_bytes_per_line = 400
+    max_bytes = max_lines * estimated_bytes_per_line
+    
+    try:
+        size = DATA_FILE.stat().st_size
+        with DATA_FILE.open("rb") as f:
+            if size > max_bytes:
+                f.seek(size - max_bytes)
+                f.readline()  # Saltar la línea que pueda estar cortada a la mitad
+            data = f.read().decode("utf-8", errors="ignore")
+            
+        for line in data.splitlines():
+            line = line.strip()
+            if not line:
+                continue
             try:
                 item = json.loads(line)
-
                 if not isinstance(item, dict):
                     damaged += 1
                     continue
@@ -45,19 +59,19 @@ def analyze():
                     damaged += 1
                     continue
 
-                parsed_time = datetime.fromisoformat(
-                    timestamp.replace("Z", "+00:00")
-                )
-
+                parsed_time = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
                 if parsed_time.tzinfo is None:
                     damaged += 1
                     continue
 
                 item["_parsed_time"] = parsed_time
                 samples.append(item)
-
             except (json.JSONDecodeError, ValueError, TypeError):
                 damaged += 1
+    except FileNotFoundError:
+        print("No existe todavía el historial de muestras.")
+        return
+    # -----------------------------------------------------------------------
 
     samples.sort(key=lambda item: item["_parsed_time"])
 

@@ -1,27 +1,21 @@
-#!/usr/bin/env bash
-# T3OS - Guardian del Bucle (cron cada 5 min)
-# Revive el bucle si murio, o lo reinicia si se colgo (heartbeat > 400 s).
-cd "$HOME/T3OS" 2>/dev/null || exit 0
-PIDF="$HOME/T3OS/gym/state/loop.pid"
-HB="$HOME/T3OS/gym/state/heartbeat"
-alive=0
-P=""
-if [ -f "$PIDF" ]; then
-    P="$(cat "$PIDF" 2>/dev/null)"
-    [ -n "$P" ] && kill -0 "$P" 2>/dev/null && alive=1
+#!/bin/bash
+# T3OS - guardia doble (lo llama el cron cada 5 minutos, NO se toca el crontab).
+# Revive los dos procesos si estan caidos: escritor del gimnasio + oyente del bot.
+# Encaja EXACTO con la linea de crontab ya instalada:
+#   */5 * * * * /bin/bash $HOME/T3OS/gym/loop_guard.sh >> $HOME/T3OS/gym/logs/loop_guard.log 2>&1
+cd "$HOME/T3OS" || exit 1
+mkdir -p gym/logs gym/state
+# 1) escritor del gimnasio
+if pgrep -f "gym/gym_loop.py" >/dev/null 2>&1; then
+  echo "[$(date '+%F %T')] bucle vivo (pid $(pgrep -f gym/gym_loop.py | head -1))"
+else
+  echo "[$(date '+%F %T')] bucle CAIDO - reviviendo..."
+  nohup bash gym/run_gym_loop.sh >> gym/logs/gym_loop.log 2>&1 &
 fi
-AGE=999999
-if [ -f "$HB" ]; then
-    AGE=$(( $(date +%s) - $(stat -c %Y "$HB" 2>/dev/null || echo 0) ))
-fi
-if [ "$alive" = "1" ] && [ "$AGE" -gt 400 ]; then
-    echo "[$(date '+%F %T')] heartbeat viejo (${AGE}s) -> reinicio forzado de pid $P"
-    kill "$P" 2>/dev/null
-    sleep 2
-    kill -9 "$P" 2>/dev/null
-    alive=0
-fi
-if [ "$alive" = "0" ]; then
-    echo "[$(date '+%F %T')] bucle no esta corriendo -> reviviendo"
-    nohup bash "$HOME/T3OS/gym/run_gym_loop.sh" >/dev/null 2>&1 &
+# 2) oyente del bot
+if pgrep -f "tools/bot_listener.py" >/dev/null 2>&1; then
+  echo "[$(date '+%F %T')] oyente vivo (pid $(pgrep -f tools/bot_listener.py | head -1))"
+else
+  echo "[$(date '+%F %T')] oyente CAIDO - reviviendo..."
+  nohup python3 tools/bot_listener.py >> gym/logs/bot_listener.log 2>&1 &
 fi

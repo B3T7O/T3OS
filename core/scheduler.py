@@ -18,6 +18,8 @@ from tools.pulse_series import main as run_pulse_series
 from tools.critical_guardian import make_backup as run_critical_backup
 from core.evolution_history import record as _evo_record
 from core.prospective_eval import main as evaluate_prospective
+from core.health_guardian import check_health
+from core.health_guardian import check_health
 from core.learning_loop_v2 import main as run_learning_loop_v2
 from core.neurona_ridge_live import main as run_ridge_live
 from core.bitaxe_control import main as run_bitaxe_control
@@ -135,6 +137,13 @@ def main():
             except Exception:
                 pass
             # ================================================
+            # === TEOS HEALTH GUARDIAN (Vigilante Silencioso) ===
+            try:
+                check_health()
+            except Exception:
+                pass  # Si falla, no debe detener el scheduler
+            # ===============================================
+            
             elapsed = time.monotonic() - started
             time.sleep(max(10, INTERVAL - elapsed))  # garantizar 10s minimo entre ciclos
 

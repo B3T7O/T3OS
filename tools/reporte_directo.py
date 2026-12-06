@@ -35,7 +35,9 @@ def load_env():
             line = line.strip()
             if line and not line.startswith("#") and "=" in line:
                 k, _, val = line.partition("=")
-                env.setdefault(k.strip(), val.strip())
+                val = val.strip().strip('"').strip("'")
+                if val and not env.get(k.strip()):
+                    env[k.strip()] = val
     return env
 
 
@@ -123,15 +125,44 @@ def git_head():
         return "s/d"
 
 
+def _ts(v):
+    """ts real -> epoch float. Acepta numero (bucle nuevo) o texto ISO como
+    '2026-12-05T08:35:27+00:00' (el merge viejo). Si no se puede
+    interpretar devuelve None - nunca inventa un tiempo."""
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    if isinstance(v, str):
+        try:
+            return float(v)
+        except ValueError:
+            try:
+                dt = datetime.datetime.fromisoformat(v.replace("Z", "+00:00"))
+                if dt.tzinfo is None:
+                    dt = dt.astimezone()
+                return dt.timestamp()
+            except Exception:
+                return None
+    return None
+
+
+def _d(v):
+    return v if isinstance(v, dict) else {}
+
+
 def generar(hw):
     now = time.time()
     status = read_json(STATE / "status.json")
-    st_ts = status.get("ts")
+    st_ts = _ts(status.get("ts"))
     st_age = (now - st_ts) if st_ts else None
     fresh = st_ts is not None and st_age < 180
-    ecg = status.get("ecg") or read_json(STATE / "ecg.json")
-    ceros = status.get("ceros") or read_json(STATE / "zero_error.json")
-    lat = status.get("latencia") or read_json(STATE / "latency.json")
+    # los archivos del bucle son la fuente primaria (regla de la casa);
+    # el copia embebida en status.json queda como respaldo por si el
+    # merge viejo la pisa con su esquema antiguo
+    ecg = _d(read_json(STATE / "ecg.json")) or _d(status.get("ecg"))
+    ceros = _d(read_json(STATE / "zero_error.json")) or _d(status.get("ceros"))
+    lat = _d(read_json(STATE / "latency.json")) or _d(status.get("latencia"))
 
     if fresh and isinstance(hw, dict):
         estado = "🟢 EN VIVO"
@@ -263,7 +294,8 @@ def generar(hw):
         extras.append(f"Fee: {fee} sat/vB")
     ex_s = " | ".join(extras) if extras else "sin extras en crypto_audit.json"
     b8 = f"#{blq}" if blq is not None else "s/d"
-    e8 = edad(now - ecg.get("ts", 0)) if ecg.get("ts") else "s/d"
+    ecg_ts = _ts(ecg.get("ts"))
+    e8 = edad(now - ecg_ts) if ecg_ts else "s/d"
     secs.append(
         "▶ 8 RED Y CRIPTO\n"
         f"   🧱 Bloque actual: {b8} (vía ECG, {e8})\n"
@@ -274,8 +306,8 @@ def generar(hw):
     if ecg.get("ok"):
         prom = ecg.get("promedio_str") or \
             (f"{ecg.get('promedio_min')} min/bloque" if ecg.get("promedio_min") else "s/d")
-        eage = edad(now - ecg.get("ts", 0)) if ecg.get("ts") else "s/d"
-        warn9 = " ⚠️ congelado - el bucle reintenta" if (ecg.get("ts") and now - ecg["ts"] > 700) else ""
+        eage = edad(now - ecg_ts) if ecg_ts else "s/d"
+        warn9 = " ⚠️ congelado - el bucle reintenta" if (ecg_ts and now - ecg_ts > 700) else ""
         secs.append(
             "▶ 9 BITCOIN ECG (MONITOR EN VIVO)\n"
             f"   Epoch #{nps(ecg.get('epoch_num'), 0)}"

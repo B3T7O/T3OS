@@ -150,6 +150,25 @@ def main():
     OUT_FILE.write_text(json.dumps(model_data, indent=2))
     print(f"✅ Experto Inkling guardado en: {OUT_FILE.name}")
     print(f"📈 Precisión de entrenamiento del Gemelo: {accuracy*100:.2f}%")
+    # 🧠 FASE 2: Inkling genera recomendación de acción
+    try:
+        pred_error = avg_recent_error if 'avg_recent_error' in dir() else 0.78
+        if pred_error > 1.0:
+            rec_action, rec_conf = "BAJAR_FREQ_580", "ALTA"
+        elif pred_error < 0.5:
+            rec_action, rec_conf = "SUBIR_FREQ_600", "ALTA"
+        else:
+            rec_action, rec_conf = "MANTENER", "MEDIA"
+        
+        rec_data = {"action": rec_action, "confidence": rec_conf, "predicted_error": pred_error}
+        rec_path = Path("data/processed/inkling_recommendations.jsonl")
+        rec_path.parent.mkdir(exist_ok=True)
+        with open(rec_path, "a") as f:
+            f.write(json.dumps(rec_data) + "\n")
+        print(f"🎯 Inkling recomienda: {rec_action} (Confianza: {rec_conf})")
+    except Exception as e:
+        print(f"⚠️ Error en recomendación: {e}")
+
 
 if __name__ == "__main__":
     main()

@@ -38,8 +38,8 @@ OUT = Path(__file__).resolve().parent.parent / "data" / "processed" / "perfect_s
 LOG = Path(__file__).resolve().parent.parent / "logs" / "perfect_shares_recorder.log"
 
 INTERVAL = 30            # segundos entre lecturas
-MIN_GAP = 600            # 10 min mínimo entre hitos
-MIN_SHARES_DELTA = 500   # o +500 shares desde el último hito
+MIN_GAP = 60            # 10 min mínimo entre hitos
+MIN_SHARES_DELTA = 50   # o +500 shares desde el último hito
 ERROR_TOLERANCE = 0.001  # <= 0.001% se considera "0.00%"
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
