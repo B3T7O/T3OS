@@ -7,6 +7,8 @@ import os, time, sys
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+from core.resonance_engine import resonance_engine
+
 
 from tools.teos_v2_integration import get_inkling2_decision
 
@@ -88,17 +90,15 @@ def apply_change(new_freq, reason):
                 f.write(json.dumps({"timestamp": datetime.now(timezone.utc).isoformat(), "new_freq": new_freq, "reason": reason}) + "\n")
 
 def get_last_change_time():
-    if not LOG_PATH.exists(): return None
-    with LOG_PATH.open("r", encoding="utf-8") as f:
-        lines = f.readlines()
-        if not lines: return None
-        try:
-            last = json.loads(lines[-1])
-            ts = last.get("timestamp")
-            if ts:
-                return datetime.fromisoformat(ts)
-        except: pass
-    return None
+    # Lee el timestamp del ÚLTIMO CAMBIO REAL de frecuencia.
+    # NO lee bridge_decisions.jsonl (eso se escribe cada run, no cada cambio).
+    CHANGE_FILE = ROOT / "data" / "processed" / "last_freq_change.txt"
+    if not CHANGE_FILE.exists(): return None
+    try:
+        ts = float(CHANGE_FILE.read_text().strip())
+        return datetime.fromtimestamp(ts, tz=timezone.utc)
+    except:
+        return None
 
 def apply_quantum_defense(dynamic_max_change, dynamic_min_confidence, q_risk, threshold=0.4):
     """EXP-088 v2 (Nash): ante riesgo cuántico alto, priorizar estabilidad."""
@@ -432,6 +432,20 @@ def main():
             mins_left = int((cooldown_seconds - (now - last_change)) / 60)
             print(f"⏳ IA en periodo de enfriamiento. Esperar {mins_left} min antes del próximo ajuste.")
             return
+
+
+    # FIX: return incondicional eliminado (placeholder olvidado que mataba todo el flujo)
+
+
+
+    # 4. FILTRO DE RESONANCIA COLIBRÍ (La Verdad en Tiempo Real)
+    # Evalúa la coherencia de los últimos shares reales en el archivo de logs.
+    resonance_state = resonance_engine.evaluate_current_state()
+    
+    if not resonance_state['is_resonant']:
+        print(f"🚫 COLIBRÍ: Resonancia baja (Score: {resonance_state['truth_score']:.2f}, CV: {resonance_state['cv']:.2f}). Señal artificial detectada en shares.")
+        print("🛡️ IA bloqueada: No se actuará sobre datos con coherencia física comprometida.")
+        return
 
     # 3. Decidir acción (TEOS v2: Inkling 2 + Maxwell con Fallback garantizado)
     inkling_decision, inkling_conf = get_inkling2_decision()

@@ -1,17 +1,17 @@
 {
  "version": "t3os-gym-loop-1.0",
- "ts": "2026-12-06T02:18:34+00:00",
- "updated": "2026-12-06T02:18:34+00:00",
- "updated_epoch": 1796523514,
- "heartbeat": "2026-12-06T02:18:34+00:00",
+ "ts": "2026-12-07T06:16:43+00:00",
+ "updated": "2026-12-07T06:16:43+00:00",
+ "updated_epoch": 1796624203,
+ "heartbeat": "2026-12-07T06:16:43+00:00",
  "bucle": "ACTIVO",
  "estado": "ACTIVO",
  "bucle_activo": true,
  "loop_active": true,
  "pid": 3004,
- "ciclos": 954,
+ "ciclos": 2487,
  "intervalo_s": 60.0,
- "muestras": 986,
+ "muestras": 2519,
  "precision": null,
  "ultimo_error_gemelo_pct": null,
  "p_overheat": null,
@@ -30,22 +30,22 @@
   "ultima_conf_cero": null
  },
  "ecg": {
-  "bloque": 978955,
+  "bloque": 979124,
   "epoch_num": 486,
-  "progreso_pct": 59.28,
-  "promedio_epoch_min": 10.69,
-  "cambio_estimado_pct": -6.42,
-  "bloques_restantes": 821,
+  "progreso_pct": 67.66,
+  "promedio_epoch_min": 10.6,
+  "cambio_estimado_pct": -5.57,
+  "bloques_restantes": 652,
   "siguiente_retarget": 979776,
-  "fuente": "cache(+1m)",
-  "ts": "2026-12-06T02:17:29+00:00",
-  "edad_s": 65
+  "fuente": "cache(+4m)",
+  "ts": "2026-12-07T06:12:23+00:00",
+  "edad_s": 259
  },
  "ecg_feats": [
-  0.5928,
-  0.069,
-  -0.642,
-  0.4072
+  0.6766,
+  0.06,
+  -0.557,
+  0.3234
  ],
  "twin": {
   "tipo": "ridge-online AR(1) temp = c1*temp + c2*f + c0",
