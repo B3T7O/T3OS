@@ -2517,3 +2517,16 @@
 {"ts": "2026-12-07T06:14:29+00:00", "f_mhz": null, "v_mv": null, "temp_c": null, "vrm_c": null, "hashrate": null, "error_pct": null, "ecg_feats": [0.6766, 0.06, -0.557, 0.3234], "fuente": "chip_sim_results.jsonl"}
 {"ts": "2026-12-07T06:15:36+00:00", "f_mhz": null, "v_mv": null, "temp_c": null, "vrm_c": null, "hashrate": null, "error_pct": null, "ecg_feats": [0.6766, 0.06, -0.557, 0.3234], "fuente": "chip_sim_results.jsonl"}
 {"ts": "2026-12-07T06:16:43+00:00", "f_mhz": null, "v_mv": null, "temp_c": null, "vrm_c": null, "hashrate": null, "error_pct": null, "ecg_feats": [0.6766, 0.06, -0.557, 0.3234], "fuente": "chip_sim_results.jsonl"}
+{"ts": "2026-12-07T06:17:52+00:00", "f_mhz": null, "v_mv": null, "temp_c": null, "vrm_c": null, "hashrate": null, "error_pct": null, "ecg_feats": [0.6766, 0.06, -0.561, 0.3234], "fuente": "chip_sim_results.jsonl"}
+{"ts": "2026-12-07T06:18:57+00:00", "f_mhz": null, "v_mv": null, "temp_c": null, "vrm_c": null, "hashrate": null, "error_pct": null, "ecg_feats": [0.6766, 0.06, -0.561, 0.3234], "fuente": "chip_sim_results.jsonl"}
+{"ts": "2026-12-07T06:20:01+00:00", "f_mhz": null, "v_mv": null, "temp_c": null, "vrm_c": null, "hashrate": null, "error_pct": null, "ecg_feats": [0.6766, 0.06, -0.561, 0.3234], "fuente": "chip_sim_results.jsonl"}
+{"ts": "2026-12-07T06:21:08+00:00", "f_mhz": null, "v_mv": null, "temp_c": null, "vrm_c": null, "hashrate": null, "error_pct": null, "ecg_feats": [0.6766, 0.06, -0.561, 0.3234], "fuente": "chip_sim_results.jsonl"}
+{"ts": "2026-12-07T06:22:17+00:00", "f_mhz": null, "v_mv": null, "temp_c": null, "vrm_c": null, "hashrate": null, "error_pct": null, "ecg_feats": [0.6766, 0.06, -0.561, 0.3234], "fuente": "chip_sim_results.jsonl"}
+{"ts": "2026-12-07T06:23:05+00:00", "f_mhz": null, "v_mv": null, "temp_c": null, "vrm_c": null, "hashrate": null, "error_pct": null, "ecg_feats": null, "fuente": "chip_sim_results.jsonl"}
+{"ts": "2026-12-07T06:23:25+00:00", "f_mhz": null, "v_mv": null, "temp_c": null, "vrm_c": null, "hashrate": null, "error_pct": null, "ecg_feats": [0.6766, 0.061, -0.564, 0.3234], "fuente": "chip_sim_results.jsonl"}
+{"ts": "2026-12-07T06:24:11+00:00", "f_mhz": null, "v_mv": null, "temp_c": null, "vrm_c": null, "hashrate": null, "error_pct": null, "ecg_feats": null, "fuente": "chip_sim_results.jsonl"}
+{"ts": "2026-12-07T06:24:26+00:00", "f_mhz": null, "v_mv": null, "temp_c": null, "vrm_c": null, "hashrate": null, "error_pct": null, "ecg_feats": [0.6766, 0.061, -0.564, 0.3234], "fuente": "chip_sim_results.jsonl"}
+{"ts": "2026-12-07T06:25:17+00:00", "f_mhz": null, "v_mv": null, "temp_c": null, "vrm_c": null, "hashrate": null, "error_pct": null, "ecg_feats": null, "fuente": "chip_sim_results.jsonl"}
+{"ts": "2026-12-07T06:25:32+00:00", "f_mhz": null, "v_mv": null, "temp_c": null, "vrm_c": null, "hashrate": null, "error_pct": null, "ecg_feats": [0.6766, 0.061, -0.564, 0.3234], "fuente": "chip_sim_results.jsonl"}
+{"ts": "2026-12-07T06:26:23+00:00", "f_mhz": null, "v_mv": null, "temp_c": null, "vrm_c": null, "hashrate": null, "error_pct": null, "ecg_feats": null, "fuente": "chip_sim_results.jsonl"}
+{"ts": "2026-12-07T06:26:37+00:00", "f_mhz": null, "v_mv": 1103.0, "temp_c": 47.875, "vrm_c": null, "hashrate": null, "error_pct": null, "ecg_feats": [0.6766, 0.061, -0.564, 0.3234], "fuente": "ultimate_nutrition.jsonl"}
