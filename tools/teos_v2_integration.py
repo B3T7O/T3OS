@@ -51,6 +51,7 @@ def get_inkling2_decision():
         
         reasoner = Inkling2LoopedReasoning(max_iterations=5, timeout_seconds=2.0)
         decision, confidence = reasoner.reason(current_freq, temp, vr_temp, err)
+        print(f"🔍 INKLING2 RAW: decision={decision} conf={confidence} freq={current_freq} temp={temp} vr_temp={vr_temp} err={err}")
         
         if decision == "INCREASE":
             if not maxwell_thermal_guard(current_freq + 5, temp, vr_temp):
