@@ -1,15 +1,15 @@
 {
- "ts_epoch": 1796624605.211329,
+ "ts_epoch": 1796628855.5874507,
  "pulse": {
-  "bloque": 979124,
+  "bloque": 979131,
   "epoch_num": 486,
-  "progreso_pct": 67.66,
-  "promedio_epoch_min": 10.61,
-  "cambio_estimado_pct": -5.64,
-  "bloques_restantes": 652,
+  "progreso_pct": 68.01,
+  "promedio_epoch_min": 10.6,
+  "cambio_estimado_pct": -5.62,
+  "bloques_restantes": 645,
   "siguiente_retarget": 979776,
   "fuente": "mempool.space",
-  "ts": "2026-12-07T06:23:25+00:00",
+  "ts": "2026-12-07T07:34:15+00:00",
   "edad_s": 0
  }
 }
