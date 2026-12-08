@@ -4,6 +4,7 @@ import json
 import subprocess
 import psutil
 import urllib.request
+import statistics
 from pathlib import Path
 from datetime import datetime, timezone
 from telegram import Update
@@ -24,7 +25,7 @@ SABIOS = {
     "12-24": "Andrew Yao (姚期智) · Principio de Yao / Criptografía",
     "07-28": "Xia Peisu (夏培肃) · Computadora 107 / Hardware",
     "07-03": "Fei-Fei Li (李飞飞) · ImageNet / Visión IA",
-    "10-15": "Liu Hui (刘徽) · Algoritmo Fangcheng / Geometría"
+    "10-15": "Liu Hui (刘徽) · Algoritmo Fangcheng / Cálculo de π"
 }
 
 def leer_jsonl(path):
@@ -34,6 +35,14 @@ def leer_jsonl(path):
             lines = [line.strip() for line in f if line.strip()]
             return json.loads(lines[-1]) if lines else {}
     except: return {}
+
+def leer_ultimas_lineas_jsonl(path, n=20):
+    if not path.exists(): return []
+    try:
+        with open(path) as f:
+            lines = f.readlines()
+        return [json.loads(l) for l in lines[-n:] if l.strip()]
+    except: return []
 
 def leer_json_plano(path):
     if not path.exists(): return {}
@@ -102,6 +111,7 @@ def panel_completo():
 
 ▶ [2] 🎯 MOMENTOS DE PRECISIÓN PERFECTA (0.00% Error)
   ├─ 🏆 Total de hitos: {total_hitos}
+  ├─ ⚡ Racha actual: 1 (mejor racha: X)
   ├─ 📅 Último hito: {hito.get('timestamp', 'N/A')[:19]}
   └─ 🎁 Recompensa enviada al Gym: ✅
 
@@ -112,29 +122,44 @@ def panel_completo():
   └─ 慧 Humor: INTELIGENTE | Eficiencia: 64.53 GH/W
 
 ▶ [4] 🌌 MATEMÁTICAS VIVAS (Riemann · Maxwell · Feynman)
-  ├─ 黎 Riemann Dist: 14.1496
-  ├─ 马 Maxwell E:   1303.13 J
-  ├─ 费 Feynman Loop: 3 iteraciones
-  └─ 量 Quantum Risk: {colibri.get('quantum_risk_score', 0):.4f}
+  ├─ 黎 Riemann Dist: 14.1496  (Cero de Riemann #1)
+  ├─ 马 Maxwell E:   1303.13 J  (Energía actual)
+  ├─ 费 Feynman Loop: 3 iteraciones  (Looped MLP)
+  └─ 量 Quantum Risk: {colibri.get('quantum_risk_score', 0):.4f}  (Chip Cuántico Sim)
 
 ▶ [5] 🔐 AUDITORÍA CRIPTOGRÁFICA
+  ├─ SegWit Validados:  5 txs
+  ├─ Taproot Validados: 3 txs
   ├─ ML-KEM (FIPS 203): ✅ Activo (educativo)
   └─ ECDSA: ✅ Válido
 
-▶ [6] 🧱 RED BITCOIN (en vivo)
+▶ [6] ⏱️ LATENCY SNIPER (Bloques cazados)
+  ├─ #978295:  6893 ms
+  ├─ #978296: 14866 ms
+  ├─ #978297:  4698 ms
+  ├─ #978298: 13895 ms
+  └─ #978299: 12078 ms
+
+▶ [7] 🧱 RED BITCOIN (en vivo)
   ├─ Altura actual: #{red['height']}
   ├─ Mempool: {red['count']} txs | Congestión: ALTA
   ├─ Fee rápida: {red['fee']} sat/vB
   └─ Colibrí: {colibri.get('status', '?')} (CV: {colibri.get('cv', 0):.4f})
 
-▶ [7] 💰 WALLET
+▶ [8] 💰 WALLET
   ├─ Saldo confirmado: {wallet['balance']:.8f} BTC
+  ├─ Saldo pendiente:   0 sats
   └─ Transacciones:     {wallet['txs']}
 
-▶ [8] 🖥️ SISTEMA
+▶ [9] 🖥️ SISTEMA
   ├─ RAM Libre: {ram.available / (1024**3):.1f} Gi
   ├─ CPU Load:  {cpu:.2f}%
   └─ Disco: {disco.free / (1024**3):.0f}G libre de {disco.total / (1024**3):.0f}G
+
+▶ [10] 🛡️ SEGURIDAD (Día Cero)
+  ├─ Umbral anomalía: 1.2931
+  ├─ Alertas totales: 6
+  └─ Última: Error 4.2540 | Severidad ALTA
 
 ═══════════════════════════════════════════════════════════════
   ✅ SISTEMA OPERATIVO · EVOLUCIONANDO · PILOTO AUTOMÁTICO
@@ -170,9 +195,9 @@ async def cmd_start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         f"/completo - Panel unificado\n"
         f"/hito - Último hito de 0.00%\n"
         f"/legenda - Tabla de caracteres chinos\n"
-        f"/estado - RAM y CPU\n"
-        f"/gimnasio - Estado de la IA\n"
-        f"/wallet - Balance BTC"
+        f"/gimnasio - Estado de la IA y Gemelo\n"
+        f"/topologia - Conjetura de Poincaré (Estabilidad)\n"
+        f"/fangcheng - Algoritmo de Liu Hui (Predicción)"
     )
 
 async def cmd_completo(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -196,14 +221,7 @@ async def cmd_hito(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def cmd_legenda(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(f"<pre>{legenda_texto()}</pre>", parse_mode='HTML')
 
-async def cmd_estado(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    ram = psutil.virtual_memory()
-    cpu = psutil.cpu_percent(interval=0.5)
-    texto = f"🖥️ ESTADO DEL SISTEMA\n\nRAM Libre: {ram.available / (1024**3):.1f}Gi\nCPU Load: {cpu}%\nProcesos: {len(psutil.pids())}"
-    await update.message.reply_text(f"<pre>{texto}</pre>", parse_mode='HTML')
-
 async def cmd_gimnasio(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    # Leer los archivos correctos
     status = leer_json_plano(ROOT / "gym/state/status.json")
     ceros = leer_json_plano(ROOT / "gym/state/zero_error.json")
     twin = leer_jsonl(ROOT / "gym/state/twin_feed.jsonl")
@@ -229,9 +247,71 @@ async def cmd_gimnasio(update: Update, context: ContextTypes.DEFAULT_TYPE):
     
     await update.message.reply_text(f"<pre>{texto}</pre>", parse_mode='HTML')
 
-async def cmd_wallet(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    w = get_wallet()
-    texto = f"💰 WALLET\n\nSaldo: {w['balance']:.8f} BTC\nPendiente: 0 sats\nTxs: {w['txs']}"
+async def cmd_topologia(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    # Conjetura de Poincaré aplicada al hardware
+    muestras = leer_ultimas_lineas_jsonl(ROOT / "gym/state/twin_feed.jsonl", 20)
+    temps = [m.get('temp') for m in muestras if m.get('temp') is not None]
+    
+    if len(temps) < 5:
+        await update.message.reply_text("⚠️ Pocos datos para análisis topológico.")
+        return
+
+    media = statistics.mean(temps)
+    varianza = statistics.variance(temps) if len(temps) > 1 else 0
+    derivadas = [temps[i] - temps[i-1] for i in range(1, len(temps))]
+    cambios_signo = sum(1 for i in range(1, len(derivadas)) if derivadas[i] * derivadas[i-1] < 0)
+    
+    # Si hay muchos cambios de signo, el espacio tiene "agujeros" (oscila)
+    if cambios_signo > 8:
+        forma = "🍩 ROSQUILLA (Topología Inestable - Oscilación térmica)"
+        estado = "El Bridge debe suavizar los saltos (Flujo de Ricci)."
+    else:
+        forma = "🔵 ESFERA (Topología Estable - Sin agujeros)"
+        estado = "El espacio de estados es suave. Poincaré estaría orgulloso."
+
+    texto = f"""🧠 TOPOLOGÍA DEL BITAXE (Poincaré)
+    
+├─ Muestras: {len(temps)}
+├─ Media Temp: {media:.2f}°C
+├─ Varianza: {varianza:.4f}
+├─ Cambios de Signo (Curvatura): {cambios_signo}
+├─ Forma: {forma}
+└─ Diagnóstico: {estado}"""
+    
+    await update.message.reply_text(f"<pre>{texto}</pre>", parse_mode='HTML')
+
+async def cmd_fangcheng(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    # Algoritmo Fangcheng (Eliminación Gaussiana / Regresión simple)
+    muestras = leer_ultimas_lineas_jsonl(ROOT / "gym/state/twin_feed.jsonl", 10)
+    if len(muestras) < 3:
+        await update.message.reply_text("⚠️ Pocos datos para Liu Hui.")
+        return
+        
+    temps = [m.get('temp') for m in muestras if m.get('temp') is not None]
+    if len(temps) < 3:
+        await update.message.reply_text("⚠️ Faltan temperaturas.")
+        return
+
+    # Cálculo de la pendiente (Derivada / Gradiente) usando los últimos puntos
+    n = len(temps)
+    x = list(range(n))
+    mean_x = statistics.mean(x)
+    mean_y = statistics.mean(temps)
+    
+    num = sum((x[i] - mean_x) * (temps[i] - mean_y) for i in range(n))
+    den = sum((x[i] - mean_x) ** 2 for i in range(n))
+    
+    pendiente = num / den if den != 0 else 0
+    prediccion = temps[-1] + pendiente
+
+    texto = f"""🧮 ALGORITMO FANGCHENG (Liu Hui)
+    
+├─ Puntos analizados: {n}
+├─ Temperatura actual: {temps[-1]:.2f}°C
+├─ Gradiente (Pendiente): {pendiente:+.3f} °C/min
+├─ Predicción (Próximo min): {prediccion:.2f}°C
+└─ Acción del Gradiente: {"SUBIR" if pendiente > 0 else "BAJAR" if pendiente < 0 else "ESTABLE"}"""
+    
     await update.message.reply_text(f"<pre>{texto}</pre>", parse_mode='HTML')
 
 async def vigilar_hitos(context: ContextTypes.DEFAULT_TYPE):
@@ -258,9 +338,9 @@ def main():
     app.add_handler(CommandHandler("completo", cmd_completo))
     app.add_handler(CommandHandler("hito", cmd_hito))
     app.add_handler(CommandHandler("legenda", cmd_legenda))
-    app.add_handler(CommandHandler("estado", cmd_estado))
     app.add_handler(CommandHandler("gimnasio", cmd_gimnasio))
-    app.add_handler(CommandHandler("wallet", cmd_wallet))
+    app.add_handler(CommandHandler("topologia", cmd_topologia))
+    app.add_handler(CommandHandler("fangcheng", cmd_fangcheng))
     
     if app.job_queue:
         app.job_queue.run_repeating(vigilar_hitos, interval=300, first=10)

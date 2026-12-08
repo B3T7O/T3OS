@@ -1,15 +1,15 @@
 {
- "ts_epoch": 1796762912.2059078,
+ "ts_epoch": 1796763569.3499641,
  "pulse": {
-  "bloque": 979331,
+  "bloque": 979332,
   "epoch_num": 486,
-  "progreso_pct": 77.93,
+  "progreso_pct": 77.98,
   "promedio_epoch_min": 10.68,
   "cambio_estimado_pct": -6.27,
-  "bloques_restantes": 445,
+  "bloques_restantes": 444,
   "siguiente_retarget": 979776,
   "fuente": "mempool.space",
-  "ts": "2026-12-08T20:48:32+00:00",
+  "ts": "2026-12-08T20:59:29+00:00",
   "edad_s": 0
  }
 }

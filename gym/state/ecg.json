@@ -1,12 +1,12 @@
 {
- "ts": 1796763124,
- "ts_h": "2026-12-08 15:52:04",
+ "ts": 1796763783,
+ "ts_h": "2026-12-08 16:03:03",
  "ok": true,
  "fuente": "mempool.space",
- "bloque": 979331,
+ "bloque": 979332,
  "epoch_num": 485,
- "progreso_pct": 77.9,
- "bloques_restantes": 445,
+ "progreso_pct": 78.0,
+ "bloques_restantes": 444,
  "cambio_estimado_pct": -6.29,
  "retarget_altura": 979776
 }
