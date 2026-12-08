@@ -17,7 +17,6 @@ QI = "気"
 DAO = "道"
 KUANG = "鉱"
 
-# Variable global para no repetir el mismo hito
 ULTIMO_HITO_VISTO = None
 
 SABIOS = {
@@ -34,6 +33,13 @@ def leer_jsonl(path):
         with open(path) as f:
             lines = [line.strip() for line in f if line.strip()]
             return json.loads(lines[-1]) if lines else {}
+    except: return {}
+
+def leer_json_plano(path):
+    if not path.exists(): return {}
+    try:
+        with open(path, 'r') as f:
+            return json.load(f)
     except: return {}
 
 def get_bitaxe():
@@ -156,7 +162,6 @@ def legenda_texto():
 马  mǎ      Caballo (Maxwell)      Matemáticas
 费  fèi     Costo (Feynman)        Matemáticas"""
 
-# --- COMANDOS ---
 async def cmd_start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
         f"{QI} Hola, soy T3OS Neurona Nexus.\n"
@@ -198,8 +203,30 @@ async def cmd_estado(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(f"<pre>{texto}</pre>", parse_mode='HTML')
 
 async def cmd_gimnasio(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    gym_status = leer_jsonl(ROOT / "gym/state/status.json")
-    texto = f"🏋️ GIMNASIO Y GEMELO\n\nMuestras: {gym_status.get('samples', '?')}\nPrecisión: {gym_status.get('accuracy', '?')}%\nBucle: ACTIVO"
+    # Leer los archivos correctos
+    status = leer_json_plano(ROOT / "gym/state/status.json")
+    ceros = leer_json_plano(ROOT / "gym/state/zero_error.json")
+    twin = leer_jsonl(ROOT / "gym/state/twin_feed.jsonl")
+    
+    texto = f"""🏋️ GIMNASIO Y GEMELO
+    
+▶ [GIMNASIO]
+├─ Bucle: {status.get('bucle', '?')} (Ciclos: {status.get('ciclos', '?')})
+├─ Muestras: {status.get('muestras', '?')}
+└─ Hitos Totales: {ceros.get('ceros_totales', '?')}
+
+▶ [RACHA DE CEROS (0.00%)]
+├─ Racha Actual: {ceros.get('racha_actual', 0)}
+├─ Mejor Racha: {ceros.get('mejor_racha', 0)}
+└─ Último Cero: {ceros.get('ultimo_cero', 'N/A')}
+
+▶ [GEMELO DIGITAL (Predicción)]
+├─ Frecuencia: {twin.get('freq', '?')} MHz
+├─ Temperatura: {twin.get('temp', '?')}°C (Error: {twin.get('err', 0):.2f}%)
+├─ Potencia: {twin.get('power', 0):.2f} W
+├─ VRM Temp: {twin.get('vr_temp', '?')}°C
+└─ Progreso Epoch: {twin.get('epoch_prog', '?')}% (Restan {twin.get('restantes', '?')} bloques)"""
+    
     await update.message.reply_text(f"<pre>{texto}</pre>", parse_mode='HTML')
 
 async def cmd_wallet(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -207,16 +234,13 @@ async def cmd_wallet(update: Update, context: ContextTypes.DEFAULT_TYPE):
     texto = f"💰 WALLET\n\nSaldo: {w['balance']:.8f} BTC\nPendiente: 0 sats\nTxs: {w['txs']}"
     await update.message.reply_text(f"<pre>{texto}</pre>", parse_mode='HTML')
 
-# --- VIGILANTES AUTOMÁTICOS (Segundo Plano) ---
 async def vigilar_hitos(context: ContextTypes.DEFAULT_TYPE):
     global ULTIMO_HITO_VISTO
-    h = leer_jsonl(ROOT / "data/processed/perfect_shares.jsonl")
-    ts = h.get('timestamp')
-    
+    h = leer_json_plano(ROOT / "gym/state/zero_error.json")
+    ts = h.get('ultimo_cero')
     if ts:
-        # Si hay un hito nuevo, mandamos notificación
         if ULTIMO_HITO_VISTO is not None and ts != ULTIMO_HITO_VISTO:
-            texto = f"🚨 ¡NOTIFICACIÓN DE HITO!\n\nSe acaba de registrar un 0.00% de error.\nFrecuencia: {h.get('frequency')} MHz\nTimestamp: {ts[:19]}\n\n{DAO} El sistema aprendió."
+            texto = f"🚨 ¡NOTIFICACIÓN DE HITO!\n\nSe acaba de registrar un 0.00% de error.\nRacha actual: {h.get('racha_actual')}\nTimestamp: {ts}\n\n{DAO} El sistema aprendió."
             await context.bot.send_message(chat_id=CHAT_ID, text=f"<pre>{texto}</pre>", parse_mode='HTML')
         ULTIMO_HITO_VISTO = ts
 
@@ -230,7 +254,6 @@ async def vigilar_sabios(context: ContextTypes.DEFAULT_TYPE):
 def main():
     app = Application.builder().token(TOKEN).build()
     
-    # Comandos
     app.add_handler(CommandHandler("start", cmd_start))
     app.add_handler(CommandHandler("completo", cmd_completo))
     app.add_handler(CommandHandler("hito", cmd_hito))
@@ -239,11 +262,8 @@ def main():
     app.add_handler(CommandHandler("gimnasio", cmd_gimnasio))
     app.add_handler(CommandHandler("wallet", cmd_wallet))
     
-    # Vigilantes Automáticos (Push Notifications)
-    # 1. Revisar hitos cada 5 minutos
     if app.job_queue:
         app.job_queue.run_repeating(vigilar_hitos, interval=300, first=10)
-        # 2. Revisar cumpleaños todos los días a las 8:00 AM
         app.job_queue.run_daily(vigilar_sabios, time=datetime.strptime("08:00:00", "%H:%M:%S").time())
     
     print("🤖 T3OS Bot iniciado. Ctrl+C para detener.")
