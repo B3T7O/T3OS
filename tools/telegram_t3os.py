@@ -6,7 +6,7 @@ import psutil
 import urllib.request
 import statistics
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime
 from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes
 
@@ -17,8 +17,6 @@ CHAT_ID = 7216380525
 QI = "気"
 DAO = "道"
 KUANG = "鉱"
-
-ULTIMO_HITO_VISTO = None
 
 SABIOS = {
     "04-04": "Shing-Tung Yau (丘成桐) · Variedades de Calabi-Yau",
@@ -83,15 +81,15 @@ def get_wallet():
 def panel_completo():
     b = get_bitaxe()
     colibri = leer_jsonl(ROOT / "data/processed/colibri_truth.jsonl")
-    hito = leer_jsonl(ROOT / "data/processed/perfect_shares.jsonl")
+    hitos = leer_json_plano(ROOT / "gym/state/zero_error.json")
     red = get_mempool()
     wallet = get_wallet()
     
-    total_hitos = 0
-    p_hitos = ROOT / "data/processed/perfect_shares.jsonl"
-    if p_hitos.exists():
-        with open(p_hitos, 'rb') as f:
-            total_hitos = sum(1 for _ in f)
+    # Leer las rachas correctamente
+    mejor_racha = hitos.get('mejor_racha', 0)
+    racha_actual = hitos.get('racha_actual', 0)
+    total_hitos = hitos.get('ceros_totales', 0)
+    ultimo_cero = hitos.get('ultimo_cero', 'N/A')[:19]
     
     ram = psutil.virtual_memory()
     cpu = psutil.cpu_percent(interval=0.1)
@@ -111,8 +109,8 @@ def panel_completo():
 
 ▶ [2] 🎯 MOMENTOS DE PRECISIÓN PERFECTA (0.00% Error)
   ├─ 🏆 Total de hitos: {total_hitos}
-  ├─ ⚡ Racha actual: 1 (mejor racha: X)
-  ├─ 📅 Último hito: {hito.get('timestamp', 'N/A')[:19]}
+  ├─ ⚡ Racha actual: {racha_actual} (mejor racha: {mejor_racha})
+  ├─ 📅 Último hito: {ultimo_cero}
   └─ 🎁 Recompensa enviada al Gym: ✅
 
 ▶ [3] 🧠 INTELIGENCIA Y EVOLUCIÓN
@@ -196,24 +194,24 @@ async def cmd_start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         f"/hito - Último hito de 0.00%\n"
         f"/legenda - Tabla de caracteres chinos\n"
         f"/gimnasio - Estado de la IA y Gemelo\n"
-        f"/topologia - Conjetura de Poincaré (Estabilidad)\n"
-        f"/fangcheng - Algoritmo de Liu Hui (Predicción)"
+        f"/topologia - Conjetura de Poincaré\n"
+        f"/fangcheng - Algoritmo de Liu Hui"
     )
 
 async def cmd_completo(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(f"<pre>{panel_completo()}</pre>", parse_mode='HTML')
 
 async def cmd_hito(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    h = leer_jsonl(ROOT / "data/processed/perfect_shares.jsonl")
+    hitos = leer_json_plano(ROOT / "gym/state/zero_error.json")
     texto = f"""╔══════════════════════════════════════════════════════════════╗
 ║   🏆 {QI}  ¡HITO ALCANZADO! · PRECISIÓN PERFECTA 0.00%  {QI} 🏆 ║
 ╚══════════════════════════════════════════════════════════════╝
 
   🎯 Error:         0.00%
   🎁 Recompensa:    +1 al Gym y al Bridge
-  ⚡ Frecuencia:    {h.get('frequency', '600')} MHz
-  🌡️ Temp:          {h.get('temp', '48.0')}°C
-  📅 Timestamp:     {h.get('timestamp', 'N/A')[:19]}
+  ⚡ Frecuencia:    {hitos.get('historial', [{}])[-1].get('freq', '?')} MHz
+  🌡️ Temp:          {hitos.get('historial', [{}])[-1].get('temp', '?')}°C
+  📅 Timestamp:     {hitos.get('ultimo_cero', 'N/A')}
 
   {DAO} El sistema aprendió. {DAO}"""
     await update.message.reply_text(f"<pre>{texto}</pre>", parse_mode='HTML')
@@ -248,7 +246,6 @@ async def cmd_gimnasio(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(f"<pre>{texto}</pre>", parse_mode='HTML')
 
 async def cmd_topologia(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    # Conjetura de Poincaré aplicada al hardware
     muestras = leer_ultimas_lineas_jsonl(ROOT / "gym/state/twin_feed.jsonl", 20)
     temps = [m.get('temp') for m in muestras if m.get('temp') is not None]
     
@@ -261,7 +258,6 @@ async def cmd_topologia(update: Update, context: ContextTypes.DEFAULT_TYPE):
     derivadas = [temps[i] - temps[i-1] for i in range(1, len(temps))]
     cambios_signo = sum(1 for i in range(1, len(derivadas)) if derivadas[i] * derivadas[i-1] < 0)
     
-    # Si hay muchos cambios de signo, el espacio tiene "agujeros" (oscila)
     if cambios_signo > 8:
         forma = "🍩 ROSQUILLA (Topología Inestable - Oscilación térmica)"
         estado = "El Bridge debe suavizar los saltos (Flujo de Ricci)."
@@ -281,7 +277,6 @@ async def cmd_topologia(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(f"<pre>{texto}</pre>", parse_mode='HTML')
 
 async def cmd_fangcheng(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    # Algoritmo Fangcheng (Eliminación Gaussiana / Regresión simple)
     muestras = leer_ultimas_lineas_jsonl(ROOT / "gym/state/twin_feed.jsonl", 10)
     if len(muestras) < 3:
         await update.message.reply_text("⚠️ Pocos datos para Liu Hui.")
@@ -292,7 +287,6 @@ async def cmd_fangcheng(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text("⚠️ Faltan temperaturas.")
         return
 
-    # Cálculo de la pendiente (Derivada / Gradiente) usando los últimos puntos
     n = len(temps)
     x = list(range(n))
     mean_x = statistics.mean(x)
@@ -314,23 +308,6 @@ async def cmd_fangcheng(update: Update, context: ContextTypes.DEFAULT_TYPE):
     
     await update.message.reply_text(f"<pre>{texto}</pre>", parse_mode='HTML')
 
-async def vigilar_hitos(context: ContextTypes.DEFAULT_TYPE):
-    global ULTIMO_HITO_VISTO
-    h = leer_json_plano(ROOT / "gym/state/zero_error.json")
-    ts = h.get('ultimo_cero')
-    if ts:
-        if ULTIMO_HITO_VISTO is not None and ts != ULTIMO_HITO_VISTO:
-            texto = f"🚨 ¡NOTIFICACIÓN DE HITO!\n\nSe acaba de registrar un 0.00% de error.\nRacha actual: {h.get('racha_actual')}\nTimestamp: {ts}\n\n{DAO} El sistema aprendió."
-            await context.bot.send_message(chat_id=CHAT_ID, text=f"<pre>{texto}</pre>", parse_mode='HTML')
-        ULTIMO_HITO_VISTO = ts
-
-async def vigilar_sabios(context: ContextTypes.DEFAULT_TYPE):
-    hoy = datetime.now().strftime("%m-%d")
-    if hoy in SABIOS:
-        sabio = SABIOS[hoy]
-        texto = f"🎂 ¡HOMENAJE DEL DÍA!\n\nHoy celebramos el legado de:\n\n{sabio}\n\n{QI} La matemática es eterna."
-        await context.bot.send_message(chat_id=CHAT_ID, text=f"<pre>{texto}</pre>", parse_mode='HTML')
-
 def main():
     app = Application.builder().token(TOKEN).build()
     
@@ -341,10 +318,6 @@ def main():
     app.add_handler(CommandHandler("gimnasio", cmd_gimnasio))
     app.add_handler(CommandHandler("topologia", cmd_topologia))
     app.add_handler(CommandHandler("fangcheng", cmd_fangcheng))
-    
-    if app.job_queue:
-        app.job_queue.run_repeating(vigilar_hitos, interval=300, first=10)
-        app.job_queue.run_daily(vigilar_sabios, time=datetime.strptime("08:00:00", "%H:%M:%S").time())
     
     print("🤖 T3OS Bot iniciado. Ctrl+C para detener.")
     app.run_polling()
