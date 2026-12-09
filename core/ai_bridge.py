@@ -287,6 +287,17 @@ def main():
                     inkling_predicted_error = latest_rec.get("predicted_error", 0.0)
         except: pass
 
+    # 🕒 INTELIGENCIA TEMPORAL (Ventana 4:00 AM - 11:00 AM)
+    # Basado en el análisis de hitos (EXP-090): El chip es más estable de madrugada.
+    hora_actual = datetime.now().hour
+    modo_matutino = (4 <= hora_actual < 11)
+    
+    if modo_matutino:
+        print(f"🌅 [MODO MATUTINO] Hora: {hora_actual}:00. Aumentando agresividad.")
+        # Aumentamos el margen de cambio y bajamos la exigencia de confianza
+        MAX_CHANGE = min(15, MAX_CHANGE + 2)
+        MIN_CONFIDENCE = max(1.0, MIN_CONFIDENCE - 1.0)
+        
     if avg_recent_error < 0.5:
         dynamic_max_change = min(10, MAX_CHANGE + 1)
         dynamic_min_confidence = max(1.0, MIN_CONFIDENCE - 0.5)
