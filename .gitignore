@@ -26,3 +26,13 @@ logs/
 .DS_Store
 Thumbs.db
 kyber-py/
+
+# Build artifacts Rust
+rust_stratum_proxy/target/
+rust_mlkem/target/
+tools/stratum_proxy/sv2-apps/
+# Respaldos locales
+*.bak_fluid
+*.bak_v2
+fase0b_inventario.txt
+auditoria_enjambre.txt
