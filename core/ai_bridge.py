@@ -16,6 +16,8 @@ from tools.teos_v2_integration import get_inkling2_decision
 # === EXP-088: Integración de Riesgo Cuántico y Análisis Frecuencial (PQ-FFT) ===
 # ==============================================================================
 ENABLE_PQ_FFT_MONITORING = True  # Bandera para activar/desactivar esta función
+PQ_FFT_THRESHOLD = 2.5  # ratio mag_pico/promedio; calibrar con tools/calibrate_pq_fft.py
+PQ_FFT_MODE = os.environ.get("PQ_FFT_MODE", "shadow")  # shadow | enforce
 
 try:
     from gym.quantum_chip_sim import compute_quantum_risk_score
@@ -117,8 +119,8 @@ def apply_quantum_defense(dynamic_max_change, dynamic_min_confidence, q_risk, th
 # ==============================================================================
 def check_pq_fft_health():
     """Analiza las últimas 2000 líneas de shares para detectar patrones zombis."""
-    if not ENABLE_PQ_FFT_MONITORING or not _HAS_PQ_FFT:
-        return False # No hay amenaza si está desactivado o no disponible
+    if not ENABLE_PQ_FFT_MONITORING:  # el sello ML-DSA ya no depende del puente Rust
+        return False, None  # No hay amenaza si está desactivado o no disponible
 
     import numpy as np
     from scipy.fft import fft, fftfreq
@@ -148,7 +150,7 @@ def check_pq_fft_health():
                 continue
 
         if len(timestamps) < 100:
-            return False # Insuficientes datos
+            return False, None  # Insuficientes datos
 
         # CORRECCIÓN: Línea completa y válida
         timestamps = np.sort(np.array(timestamps))
@@ -173,21 +175,33 @@ def check_pq_fft_health():
         mag_pico = float(magnitudes[pico_idx])
         promedio = float(np.mean(share_counts))
 
-        # Sello ML-KEM del diagnóstico
+        # Sello PQ del diagnóstico: ML-DSA-65 (FIPS 204) = integridad verificable.
+        # (El bloque ML-KEM anterior era código muerto: un KEM da confidencialidad,
+        #  no integridad, y su reporte nunca se usaba. Ver core/pq_verdict.py)
+        ratio = (mag_pico / promedio) if promedio > 0 else 0.0
+        _record = None
         try:
-            bridge = MLKEMBridge()
-            ek, dk = bridge.generar_par_claves()
-            reporte = {"status": "FRAUDE_DETECTADO" if mag_pico > (promedio * 2.5) else "NORMAL", "mag": mag_pico}
-            _, ct = bridge.encapsular(ek)
-            # (El ciphertext se genera, garantizando integridad del reporte interno)
-        except Exception:
-            pass # Fallo en cripto no debe detener el bridge
+            from core.pq_verdict import seal_verdict
+            _record = seal_verdict({
+                "check": "pq_fft_health",
+                "status": "FRAUDE_DETECTADO" if ratio > PQ_FFT_THRESHOLD else "NORMAL",
+                "mag_pico": mag_pico, "promedio": promedio, "ratio": ratio,
+                "threshold": PQ_FFT_THRESHOLD,
+                "window_lines": len(recent_lines),
+                "ts": datetime.now(timezone.utc).isoformat(),
+            })
+            _audit = ROOT / "data" / "processed" / "pq_fft_audit.jsonl"
+            _audit.parent.mkdir(parents=True, exist_ok=True)
+            with _audit.open("a", encoding="utf-8") as _f:
+                _f.write(json.dumps(_record) + "\n")
+        except Exception as _e:
+            print(f"⚠️ Sello PQ no emitido: {_e}")
 
-        return bool(mag_pico > (promedio * 2.5)) # Retorna True si hay anomalía
+        return bool(ratio > PQ_FFT_THRESHOLD), _record
 
     except Exception as e:
         print(f"⚠️ Error en chequeo PQ-FFT: {e}")
-        return False
+        return False, None
 # ==============================================================================
 
 def check_nonce_integrity():
@@ -196,7 +210,16 @@ def check_nonce_integrity():
     from pathlib import Path
     from collections import defaultdict
     
-    SECRET_KEY = b"T3OS_PROD_INTEGRITY_KEY_2026_DO_NOT_SHARE" # En prod real, usar variable de entorno
+    _sk_env = os.environ.get("T3OS_INTEGRITY_KEY")
+    if _sk_env:
+        SECRET_KEY = _sk_env.encode()
+    else:
+        _kf = Path.home() / ".t3os" / "keys" / "integrity.key"
+        _kf.parent.mkdir(parents=True, exist_ok=True)
+        if not _kf.exists():
+            _kf.write_bytes(os.urandom(32))
+            os.chmod(_kf, 0o600)
+        SECRET_KEY = _kf.read_bytes()
     ruta_datos = ROOT / "data" / "processed" / "pulse_series.jsonl"
     
     if not ruta_datos.exists():
@@ -320,8 +343,20 @@ def main():
     # EXP-088 v2: Nash — riesgo cuántico alto o AMENAZA FRECUENCIAL => modo defensivo
     pq_threat_detected = False
     try:
-        if ENABLE_PQ_FFT_MONITORING and _HAS_PQ_FFT:
-            pq_threat_detected = check_pq_fft_health()
+        if ENABLE_PQ_FFT_MONITORING:
+            pq_threat_detected, _pq_sealed = check_pq_fft_health()
+            if pq_threat_detected and PQ_FFT_MODE == "enforce":
+                from core.pq_verdict import verify_verdict
+                if _pq_sealed and verify_verdict(_pq_sealed):
+                    # Enforce: anomalía VERIFICADA sí modifica parámetros (antes solo etiquetaba el mood)
+                    dynamic_max_change, dynamic_min_confidence, _ = apply_quantum_defense(
+                        dynamic_max_change, dynamic_min_confidence, 1.0)
+                    bridge_mood = "DEFENSIVO-PQ (anomalía frecuencial VERIFICADA)"
+                else:
+                    print("🚨 [PQ-FFT] enforce: veredicto sin sello válido → señal ignorada (fail-closed)")
+                    pq_threat_detected = False
+            elif pq_threat_detected:
+                bridge_mood = "DEFENSIVO-PQ-SHADOW (anomalía detectada, solo telemetría)"
             
         if '_HAS_QUANTUM_SIM' in globals() and _HAS_QUANTUM_SIM:
             _q = compute_quantum_risk_score()
