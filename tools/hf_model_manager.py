@@ -23,7 +23,7 @@ def main():
     for task, desc in MISIONES:
         print(f"\n═══ MISIÓN: {desc} (task={task}) ═══")
         try:
-            models = list(api.list_models(task=task, sort="downloads",
+            models = list(api.list_models(pipeline_tag=task, sort="downloads",
                                           direction=-1, limit=15))
         except Exception as e:
             print(f"  ❌ búsqueda falló: {e}"); continue
