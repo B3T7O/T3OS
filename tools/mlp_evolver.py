@@ -184,16 +184,39 @@ def main():
     prob_te = 1 / (1 + np.exp(-np.clip(np.maximum(0, X_te_s @ W1 + b1) @ W2 + b2, -500, 500)))
     f1_new = evaluate(Y_te, prob_te)
 
-    f1_old = 0.0
+    # --- T3OS FIX: comparacion justa (ambos modelos sobre los MISMOS datos recientes) ---
+    f1_old_fair = 0.0
     if MODEL_PATH.exists():
         try:
-            old_report = json.loads(REPORT_PATH.read_text())
-            f1_old = old_report.get("metrics", {}).get("f1", 0.0)
-        except: pass
+            old_model = json.loads(MODEL_PATH.read_text())
+            _om = np.array(old_model["scaler_mean"])
+            _osd = np.array(old_model["scaler_std"]); _osd[_osd < 1e-8] = 1.0
+            X_te_old = (X_te - _om) / _osd
+            _W1, _b1 = np.array(old_model["W1"]), np.array(old_model["b1"])
+            _W2, _b2 = np.array(old_model["W2"]), np.array(old_model["b2"])
+            _prob = 1 / (1 + np.exp(-np.clip(np.maximum(0, X_te_old @ _W1 + _b1) @ _W2 + _b2, -500, 500)))
+            f1_old_fair = evaluate(Y_te, _prob)
+        except Exception as _e:
+            log(f"Modelo anterior no evaluable en datos nuevos ({_e}); se asume 0.0")
+            f1_old_fair = 0.0
 
-    log(f"F1 Actual: {f1_old:.3f} | F1 Nuevo: {f1_new:.3f}")
+    # Margen adaptativo con paciencia: 3 rechazos seguidos => margen 0
+    PATIENCE_FILE = BASE / "data" / "processed" / "evolver_patience.txt"
+    try:
+        rejects = int(PATIENCE_FILE.read_text().strip())
+    except Exception:
+        rejects = 0
+    margin = 0.0 if rejects >= 3 else 0.002
 
-    if f1_new > (f1_old + MIN_IMPROVEMENT) or not MODEL_PATH.exists():
+    log(f"F1 Nuevo: {f1_new:.3f} | F1 Actual (mismos datos): {f1_old_fair:.3f} | margen: {margin:.3f} | rechazos: {rejects}")
+
+    accepted = f1_new > (f1_old_fair + margin) or not MODEL_PATH.exists()
+    try:
+        PATIENCE_FILE.write_text("0" if accepted else str(rejects + 1))
+    except Exception:
+        pass
+
+    if accepted:
         log("🎉 ¡Evolución exitosa! Guardando nuevo modelo...")
         model = {
             "W1": W1.tolist(), "b1": b1.tolist(), "W2": W2.tolist(), "b2": b2.tolist(),
