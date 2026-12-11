@@ -11,7 +11,7 @@ from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes
 
 ROOT = Path(__file__).resolve().parent.parent
-TOKEN = "9297029656:AAGR371pY8w6_iXkBBNAta33FK7_r5Xx7vI" 
+TOKEN = ""  # token revocado por seguridad (bot archivado) 
 CHAT_ID = 7216380525 
 
 QI = "気"
