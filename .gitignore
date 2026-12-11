@@ -44,3 +44,4 @@ logs/
 data/processed/*.jsonl
 data/_archive/
 models/
+rust_mlkem/target/
