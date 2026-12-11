@@ -1,3 +1,12 @@
+# --- T3OS: candado de instancia unica ---
+import fcntl as _fcntl, sys as _sys
+try:
+    _lk = open('/tmp/t3os_mlp_evolver.lock', 'w')
+    _fcntl.flock(_lk, _fcntl.LOCK_EX | _fcntl.LOCK_NB)
+except (BlockingIOError, OSError):
+    _sys.exit(0)
+# --- fin candado ---
+
 import subprocess
 import sys
 #!/usr/bin/env python3
