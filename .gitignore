@@ -42,3 +42,4 @@ gym/state/
 logs/
 *.pid
 data/processed/*.jsonl
+data/_archive/

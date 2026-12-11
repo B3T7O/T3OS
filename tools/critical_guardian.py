@@ -30,6 +30,9 @@ def make_backup():
     
     for f in CRITICAL_FILES:
         if f.exists() and f.stat().st_size > 0:
+            if f.stat().st_size > 10 * 1024 * 1024:
+                print("  -> Omitido por tamano (>10MB): " + f.name)
+                continue
             shutil.copy2(f, current_backup / f.name)
             
     # Mantener solo los últimos 5 backups para no llenar el disco
