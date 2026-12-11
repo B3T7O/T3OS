@@ -46,3 +46,8 @@ data/_archive/
 models/
 rust_mlkem/target/
 *.bak_*
+
+# entornos virtuales: nunca en git
+.venv/
+venv/
+.venv_taproot/
