@@ -112,10 +112,11 @@ def apply_quantum_defense(dynamic_max_change, dynamic_min_confidence, q_risk, th
 # NUEVA FUNCIÓN: Análisis Frecuencial en Tiempo Real con Sello ML-KEM
 # ==============================================================================
 # ==============================================================================
-# [EXPERIMENTAL/SHADOW] Este módulo es de observación.
-# No bloquea decisiones ni garantiza integridad criptográfica en esta fase.
-# Para producción requiere: backend tiempo-constante, firma persistente (ML-DSA),
-# umbral calibrado estadísticamente, y ejecución dentro del entorno virtual correcto.
+# [PRODUCCIÓN-PQ] Sellado ML-DSA-65 (FIPS 204) sobre backend tiempo-constante
+# (pyca/cryptography >= 45). Modo shadow: telemetría firmada, no bloquea.
+# Modo enforce (PQ_FFT_MODE): solo veredictos con firma verificada activan la
+# defensa Nash — fail-closed. Umbral: PQ_FFT_THRESHOLD, calibrar con
+# tools/calibrate_pq_fft.py. Ejecución: systemd como usuario con .venv (run_bridge.sh).
 # ==============================================================================
 def check_pq_fft_health():
     """Analiza las últimas 2000 líneas de shares para detectar patrones zombis."""
