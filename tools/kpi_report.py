@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "data" / "processed"
 
 SOURCES = [
+    ("bitaxe_health_log.jsonl", ["temp", "error_pct", "j_per_th", "instability_prob"], "🩺 Salud y eficiencia (J/TH real)"),
     ("perfect_shares.jsonl",   ["temp", "freq", "shares", "interval"],          "🏆 Hitos (perfect shares)"),
     ("ai_bridge_log.jsonl",    ["new_freq"],                                     "🧠 Decisiones del Bridge"),
     ("shadow_evaluation.jsonl",["err", "error", "prob_v4", "prob_moe"],          "👻 Evaluador sombra"),
