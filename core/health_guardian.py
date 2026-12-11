@@ -30,6 +30,8 @@ def check_health():
         temp = float(live_data.get('temp', 0))
         voltage = float(live_data.get('coreVoltageActual', live_data.get('voltage', 0)))
         error = float(live_data.get('errorPercentage', 0))
+        power = float(live_data.get('power', 0))
+        hashrate = float(live_data.get('hashRate', 0))
         
         domains = live_data.get('hashrateMonitor', {}).get('asics', [{}])[0].get('domains', [0, 0, 0, 0])
         if len(domains) == 4 and sum(domains) > 0:
@@ -63,6 +65,9 @@ def check_health():
             "temp": temp,
             "voltage": voltage,
             "error_pct": round(error, 3),
+            "power_w": round(power, 2),
+            "hashrate_ghs": round(hashrate, 2),
+            "j_per_th": round(power * 1000 / hashrate, 2) if hashrate > 0 else None,
             "cv_pct": round(cv, 2),
             "instability_prob": round(prob, 4),
             "status": status
