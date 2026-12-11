@@ -43,3 +43,4 @@ logs/
 *.pid
 data/processed/*.jsonl
 data/_archive/
+models/
