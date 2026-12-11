@@ -227,7 +227,7 @@ def main():
         REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
         REPORT_PATH.write_text(json.dumps({
             "timestamp": datetime.now(timezone.utc).isoformat(),
-            "metrics": {"f1": f1_new}, "improvement": f1_new - f1_old
+            "metrics": {"f1": f1_new}, "improvement": f1_new - f1_old_fair
         }, indent=2))
     else:
         log("El modelo nuevo no superó al anterior. Manteniendo versión actual.")
