@@ -1,42 +1,26 @@
 #!/usr/bin/env python3
 """
-⚖️ JUICIO DE INKLING v1 (aproximado)
-Las recs viejas no tienen timestamp → reconstrucción:
-  - Se cuenta la cadena continua de ciclos recientes (~5-6 min) desde gym_progress.log
-  - Las últimas K recs se alinean a esos ciclos (1 rec por ciclo)
-  - Cada predicción se empareja con el error real (health log) más cercano a T+5min
-Líneas base a vencer: persistencia (último error real) y media fija.
-⚠️ Veredicto PRELIMINAR. El definitivo llega en 48h con recs instrumentadas.
+⚖️ JUICIO DE INKLING v2 — emparejamiento directo por timestamp.
+Solo usa recomendaciones instrumentadas (con "timestamp").
+Predicción hecha en T se contrasta con el error real más cercano a T+5min.
+Líneas base a vencer: persistencia (último error real antes de T) y media fija.
+Re-ejecutable en cualquier momento: cada ciclo de gym añade 1 rec (~5.5 min).
 """
-import json, statistics
+import json, statistics, bisect
 from pathlib import Path
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from collections import Counter
 
 ROOT = Path(__file__).resolve().parent.parent
 REC = ROOT / "data/processed/inkling_recommendations.jsonl"
 HEALTH = ROOT / "data/processed/bitaxe_health_log.jsonl"
-PROGRESS = ROOT / "gym/data/gym_progress.log"
 
 def parse_ts(v):
-    try: return datetime.fromisoformat(str(v))
-    except Exception: return None
-
-def contar_ciclos_recientes():
-    if not PROGRESS.exists(): return 0
-    times = []
-    for ln in PROGRESS.read_text(errors="ignore").splitlines():
-        try:
-            times.append(datetime.strptime(ln.split("]")[0].lstrip("["), "%H:%M:%S"))
-        except Exception: pass
-    if not times: return 0
-    K = 1
-    for i in range(len(times) - 1, 0, -1):
-        dt = (times[i] - times[i-1]).total_seconds()
-        if dt < 0: dt += 86400
-        if 240 <= dt <= 420: K += 1
-        else: break
-    return K
+    try:
+        d = datetime.fromisoformat(str(v))
+        return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+    except Exception:
+        return None
 
 def corr(a, b):
     if len(a) < 3: return 0.0
@@ -44,10 +28,14 @@ def corr(a, b):
     num = sum((x-ma)*(y-mb) for x, y in zip(a, b))
     da = sum((x-ma)**2 for x in a) ** 0.5
     db = sum((y-mb)**2 for y in b) ** 0.5
-    return num / (da*db) if da and db else 0.0
+    return num/(da*db) if da and db else 0.0
 
 def main():
-    recs = [json.loads(l) for l in REC.read_text().splitlines() if l.strip()]
+    recs = []
+    for l in REC.read_text().splitlines():
+        try: recs.append(json.loads(l))
+        except Exception: pass
+
     health = []
     for l in HEALTH.read_text(errors="ignore").splitlines():
         try:
@@ -57,45 +45,51 @@ def main():
                 health.append((ts, d["error_pct"]))
         except Exception: pass
     health.sort()
+    if not health:
+        print("❌ Health log vacío — no hay error real contra quien juzgar."); return
+    hts = [t for t, _ in health]
 
     acts = Counter(r.get("action", "?") for r in recs)
-    print(f"📋 Recs totales: {len(recs)} | distribución de acciones: {dict(acts)}")
-    if health:
-        print(f"📋 Health log: {len(health)} entradas ({health[0][0]:%m-%d %H:%M} → {health[-1][0]:%m-%d %H:%M})")
+    n_inst = sum(1 for r in recs if parse_ts(r.get("timestamp")))
+    print(f"📋 Recs: {len(recs)} totales | {n_inst} instrumentadas | acciones: {dict(acts)}")
+    print(f"📋 Health: {len(health)} entradas ({health[0][0]:%m-%d %H:%M} → {health[-1][0]:%m-%d %H:%M})\n")
 
-    K = min(contar_ciclos_recientes(), len(recs))
-    print(f"📋 Cadena continua de ciclos: {K} → juzgando las últimas {K} recs\n")
-
-    tz = health[-1][0].tzinfo if health else None
-    t_end = datetime.fromtimestamp(REC.stat().st_mtime)
-    if tz: t_end = t_end.replace(tzinfo=tz)
+    if n_inst == 0:
+        print("⚠️ Aún no hay recs instrumentadas (las viejas nacieron sin fecha).")
+        print("   El gym escribe 1 cada ~5.5 min → en ~2h habrá ~20, en 48h ~500.")
+        print("   Re-ejecuta este comando más tarde: la muestra crece sola.")
+        return
 
     pairs = []
-    for i in range(len(recs) - K, len(recs)):
-        r = recs[i]
-        t_pred = t_end - timedelta(minutes=5.5 * (len(recs) - 1 - i))
-        t_target = t_pred + timedelta(minutes=5)
-        cand = [(abs((ts - t_target).total_seconds()), e) for ts, e in health
-                if abs((ts - t_target).total_seconds()) <= 240]
-        if not cand: continue
-        _, real = min(cand)
-        prev = [e for ts, e in health if 0 <= (t_pred - ts).total_seconds() <= 1800]
-        pairs.append((r["predicted_error"], real, prev[-1] if prev else None, r.get("action", "?")))
+    for r in recs:
+        tp = parse_ts(r.get("timestamp"))
+        if tp is None: continue
+        tt = tp + timedelta(minutes=5)              # el error que pronosticó para ~5 min después
+        i = bisect.bisect_left(hts, tt)
+        real, best_dt = None, 10**9
+        for j in (i-1, i):
+            if 0 <= j < len(health):
+                dt = abs((health[j][0] - tt).total_seconds())
+                if dt <= 240 and dt < best_dt:
+                    best_dt, real = dt, health[j][1]
+        if real is None: continue
+        k = bisect.bisect_left(hts, tp) - 1         # último error real ANTES de la predicción
+        prev = health[k][1] if k >= 0 and (tp - health[k][0]).total_seconds() <= 1800 else None
+        pairs.append((r["predicted_error"], real, prev, r.get("action", "?")))
 
-    if len(pairs) < 8:
-        print(f"⚠️ Solo {len(pairs)} pares emparejables → muestra insuficiente hoy.")
-        print("   El juicio DEFINITIVO llega en 48h con las recs instrumentadas (Bloque 1).")
-        return
+    if len(pairs) < 20:
+        print(f"⚠️ {len(pairs)} pares emparejados (mínimo 20 para juzgar con honor).")
+        print("   Vuelve a ejecutar en un par de horas."); return
 
     P = [p[0] for p in pairs]; R = [p[1] for p in pairs]
     mae_i = statistics.mean(abs(p - r) for p, r, _, _ in pairs)
     mae_m = statistics.mean(abs(statistics.mean(R) - r) for r in R)
-    pers = [(p, r, pv) for p, r, pv, _ in pairs if pv is not None]
-    mae_p = statistics.mean(abs(pv - r) for _, r, pv in pers) if pers else None
+    pers = [(pv, r) for _, r, pv, _ in pairs if pv is not None]
+    mae_p = statistics.mean(abs(pv - r) for pv, r in pers) if pers else None
 
-    print(f"── Resultados sobre {len(pairs)} pares ──")
-    print(f"   Error real medio:       {statistics.mean(R):.3f}%")
-    print(f"   Predicho medio Inkling: {statistics.mean(P):.3f}%")
+    print(f"── Resultados sobre {len(pairs)} pares instrumentados ──")
+    print(f"   Error real medio:        {statistics.mean(R):.3f}%")
+    print(f"   Predicho medio Inkling:  {statistics.mean(P):.3f}%")
     print(f"   Correlación pred-vs-real: {corr(P, R):+.3f}")
     print(f"   MAE Inkling:      {mae_i:.4f}")
     if mae_p is not None:
@@ -106,20 +100,16 @@ def main():
     for p, r, pv, a in pairs[-5:]:
         print(f"   {p:.3f} → {r:.3f}  ({a})")
 
-    print("\n═══ VEREDICTO PRELIMINAR ═══")
+    print("\n═══ VEREDICTO ═══")
     gana_p = mae_p is not None and mae_i < mae_p
     gana_m = mae_i < mae_m
     r_c = corr(P, R)
     if r_c >= 0.4 and gana_p and gana_m:
-        print("🏆 ASCENSO: tiene señal real y vence a ambas líneas base.")
-        print("   → Merece dientes en el Bridge (los implementamos cuando confirmes).")
+        print("🏆 ASCENSO: señal real + vence ambas líneas base → merece dientes en el Bridge.")
     elif r_c >= 0.4 or (gana_p and gana_m):
-        print("🟡 SEÑAL PARCIAL: acierta algo pero no domina ambas bases.")
-        print("   → Seguir como testigo 48h con datos instrumentados y re-juzgar.")
+        print("🟡 SEÑAL PARCIAL: acierta algo, no domina todo → acumular más y re-juzgar.")
     else:
-        print("🔴 SIN SEÑAL: no vence ni a la persistencia ni a la media.")
-        print("   → Decorativo confirmado: jubilación con honores de testigo,")
-        print("     o re-entrenamiento (Fase C2) antes de cualquier ascenso.")
+        print("🔴 SIN SEÑAL: no vence ni a persistencia ni a media → testigo, no consejero.")
 
 if __name__ == "__main__":
     main()
