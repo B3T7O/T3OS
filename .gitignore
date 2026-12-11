@@ -36,3 +36,9 @@ tools/stratum_proxy/sv2-apps/
 *.bak_v2
 fase0b_inventario.txt
 auditoria_enjambre.txt
+
+# --- Estado runtime (no es código) ---
+gym/state/
+logs/
+*.pid
+data/processed/*.jsonl

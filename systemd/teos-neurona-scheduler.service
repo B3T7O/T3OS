@@ -1,3 +1,4 @@
+# /etc/systemd/system/teos-neurona-scheduler.service
 [Unit]
 Description=TEOS NEURONA NEXUS - Planificador de aprendizaje
 Wants=network-online.target
@@ -6,7 +7,7 @@ After=network-online.target teos-nexus-collector.service
 [Service]
 Type=simple
 User=hp_lapto1234
-WorkingDirectory=/home/hp_lapto1234/teos-neurona-nexus
+WorkingDirectory=/home/hp_lapto1234/T3OS
 ExecStart=/usr/bin/python3 -u -m core.scheduler
 Restart=on-failure
 RestartSec=10
@@ -15,3 +16,13 @@ StandardError=journal
 
 [Install]
 WantedBy=multi-user.target
+
+# /etc/systemd/system/teos-neurona-scheduler.service.d/override.conf
+[Service]
+Environment="BITAXE_IP=192.168.18.45"
+
+# /etc/systemd/system/teos-neurona-scheduler.service.d/venv.conf
+[Service]
+User=hp_lapto1234
+ExecStart=
+ExecStart=/home/hp_lapto1234/T3OS/.venv/bin/python -u -m core.scheduler

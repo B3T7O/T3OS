@@ -1,0 +1,15 @@
+# /etc/systemd/system/teos-gym.service
+[Unit]
+Description=TEOS - Gym Loop (Gemelo Digital y Aprendizaje)
+After=network.target
+
+[Service]
+Type=simple
+User=hp_lapto1234
+WorkingDirectory=/home/hp_lapto1234/T3OS
+ExecStart=/home/hp_lapto1234/T3OS/venv/bin/python3 -u gym/loop_main.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
