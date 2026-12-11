@@ -1,0 +1,14 @@
+# /etc/systemd/system/t3os-gym.service
+[Unit]
+Description=T3OS Gym Loop
+After=network-online.target
+
+[Service]
+Type=simple
+User=hp_lapto1234
+WorkingDirectory=/home/hp_lapto1234/T3OS
+ExecStart=/bin/bash gym/gym_loop.sh
+Restart=no
+
+[Install]
+WantedBy=multi-user.target

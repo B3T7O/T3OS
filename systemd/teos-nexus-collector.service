@@ -1,3 +1,4 @@
+# /etc/systemd/system/teos-nexus-collector.service
 [Unit]
 Description=TEOS NEURONA NEXUS - Captura Bitaxe
 After=network-online.target
@@ -6,7 +7,7 @@ Wants=network-online.target
 [Service]
 Type=simple
 User=hp_lapto1234
-WorkingDirectory=/home/hp_lapto1234/teos-neurona-nexus
+WorkingDirectory=/home/hp_lapto1234/T3OS
 ExecStart=/usr/bin/python3 -u -m core.collector
 Restart=always
 RestartSec=10
@@ -14,3 +15,13 @@ TimeoutStopSec=20
 
 [Install]
 WantedBy=multi-user.target
+
+# /etc/systemd/system/teos-nexus-collector.service.d/override.conf
+[Service]
+Environment="BITAXE_IP=192.168.18.45"
+
+# /etc/systemd/system/teos-nexus-collector.service.d/venv.conf
+[Service]
+User=hp_lapto1234
+ExecStart=
+ExecStart=/home/hp_lapto1234/T3OS/.venv/bin/python -u -m core.collector

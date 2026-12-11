@@ -1,0 +1,15 @@
+# /etc/systemd/system/teos-telegram-bot.service
+[Unit]
+Description=TEOS - Telegram Bot (Command Center)
+After=network.target
+
+[Service]
+Type=simple
+User=hp_lapto1234
+WorkingDirectory=/home/hp_lapto1234/T3OS
+ExecStart=/home/hp_lapto1234/T3OS/venv/bin/python3 tools/telegram_t3os.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

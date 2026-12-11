@@ -1,0 +1,24 @@
+# /etc/systemd/system/teos-latency-sniper.service
+[Unit]
+Description=TEOS - Latency Sniper (Monitoreo Continuo de Bloques)
+After=network.target
+
+[Service]
+Type=simple
+User=hp_lapto1234
+WorkingDirectory=/home/hp_lapto1234/T3OS
+ExecStart=/usr/bin/python3 /home/hp_lapto1234/T3OS/tools/latency_sniper_rt.py
+StandardOutput=journal
+StandardError=journal
+Restart=always
+RestartSec=30s
+MemoryMax=100M
+
+[Install]
+WantedBy=multi-user.target
+
+# /etc/systemd/system/teos-latency-sniper.service.d/venv.conf
+[Service]
+User=hp_lapto1234
+ExecStart=
+ExecStart=/home/hp_lapto1234/T3OS/.venv/bin/python /home/hp_lapto1234/T3OS/tools/latency_sniper_rt.py
