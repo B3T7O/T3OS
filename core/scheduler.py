@@ -62,14 +62,14 @@ def main():
                 traceback.print_exc()
             try:
                 pass  # movido a scheduler_lite: run_bitaxe_control()
-                _evo_record("bitaxe_control", "ok", "ejecutado por scheduler")
+                _evo_record("bitaxe_control", "omitido", "ahora es servicio dedicado: t3os-safety-brake")
             except Exception:
                 print("Error en la comprobación Bitaxe (sin aplicar cambios):")
                 traceback.print_exc()
 
             try:
                 pass  # movido a scheduler_lite: run_pulse_series()
-                _evo_record("pulse_series", "ok", "serie temporal actualizada")
+                _evo_record("pulse_series", "omitido", "no ejecutado: scheduler_lite nunca se conecto")
             except Exception as e:
                 _evo_record("pulse_series", "failed", f"error: {e}")
 
