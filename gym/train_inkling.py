@@ -8,6 +8,7 @@ import json
 import numpy as np
 from pathlib import Path
 from datetime import datetime, timezone
+from datetime import datetime as _dt, timezone as _tz
 
 BASE = Path(__file__).resolve().parent.parent
 DATA_FILE = BASE / "gym/data/ultimate_nutrition.jsonl"
@@ -160,7 +161,7 @@ def main():
         else:
             rec_action, rec_conf = "MANTENER", "MEDIA"
         
-        rec_data = {"action": rec_action, "confidence": rec_conf, "predicted_error": pred_error}
+        rec_data = {"timestamp": _dt.now(_tz.utc).isoformat(), "action": rec_action, "confidence": rec_conf, "predicted_error": pred_error}
         rec_path = Path("data/processed/inkling_recommendations.jsonl")
         rec_path.parent.mkdir(exist_ok=True)
         with open(rec_path, "a") as f:
