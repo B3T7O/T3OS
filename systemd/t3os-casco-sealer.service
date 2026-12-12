@@ -1,0 +1,10 @@
+[Unit]
+Description=T3OS Casco Sealer - sellado ML-DSA de eventos del proxy stratum
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=hp_lapto1234
+Group=hp_lapto1234
+WorkingDirectory=/home/hp_lapto1234/T3OS
+ExecStart=/home/hp_lapto1234/T3OS/.venv/bin/python /home/hp_lapto1234/T3OS/tools/seal_casco_events.py
