@@ -3,6 +3,8 @@ Description=T3OS Stratum Proxy (Rust) - El Casco: valida prevhash contra la red 
 After=network-online.target
 
 [Service]
+User=hp_lapto1234
+Group=hp_lapto1234
 WorkingDirectory=/home/hp_lapto1234/T3OS/rust_stratum_proxy
 ExecStart=/home/hp_lapto1234/T3OS/rust_stratum_proxy/target/release/rust_stratum_proxy
 Restart=always
