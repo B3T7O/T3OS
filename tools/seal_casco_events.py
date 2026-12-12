@@ -67,8 +67,8 @@ def main() -> int:
             "n_lines": len(lote),
             "batch_sha256": lote_hash,
             "prev_batch_sha256": state["last_hash"],
-            "sig": base64.b64encode(ident.sign(lote_hash + state["last_hash"]).encode()
-                                    if False else ident.sign((lote_hash + state["last_hash"]).encode())).decode(),
+            "sig": base64.b64encode(
+                ident.sign((lote_hash + state["last_hash"]).encode())).decode(),
         }
         with SEALS.open("a", encoding="utf-8") as f:
             f.write(json.dumps(record) + "\n")
