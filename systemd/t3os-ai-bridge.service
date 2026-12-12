@@ -1,12 +1,15 @@
 [Unit]
-Description=T3OS AI Bridge - cerebro primario (Inkling2 + enjambre fallback)
+Description=T3OS AI Bridge (venv + usuario, no root)
 After=network-online.target
 
 [Service]
+Type=simple
+User=hp_lapto1234
+Group=hp_lapto1234
 WorkingDirectory=/home/hp_lapto1234/T3OS
-ExecStart=/usr/bin/python3 -u -c "import sys; sys.path.insert(0,'/home/hp_lapto1234/T3OS'); from core.ai_bridge import main; main()"
+ExecStart=/home/hp_lapto1234/T3OS/run_bridge.sh
 Restart=always
-RestartSec=15
+RestartSec=10
 
 [Install]
 WantedBy=multi-user.target
