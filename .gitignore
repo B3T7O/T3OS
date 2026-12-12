@@ -43,7 +43,7 @@ logs/
 *.pid
 data/processed/*.jsonl
 data/_archive/
-models/
+models/*
 rust_mlkem/target/
 *.bak_*
 
@@ -51,3 +51,5 @@ rust_mlkem/target/
 .venv/
 venv/
 .venv_taproot/
+!models/agents/
+models/agents/diario/
