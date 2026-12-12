@@ -13,12 +13,17 @@
 4. Anclas de claves PQ en git (docs/PQ_KEY_ANCHORS.md) — anti re-sello fraudulento
 5. ufw activo: 3333 solo desde 172.16.0.0/12 (WSL-NAT), OpenSSH; docs/FIREWALL.md
 
-## Pendiente
-1. ENFORCE: chequear ratios diurnos (bloque python en el chat) → si n>=30 y max<1.2,
-   crear systemd/t3os-ai-bridge.service.d/enforce.conf con Environment=PQ_FFT_MODE=enforce
-2. Rotación de proxy_events.jsonl (~7 MB/día; el sellador detecta truncado y se niega)
-3. rust_mlkem/ (jubilar vs fallback) y XMSS del gym (educativo)
-4. Futuro: pq_armor → canal Stratum si algún día hay nodo propio (hoy: pool público,
+## Pendiente (actualizado tras flip a ENFORCE — commit 9be2f8a)
+1. ✅ ENFORCE ACTIVO (Environment=PQ_FFT_MODE=enforce verificado) — Nash bloquea con
+   veredicto ML-DSA verificado; fail-closed ante sello inválido
+2. Backup cifrado de claves: ~/t3os_keys_backup_YYYYMMDD.enc (openssl aes-256-pbkdf2)
+   → copiar FUERA de la máquina; repetir al crear identidades nuevas
+3. Rotación de proxy_events.jsonl (~7 MB/día; sellador se niega ante truncado — diseñar
+   procedimiento: sellar final → archivar events+seals+state → cadena nueva)
+4. Alertas Telegram: notificar DEFENSIVO-PQ, fallos de sello, servicios caídos
+5. Archivar rust_mlkem/ + pq_integration/ (huérfanos desde el desacople del gate);
+   XMSS del gym se queda (educativo)
+6. Futuro: pq_armor → canal Stratum si algún día hay nodo propio (hoy: pool público,
    El Casco ya valida prevhash = integridad del tramo pool)
 
 ## Verificación rápida de salud
