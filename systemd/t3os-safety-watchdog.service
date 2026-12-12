@@ -1,0 +1,14 @@
+[Unit]
+Description=T3OS Safety Watchdog - vigilancia termica continua
+After=network-online.target
+
+[Service]
+User=hp_lapto1234
+Group=hp_lapto1234
+WorkingDirectory=/home/hp_lapto1234/T3OS
+ExecStart=/home/hp_lapto1234/T3OS/.venv/bin/python -u -c "import sys; sys.path.insert(0,'/home/hp_lapto1234/T3OS'); from tools.overclock_watchdog import main; main()"
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+[Unit]
+Description=T3OS Safety Brake - freno de emergencia Bitaxe
+After=network-online.target
+
+[Service]
+User=hp_lapto1234
+Group=hp_lapto1234
+WorkingDirectory=/home/hp_lapto1234/T3OS
+ExecStart=/home/hp_lapto1234/T3OS/.venv/bin/python -u -c "import sys; sys.path.insert(0,'/home/hp_lapto1234/T3OS'); from core.bitaxe_control import main; main()"
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
