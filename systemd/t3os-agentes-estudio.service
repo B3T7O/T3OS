@@ -1,0 +1,8 @@
+[Unit]
+Description=T3OS Agentes - ciclo de estudio
+[Service]
+Type=oneshot
+User=hp_lapto1234
+Group=hp_lapto1234
+WorkingDirectory=/home/hp_lapto1234/T3OS
+ExecStart=/home/hp_lapto1234/T3OS/models/agents/estudiar_noche.sh
