@@ -17,5 +17,5 @@ if pgrep -f "tools/bot_listener.py" >/dev/null 2>&1; then
   echo "[$(date '+%F %T')] oyente vivo (pid $(pgrep -f tools/bot_listener.py | head -1))"
 else
   echo "[$(date '+%F %T')] oyente CAIDO - reviviendo..."
-  nohup python3 tools/bot_listener.py >> gym/logs/bot_listener.log 2>&1 &
+# bot movido a systemd (t3os-bot-listener) — no relanzar >> gym/logs/bot_listener.log 2>&1 &
 fi
