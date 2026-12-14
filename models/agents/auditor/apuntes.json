@@ -1,0 +1,295 @@
+[
+  {
+    "ts": "2026-12-14T03:46:38.898807+00:00",
+    "estudio": "dia1_cuantica",
+    "lente": "auditor",
+    "matematico": "recalculo independiente",
+    "temas": [
+      "Planck-Einstein",
+      "Schrodinger (caja 1D)",
+      "Regla de Born",
+      "Incertidumbre",
+      "Dirac",
+      "Bits vs Qubits",
+      "Efecto tunel",
+      "Bohr",
+      "Doble rendija (interferencia)",
+      "QED/QCD"
+    ],
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T03:52:19.080886+00:00",
+    "estudio": "dia2_relatividad",
+    "lente": "auditor",
+    "enfoque": "recalculo independiente",
+    "temas": [
+      "Velocidad de la luz",
+      "Dilatacion temporal",
+      "Contraccion de longitud",
+      "E=mc2",
+      "Energia-momento (E2=p2c2+m2c4)",
+      "Adicion de velocidades",
+      "Paradoja de los gemelos",
+      "Doppler relativista",
+      "Energia cinetica relativista",
+      "GPS (relatividad practica)"
+    ],
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T05:23:15.469259+00:00",
+    "estudio": "dia3_cuantica_profunda",
+    "lente": "auditor",
+    "enfoque": "recalculo independiente",
+    "temas": [
+      "Hidrogeno (atomos/electrones/luz)",
+      "Normalizacion |psi|^2 (pozo infinito)",
+      "Oscilador armonico cuantico",
+      "Conmutador [x,p]=ihbar",
+      "Evolucion U(t) (Rabi)",
+      "Esfera de Bloch (qubit)",
+      "Entrelazamiento (Bell)",
+      "Tunel en transistor (oxido de puerta)",
+      "Efecto fotoelectrico (Einstein)",
+      "Dirac profundo (antiparticulas, limite c)"
+    ],
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T05:26:17.256901+00:00",
+    "estudio": "dia4_integrales",
+    "lente": "auditor",
+    "enfoque": "recalculo independiente",
+    "temas": [
+      "Integral simple (Riemann): int_0^pi sin(x) = 2",
+      "Teorema fundamental: int 3x^2 [1,4] = 4^3-1^3 = 63",
+      "Integral doble: int int e^-(x2+y2) = pi",
+      "Gaussiana en coordenadas polares (el jacobiano r hace el truco)",
+      "Triple integral: volumen esfera unitaria = 4pi/3 (Monte Carlo)",
+      "Integral cuadruple: int e^-(x2+y2+z2+w2) = pi^2",
+      "Teorema de la divergencia: flujo de F=(x,y,z) = 3V = 4pi",
+      "Transformada de Laplace: L{e^-2t}(s=3) = 1/5",
+      "Teorema de residuos: int dx/(1+x2) = pi (polos en +/-i)",
+      "Integral cuantica (Fresnel/Feynman): int e^-(1+i)x2 = sqrt(pi/(1+i))"
+    ],
+    "confianza_media": 0.9
+  },
+  {
+    "ts": "2026-12-14T05:31:57.143325+00:00",
+    "estudio": "dia4_integrales",
+    "lente": "auditor",
+    "enfoque": "recalculo independiente",
+    "temas": [
+      "Integral simple (punto medio): int_0^pi sin(x) = 2",
+      "Teorema fundamental: int 3x^2 [1,4] = 4^3-1^3 = 63",
+      "Integral doble: int int e^-(x2+y2) = pi",
+      "Gaussiana en polares (el jacobiano r hace el truco)",
+      "Triple integral: volumen esfera = 4pi/3 (Monte Carlo)",
+      "Integral cuadruple: int e^-(x2+y2+z2+w2) = pi^2",
+      "Teorema de la divergencia: integral de div F en bola = 4pi",
+      "Transformada de Laplace: L{e^-2t}(s=3) = 1/5",
+      "Teorema de residuos: int dx/(1+x2) = pi (polos en +/-i)",
+      "Integral cuantica (Fresnel/Feynman)"
+    ],
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:09:32.465790-05:00",
+    "estudio": "dia3_cuantica_profunda",
+    "lente": "auditor",
+    "datos": {
+      "recalculado": true,
+      "delta_cero": true,
+      "veredicto": "HONESTO"
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:09:32.951481-05:00",
+    "estudio": "dia4_integrales",
+    "lente": "auditor",
+    "datos": {
+      "recalculado": true,
+      "delta_cero": true,
+      "veredicto": "HONESTO"
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:09:33.493966-05:00",
+    "estudio": "dia5_conjeturas",
+    "lente": "auditor",
+    "datos": {
+      "recalculado": true,
+      "delta_cero": true,
+      "veredicto": "HONESTO"
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:53.361575-05:00",
+    "estudio": "dia11_qed_qcd",
+    "lente": "auditor",
+    "datos": {
+      "recalculado": true,
+      "delta_cero": true,
+      "veredicto": "HONESTO"
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:53.487659-05:00",
+    "estudio": "dia13_transistores",
+    "lente": "auditor",
+    "datos": {
+      "recalculado": true,
+      "delta_cero": true,
+      "veredicto": "HONESTO"
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:53.595331-05:00",
+    "estudio": "dia14_qubits_algoritmos",
+    "lente": "auditor",
+    "datos": {
+      "recalculado": true,
+      "delta_cero": true,
+      "veredicto": "HONESTO"
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:53.833574-05:00",
+    "estudio": "dia6_funciones_especiales",
+    "lente": "auditor",
+    "datos": {
+      "recalculado": true,
+      "delta_cero": true,
+      "veredicto": "HONESTO"
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:54.343092-05:00",
+    "estudio": "dia7_riemann_estadistica",
+    "lente": "auditor",
+    "datos": {
+      "recalculado": true,
+      "delta_cero": true,
+      "veredicto": "HONESTO"
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:54.426239-05:00",
+    "estudio": "dia8_algebra_estructuras",
+    "lente": "auditor",
+    "datos": {
+      "recalculado": true,
+      "delta_cero": true,
+      "veredicto": "HONESTO"
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:54.515145-05:00",
+    "estudio": "dia9_no_conmutativa",
+    "lente": "auditor",
+    "datos": {
+      "recalculado": true,
+      "delta_cero": true,
+      "veredicto": "HONESTO"
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:54.588550-05:00",
+    "estudio": "dia10_grafos",
+    "lente": "auditor",
+    "datos": {
+      "recalculado": true,
+      "delta_cero": true,
+      "veredicto": "HONESTO"
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:54.669533-05:00",
+    "estudio": "dia12_fisica_continua",
+    "lente": "auditor",
+    "datos": {
+      "recalculado": true,
+      "delta_cero": true,
+      "veredicto": "HONESTO"
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:54.748206-05:00",
+    "estudio": "dia15_rust",
+    "lente": "auditor",
+    "datos": {
+      "recalculado": true,
+      "delta_cero": true,
+      "veredicto": "HONESTO"
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:54.842509-05:00",
+    "estudio": "dia16_assembly",
+    "lente": "auditor",
+    "datos": {
+      "recalculado": true,
+      "delta_cero": true,
+      "veredicto": "HONESTO"
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:54.943113-05:00",
+    "estudio": "dia17_quake3",
+    "lente": "auditor",
+    "datos": {
+      "recalculado": true,
+      "delta_cero": true,
+      "veredicto": "HONESTO"
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:55.024875-05:00",
+    "estudio": "dia18_llms_abliteration",
+    "lente": "auditor",
+    "datos": {
+      "recalculado": true,
+      "delta_cero": true,
+      "veredicto": "HONESTO"
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:55.125280-05:00",
+    "estudio": "dia19_enjambres",
+    "lente": "auditor",
+    "datos": {
+      "recalculado": true,
+      "delta_cero": true,
+      "veredicto": "HONESTO"
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:55.206882-05:00",
+    "estudio": "dia20_singularidad",
+    "lente": "auditor",
+    "datos": {
+      "recalculado": true,
+      "delta_cero": true,
+      "veredicto": "HONESTO"
+    },
+    "confianza_media": 1.0
+  }
+]

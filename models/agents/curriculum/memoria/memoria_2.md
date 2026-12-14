@@ -1,0 +1,14 @@
+## dia3_cuantica_profunda — AG-2 — 2026-12-14 00:47:59
+## dia11_qed_qcd — AG-2 — 2026-12-14 00:48:00
+## dia14_qubits_algoritmos — AG-2 — 2026-12-14 00:48:00
+## dia6_funciones_especiales — AG-2 — 2026-12-14 00:48:01
+## dia9_no_conmutativa — AG-2 — 2026-12-14 00:48:02
+## dia3_cuantica_profunda — AG-2 — 2026-12-14 00:54:56
+## dia13_transistores — AG-2 — 2026-12-14 00:54:56
+## dia4_integrales — AG-2 — 2026-12-14 00:54:57
+## dia5_conjeturas — AG-2 — 2026-12-14 00:54:57
+## dia6_funciones_especiales — AG-2 — 2026-12-14 00:54:58
+## dia8_algebra_estructuras — AG-2 — 2026-12-14 00:54:58
+## dia10_grafos — AG-2 — 2026-12-14 00:54:59
+## dia15_rust — AG-2 — 2026-12-14 00:54:59
+## dia18_llms_abliteration — AG-2 — 2026-12-14 00:55:01

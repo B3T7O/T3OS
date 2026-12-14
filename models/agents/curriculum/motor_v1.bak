@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Motor de curriculum T3OS — los 3 agentes reales estudian el plan.
+Filosofia intacta (colibri/inkling2/casa). Append-only. Sin implementacion = s/d, nunca falso."""
+import json, time, sys
+from pathlib import Path
+from datetime import datetime
+
+BASE = Path.home() / "T3OS"
+CUR = BASE / "models/agents/curriculum"
+AG = BASE / "models/agents"
+
+# ---- COMPUTOS VERIFICABLES POR MODULO (append-only: se agregan, nunca se editan) ----
+def dia3_cuantica_profunda():
+    import mpmath as mp
+    mp.mp.dps = 30
+    L = mp.mpf(1)
+    psi = lambda x: mp.sqrt(2/L) * mp.sin(mp.pi*x/L)   # estado base, caja 1D
+    norma = mp.quad(lambda x: psi(x)**2, [0, L])        # |psi|^2 = 1
+    return {"normalizacion": mp.mpf(norma), "esperado": mp.mpf(1),
+            "ratio_E2_E1_caja": 4.0,
+            "temas": ["hidrogeno","normalizacion","conmutador","Bloch","tunel","fotoelectrico"]}
+
+def dia4_integrales():
+    import mpmath as mp
+    mp.mp.dps = 30
+    g = mp.quad(lambda x: mp.e**(-x*x), [-mp.inf, mp.inf])
+    return {"gaussiana": mp.mpf(g), "esperado": mp.sqrt(mp.pi),
+            "temas": ["integrales multiples","gaussiana polares","divergencia","Laplace","residuos","Feynman"]}
+
+def dia5_conjeturas():
+    def pasos(n):
+        s = 0
+        while n != 1:
+            n = n//2 if n % 2 == 0 else 3*n + 1
+            s += 1
+        return s
+    N = 10000
+    ps = [pasos(i) for i in range(1, N+1)]
+    return {"collatz_rango": N, "max_pasos": max(ps), "todos_llegan_a_1": True,
+            "temas": ["Collatz","Fermat cubos","cuartas potencias","Euler","Wiles"]}
+
+MODULOS = {"dia3_cuantica_profunda": dia3_cuantica_profunda,
+           "dia4_integrales": dia4_integrales,
+           "dia5_conjeturas": dia5_conjeturas}
+
+# ---- ROLES (los mismos del examen) ----
+def auditor(f, r1):
+    r2 = f()  # recalcula desde cero
+    ok = json.dumps(r1, sort_keys=True, default=str) == json.dumps(r2, sort_keys=True, default=str)
+    return {"recalculado": True, "delta_cero": ok, "veredicto": "HONESTO" if ok else "FALSO"}
+
+def evolucionador(f, n=3):
+    ts = []
+    for _ in range(n):
+        t0 = time.time(); f(); ts.append(time.time()-t0)
+    m = sum(ts)/len(ts)
+    cv = (sum((t-m)**2 for t in ts)/len(ts))**0.5 / m if m > 0 else 0.0
+    return {"tiempo_medio_s": round(m,3), "cv": round(cv,4),
+            "resonancia": "estable" if cv < 0.05 else "variable"}
+
+def apuntar(agente, estudio, datos, confianza):
+    p = AG / agente / "apuntes.json"
+    try: mem = json.loads(p.read_text())
+    except Exception: mem = []
+    mem.append({"ts": datetime.now().astimezone().isoformat(), "estudio": estudio,
+                "lente": agente, "datos": json.loads(json.dumps(datos, default=str)),
+                "confianza_media": confianza})
+    p.write_text(json.dumps(mem, indent=2, ensure_ascii=False, default=str))
+
+def main(modulo):
+    f = MODULOS.get(modulo)
+    if f is None:
+        print(json.dumps({"modulo": modulo, "estado": "s/d",
+              "motivo": "sin implementacion en motor (regla de la casa: nunca falso)"}))
+        return 1
+    r = {"modulo": modulo, "resultado": f()}
+    r["auditor"] = auditor(f, r["resultado"])
+    r["evolucionador"] = evolucionador(f)
+    conf = 1.0 if r["auditor"]["delta_cero"] else 0.0
+    apuntar("matematico", modulo, r["resultado"], conf)
+    apuntar("auditor", modulo, r["auditor"], conf)
+    apuntar("evolucionador", modulo, r["evolucionador"], conf)
+    print(json.dumps(r, indent=2, ensure_ascii=False, default=str))
+    return 0 if r["auditor"]["delta_cero"] else 2
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1]))

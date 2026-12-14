@@ -1,0 +1,475 @@
+[
+  {
+    "ts": "2026-12-14T03:46:38.898807+00:00",
+    "estudio": "dia1_cuantica",
+    "lente": "matematico",
+    "matematico": "ratios y series exactas",
+    "temas": [
+      "Planck-Einstein",
+      "Schrodinger (caja 1D)",
+      "Regla de Born",
+      "Incertidumbre",
+      "Dirac",
+      "Bits vs Qubits",
+      "Efecto tunel",
+      "Bohr",
+      "Doble rendija (interferencia)",
+      "QED/QCD"
+    ],
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T03:52:19.080886+00:00",
+    "estudio": "dia2_relatividad",
+    "lente": "matematico",
+    "enfoque": "ratios y series exactas",
+    "temas": [
+      "Velocidad de la luz",
+      "Dilatacion temporal",
+      "Contraccion de longitud",
+      "E=mc2",
+      "Energia-momento (E2=p2c2+m2c4)",
+      "Adicion de velocidades",
+      "Paradoja de los gemelos",
+      "Doppler relativista",
+      "Energia cinetica relativista",
+      "GPS (relatividad practica)"
+    ],
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T05:23:15.469259+00:00",
+    "estudio": "dia3_cuantica_profunda",
+    "lente": "matematico",
+    "enfoque": "ratios y series exactas",
+    "temas": [
+      "Hidrogeno (atomos/electrones/luz)",
+      "Normalizacion |psi|^2 (pozo infinito)",
+      "Oscilador armonico cuantico",
+      "Conmutador [x,p]=ihbar",
+      "Evolucion U(t) (Rabi)",
+      "Esfera de Bloch (qubit)",
+      "Entrelazamiento (Bell)",
+      "Tunel en transistor (oxido de puerta)",
+      "Efecto fotoelectrico (Einstein)",
+      "Dirac profundo (antiparticulas, limite c)"
+    ],
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T05:26:17.256901+00:00",
+    "estudio": "dia4_integrales",
+    "lente": "matematico",
+    "enfoque": "ratios y series exactas",
+    "temas": [
+      "Integral simple (Riemann): int_0^pi sin(x) = 2",
+      "Teorema fundamental: int 3x^2 [1,4] = 4^3-1^3 = 63",
+      "Integral doble: int int e^-(x2+y2) = pi",
+      "Gaussiana en coordenadas polares (el jacobiano r hace el truco)",
+      "Triple integral: volumen esfera unitaria = 4pi/3 (Monte Carlo)",
+      "Integral cuadruple: int e^-(x2+y2+z2+w2) = pi^2",
+      "Teorema de la divergencia: flujo de F=(x,y,z) = 3V = 4pi",
+      "Transformada de Laplace: L{e^-2t}(s=3) = 1/5",
+      "Teorema de residuos: int dx/(1+x2) = pi (polos en +/-i)",
+      "Integral cuantica (Fresnel/Feynman): int e^-(1+i)x2 = sqrt(pi/(1+i))"
+    ],
+    "confianza_media": 0.9
+  },
+  {
+    "ts": "2026-12-14T05:31:57.143325+00:00",
+    "estudio": "dia4_integrales",
+    "lente": "matematico",
+    "enfoque": "ratios y series exactas",
+    "temas": [
+      "Integral simple (punto medio): int_0^pi sin(x) = 2",
+      "Teorema fundamental: int 3x^2 [1,4] = 4^3-1^3 = 63",
+      "Integral doble: int int e^-(x2+y2) = pi",
+      "Gaussiana en polares (el jacobiano r hace el truco)",
+      "Triple integral: volumen esfera = 4pi/3 (Monte Carlo)",
+      "Integral cuadruple: int e^-(x2+y2+z2+w2) = pi^2",
+      "Teorema de la divergencia: integral de div F en bola = 4pi",
+      "Transformada de Laplace: L{e^-2t}(s=3) = 1/5",
+      "Teorema de residuos: int dx/(1+x2) = pi (polos en +/-i)",
+      "Integral cuantica (Fresnel/Feynman)"
+    ],
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:09:32.463501-05:00",
+    "estudio": "dia3_cuantica_profunda",
+    "lente": "matematico",
+    "datos": {
+      "normalizacion": "1.0",
+      "esperado": "1.0",
+      "ratio_E2_E1_caja": 4.0,
+      "temas": [
+        "hidrogeno",
+        "normalizacion",
+        "conmutador",
+        "Bloch",
+        "tunel",
+        "fotoelectrico"
+      ]
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:09:32.950945-05:00",
+    "estudio": "dia4_integrales",
+    "lente": "matematico",
+    "datos": {
+      "gaussiana": "1.77245385090551602729816748334",
+      "esperado": "1.77245385090551602729816748334",
+      "temas": [
+        "integrales multiples",
+        "gaussiana polares",
+        "divergencia",
+        "Laplace",
+        "residuos",
+        "Feynman"
+      ]
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:09:33.493300-05:00",
+    "estudio": "dia5_conjeturas",
+    "lente": "matematico",
+    "datos": {
+      "collatz_rango": 10000,
+      "max_pasos": 261,
+      "todos_llegan_a_1": true,
+      "temas": [
+        "Collatz",
+        "Fermat cubos",
+        "cuartas potencias",
+        "Euler",
+        "Wiles"
+      ]
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:53.358939-05:00",
+    "estudio": "dia11_qed_qcd",
+    "lente": "matematico",
+    "datos": {
+      "alpha_inversa": "137.035999084",
+      "alpha": 0.0072973525692838015,
+      "particion_Z_2niveles": 1.3678794411714423,
+      "prob_excitada": 0.2689414213699951,
+      "temas": [
+        "QED",
+        "QCD",
+        "supersimetria",
+        "dualidad",
+        "estadistica"
+      ]
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:53.486822-05:00",
+    "estudio": "dia13_transistores",
+    "lente": "matematico",
+    "datos": {
+      "corriente_diodo_A": 0.012031953282638291,
+      "Vt_mV": 25.85,
+      "Ic": 0.001,
+      "beta_ok": true,
+      "temas": [
+        "transistores",
+        "tunel",
+        "Shockley",
+        "Ebers-Moll"
+      ]
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:53.594110-05:00",
+    "estudio": "dia14_qubits_algoritmos",
+    "lente": "matematico",
+    "datos": {
+      "bell": [
+        0.707107,
+        0.0,
+        0.0,
+        0.707107
+      ],
+      "bell_ok": true,
+      "grover_2q_prob": 1.0,
+      "deutsch": "balanceada en 1 consulta",
+      "temas": [
+        "qubits",
+        "Deutsch",
+        "Grover",
+        "Shor",
+        "post-cuantico"
+      ]
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:53.830926-05:00",
+    "estudio": "dia6_funciones_especiales",
+    "lente": "matematico",
+    "datos": {
+      "gamma5": "24.0",
+      "factorial4": "24.0",
+      "gamma_igual_factorial": true,
+      "selberg_beta33": "0.0333333333333333333333333333333",
+      "esperado_1_30": "0.0333333333333333333333333333333",
+      "temas": [
+        "gamma",
+        "factorial",
+        "Selberg",
+        "Dyson",
+        "Mehta",
+        "Spiridonov",
+        "Ramanujan"
+      ]
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:54.342388-05:00",
+    "estudio": "dia7_riemann_estadistica",
+    "lente": "matematico",
+    "datos": {
+      "zeta2": "1.64493406684822643647241516665",
+      "zeta2_esperado": "1.64493406684822643647241516665",
+      "zeta2_ok": true,
+      "zeta4": "1.08232323371113819151600369654",
+      "zeta4_esperado": "1.08232323371113819151600369654",
+      "gauss_total": "1.0",
+      "gauss_ok": true,
+      "temas": [
+        "zeta",
+        "Riemann",
+        "Gauss",
+        "estadistica",
+        "aleatoriedad"
+      ]
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:54.425587-05:00",
+    "estudio": "dia8_algebra_estructuras",
+    "lente": "matematico",
+    "datos": {
+      "ij": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "ji": [
+        0,
+        0,
+        0,
+        -1
+      ],
+      "no_conmutan": true,
+      "norma_q": 5.477225575051661,
+      "norma_esperada": 5.477225575051661,
+      "raices_E8": 240,
+      "temas": [
+        "Clifford",
+        "E8",
+        "simetria",
+        "homologia",
+        "topologia",
+        "combinatoria"
+      ]
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:54.514420-05:00",
+    "estudio": "dia9_no_conmutativa",
+    "lente": "matematico",
+    "datos": {
+      "conmutador_sigma_xy": [
+        [
+          "2j",
+          "0j"
+        ],
+        [
+          "0j",
+          "-2j"
+        ]
+      ],
+      "esperado_2i_sigma_z": true,
+      "verificado": true,
+      "temas": [
+        "operadores",
+        "foliaciones",
+        "geometria no conmutativa"
+      ]
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:54.587662-05:00",
+    "estudio": "dia10_grafos",
+    "lente": "matematico",
+    "datos": {
+      "V": 4,
+      "E": 6,
+      "F": 4,
+      "euler": 2,
+      "euler_esperado": 2,
+      "suma_grados": 12,
+      "suma_esperada": 12,
+      "temas": [
+        "grafos",
+        "Euler",
+        "handshake",
+        "planaridad",
+        "arboles"
+      ]
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:54.668865-05:00",
+    "estudio": "dia12_fisica_continua",
+    "lente": "matematico",
+    "datos": {
+      "energia_inicial": 12.337006,
+      "energia_final": 12.235871,
+      "conservacion_ok": true,
+      "courant": 1.0,
+      "temas": [
+        "gravedad",
+        "Navier-Stokes",
+        "ondas EM",
+        "sensores"
+      ]
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:54.747168-05:00",
+    "estudio": "dia15_rust",
+    "lente": "matematico",
+    "datos": {
+      "i8_max": 127,
+      "i8_min": -128,
+      "wrapping_127_mas_1": -128,
+      "wrapping_esperado": -128,
+      "ownership": "1 owner o N refs inmutables o 1 mutable",
+      "temas": [
+        "Rust",
+        "ownership",
+        "borrow",
+        "seguridad memoria"
+      ]
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:54.841588-05:00",
+    "estudio": "dia16_assembly",
+    "lente": "matematico",
+    "datos": {
+      "complemento2_0xFF": -1,
+      "esperado": -1,
+      "little_endian_1337": 1337,
+      "valor_esperado": 1337,
+      "shl_1_de_5": 10,
+      "shl_esperado": 10,
+      "temas": [
+        "ensamblador",
+        "registros",
+        "endian",
+        "saltos",
+        "stack"
+      ]
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:54.940168-05:00",
+    "estudio": "dia17_quake3",
+    "lente": "matematico",
+    "datos": {
+      "fast_inv_sqrt_2": 0.7069300386983334,
+      "real": 0.7071067811865475,
+      "error_relativo": 0.00024995162387992986,
+      "error_menor_1pct": true,
+      "magia": "0x5f3759df",
+      "temas": [
+        "Quake3",
+        "inverse square root",
+        "optimizacion numerica"
+      ]
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:55.023868-05:00",
+    "estudio": "dia18_llms_abliteration",
+    "lente": "matematico",
+    "datos": {
+      "attn_suma_1": 1.0,
+      "softmax_ok": true,
+      "h_ablated": [
+        0.0,
+        0.3,
+        -0.2,
+        0.1
+      ],
+      "componente_rechazo_cero": true,
+      "temas": [
+        "LLMs",
+        "abliteration",
+        "atencion",
+        "softmax",
+        "HuggingFace"
+      ]
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:55.124303-05:00",
+    "estudio": "dia19_enjambres",
+    "lente": "matematico",
+    "datos": {
+      "mejor_x": -1.7328287257130498e-06,
+      "f_mejor": 3.002695392656312e-12,
+      "optimo": 0.0,
+      "convergio": true,
+      "temas": [
+        "enjambres",
+        "PSO",
+        "automatizacion",
+        "evolucion",
+        "post-IA"
+      ]
+    },
+    "confianza_media": 1.0
+  },
+  {
+    "ts": "2026-12-14T01:18:55.205986-05:00",
+    "estudio": "dia20_singularidad",
+    "lente": "matematico",
+    "datos": {
+      "moore_proyectado_2024": 218284410935.7786,
+      "real_aprox": 100000000000.0,
+      "ratio": 2.182844109357786,
+      "orden_magnitud_ok": true,
+      "logistica_t30": 0.9999546021312976,
+      "limite_L": 1.0,
+      "temas": [
+        "singularidad",
+        "Moore",
+        "logistica",
+        "teorias automatizadas"
+      ]
+    },
+    "confianza_media": 1.0
+  }
+]
