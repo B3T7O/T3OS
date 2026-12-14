@@ -1,0 +1,8 @@
+{
+  "mision": "mapa_de_debilidades",
+  "agente": "evolucionador",
+  "tareas": [
+    "revisar los 20 modulos del plan 20/20",
+    "rankear los 3 mas debiles (menos verificados o mas superficiales)",
+    "salida: models/agents/evolucionador/mapa_debilidades.json con ranking y razon"]
+}

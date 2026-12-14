@@ -1,0 +1,10 @@
+{
+  "mision": "blindaje_pre_examen",
+  "agente": "auditor",
+  "contexto": "el examen del 13/12 (commit 98ee32e) encontro tu punto ciego: tolerancia 1e-9",
+  "tareas": [
+    "releer el acta del 13/12 y documentar como la trampa engano tu tolerancia",
+    "disenar 3 trampas nuevas por modulo (dia7 y dia14): digito cambiado en decimal 8, constante parecida pero falsa, signo flip en terminos pequenos",
+    "verificar con metodo INDEPENDIENTE (otra serie, otro algoritmo) — nunca re-ejecutar el codigo del matematico",
+    "salida: trampas.json con trampa, resultado esperado, resultado del sistema, veredicto"]
+}
