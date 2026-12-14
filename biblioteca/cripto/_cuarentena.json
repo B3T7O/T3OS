@@ -1,0 +1,283 @@
+[
+  {
+    "archivo": "Lap1official_Cryptography.jsonl",
+    "linea": 37,
+    "flags": [
+      "ejecuta_codigo"
+    ],
+    "contenido": "MATH-CRYPTO-000032\nmath_competition_problem\nZero-Knowledge Proofs\nKZG polynomial commitments, batch opening proofs, and BLS12-381 pairings\nResearch Level\nLet $r$ denote the prime order of the scalar field of BLS12-381, $r=0x73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001$. Let $\\mathbb{G}_1,\\mathbb{G}_2,\\mathbb{G}_T$ be cyclic groups of order $r$ with generators $g_1,g_2$ and a nondegenerate bilinear pairing $e:\\mathbb{G}_1\\times\\mathbb{G}_2\\to\\mathbb{G}_T$. A KZG common referen"
+  },
+  {
+    "archivo": "Lap1official_Cryptography.jsonl",
+    "linea": 38,
+    "flags": [
+      "ejecuta_codigo"
+    ],
+    "contenido": "MATH-CRYPTO-000147\nmath_competition_problem\nPost-Quantum Cryptography\nFalcon NTRU-lattice fast Fourier orthogonalization and trapdoor sampling\nResearch Level\nLet \\(n=2^k\\), let \\(R=\\mathbb{Z}[x]/(x^n+1)\\), and let \\(q\\) be an odd prime. Let \\(f,g\\in R_q\\) with \\(f\\in R_q^\\times\\), and define the public NTRU key \\(h=g f^{-1}\\bmod q\\). Let \\(F,G\\in R\\) satisfy the Falcon NTRU equation\n\n\\[ fG-gF=q \\]\n\nas an identity in \\(R\\). Define\n\n\\[ B=\\begin{pmatrix} g & -f \\\\ G & -F \\end{pmatrix}\\in R^{2\\times"
+  },
+  {
+    "archivo": "Lap1official_Cryptography.jsonl",
+    "linea": 40,
+    "flags": [
+      "ejecuta_codigo"
+    ],
+    "contenido": "MATH-CRYPTO-000183\nmath_competition_problem\nAlgebraic Number Theory\nChebotarev density theorem applications to Galois group determination\nResearch Level\nLet $f(x)=x^4-x-1\\in\\mathbb{Z}[x]$, let $L$ be the splitting field of $f$ over $\\mathbb{Q}$, and let $G=\\operatorname{Gal}(L/\\mathbb{Q})$ acting on the four roots of $f$. For a rational prime $p$ with $p\\nmid\\operatorname{disc}(f)$, write the factorization of $f$ modulo $p$ as $\\bar f(x)=\\prod_{i=1}^{r} \\bar f_i(x)$ with $\\bar f_i\\in\\mathbb{F}_p"
+  },
+  {
+    "archivo": "Lap1official_Cryptography.jsonl",
+    "linea": 55,
+    "flags": [
+      "ejecuta_codigo"
+    ],
+    "contenido": "MATH-CRYPTO-000279\nmath_competition_problem\nThreshold Cryptography\nFROST Schnorr threshold signatures and distributed key generation (DKG)\nResearch Level\nLet q be prime, let G=⟨g⟩ be a cyclic group of prime order q, written multiplicatively. Let n≥1 and t with 1≤t≤n<q. Let F_q be the field of exponents. FROST-DKG: each dealer i∈[n] samples f_i(X)=a_{i,0}+a_{i,1}X+...+a_{i,t-1}X^{t-1}∈F_q[X]; broadcasts A_{i,k}=g^{a_{i,k}} for k=0,...,t-1; sends s_{i,j}=f_i(j) to party j. Assume all Feldman check"
+  },
+  {
+    "archivo": "Lap1official_Cryptography.jsonl",
+    "linea": 91,
+    "flags": [
+      "ejecuta_codigo"
+    ],
+    "contenido": "MATH-CRYPTO-000215\nmath_competition_problem\nZero-Knowledge Proofs\nSTARKs: Algebraic Intermediate Representation (AIR) and FRI low-degree testing\nResearch Level\nLet p=17 and let H_8=\\langle 2\\rangle\\subset\\mathbb{F}_{17}^{\\times} be the multiplicative subgroup of order 8. Let f\\in\\mathbb{F}_{17}[X] be f(X)=3X^7+7X^5+11X^2+5. In the FRI low-degree test, for a challenge \\alpha\\in\\mathbb{F}_{17} one defines the fold F_\\alpha(f)(Y)=E(Y)+\\alpha O(Y), where f(X)=E(X^2)+X O(X^2) is the even-odd decompos"
+  },
+  {
+    "archivo": "Lap1official_Cryptography.jsonl",
+    "linea": 103,
+    "flags": [
+      "ejecuta_codigo"
+    ],
+    "contenido": "MATH-CRYPTO-000332\nmath_competition_problem\nZero-Knowledge Proofs\nKZG polynomial commitments, batch opening proofs, and BLS12-381 pairings\nResearch Level\nLet r = 0x73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001 be the BLS12-381 scalar field modulus. Let E/F_q be BLS12-381, let G_1,G_2 be cyclic subgroups of prime order r with generators g_1,g_2, and let e : G_1 \\times G_2 \\to G_T be a nondegenerate bilinear pairing. Write [x]_1=x g_1 and [x]_2=x g_2 for x \\in F_r, and identify "
+  },
+  {
+    "archivo": "Neura-parse_quantum-cryptography-and-post-quantum-security.jsonl",
+    "linea": 13,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "quantum-cryptography-and-post-quantum-security-code-0494de693f0d\nquantum-cryptography-and-post-quantum-security\ncode\npqc-algorithms\nqcps-lattice-pqc\nLWE / RLWE / Module-LWE\nNTRU and lattice trapdoors\nML-KEM (FIPS 203, Kyber)\nML-DSA (FIPS 204, Dilithium)\nFN-DSA (draft FIPS 206, Falcon)\nFO transform and Fiat-Shamir-with-aborts\nundergrad\nen\nneura-parse-research\nhttps://csrc.nist.gov/pubs/fips/203/final\nCC-BY-4.0\nml-kem\nfips-203\nliboqs\nmodule-lwe\ncurated\nneuraparse-research\n2026-07-06\n3.1.0\nqcps-lat"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 117,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "To use certain things in QISKIt, such as acessing the real quantum processors, it seems that there is a file 'Qconfig.py'. That needs to be set up.\nHow do I do this?\n\nTo access real quantum processors using Qiskit, you need to configure your environment correctly, which includes creating and setting up a `Qconfig.py` file. However, as of recent updates in Qiskit, you typically use the IBM Quantum Account access through the `ibm_quantum` module, and `Qconfig.py` is not strictly necessary anymore."
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 132,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "I am using Jupyter notebook to write and running my qiskit codes (python 3.6)\nand every time I encounter the message: LookupError: backend \"ibmqx4\" is not found, right now the ibmqx4 computer is not in maintenance and it running well.\nI tried to regenerate Apitoken in the advanced option and make correspondingly the file Qconfig.py but the message still appears.\nlook at the example for a code that I write:\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport qiskit as qk\nfrom qiskit import "
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 150,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "So I am getting this error when I fire the command on Ipython or Jupyter Notebook\n<ipython-input-14-8c9b14139f9d> in< module>()\n           from qiskit import IBMQ\n\nImportError: cannot import name 'IBMQ'\n\nDoes anyone know that kinda error?\nIf anyone has experienced such errors while using qiskit, please help here.\n\nThe error you're encountering indicates that the `IBMQ` module cannot be imported from the Qiskit package. This could be due to several reasons, and here are some steps to troubleshoot"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 152,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "I would like to play with a quantum circuit local_qasm_simulator in QISKit, but I do not want to implement a separate quantum circuit that would prepare an initial state.\nThe way I do it now is by falling back to NumPy. Specifically, first, I extract matrix u from a quantum program qp:\ncname = 'circuit name'\nresults = qp.execute(cname, backend='local_unitary_simulator', shots=1)\ndata = results.get_data(cname)\nu = data['unitary']\n\nThen, I explicitly create the state I need (e.g., $|\\psi\\rangle = "
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 245,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "After installing qiskit-terra via git (pip install qiskit), all python programs involving the line from qiskit import BasicAer do not run.\nExample:\n from qiskit import *\n\n q = QuantumRegister(2)\n\n c = ClassicalRegister(2)\n\n qc = QuantumCircuit(q,c)\n\n qc.h(q[0])\n\n<qiskit.extensions.standard.h.HGate object at 0x7f6a146ee7f0>\n\n qc.cx(q[0],q[1])\n\n<qiskit.extensions.standard.cx.CnotGate object at 0x7f6a146ee940>\n\nqc.measure(q,c)\n\n<qiskit.circuit.instructionset.InstructionSet object at 0x7f6a146eea58>"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 261,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "I am thinking as quantum computing is just a new word in tech, so let to explore it by building it or a prototype based on it so I am just wanted help in setting up and initial steps which should I keep in mind. Please tell me about each implementation step.\n\nBuilding a prototype or getting started in quantum computing is an exciting endeavor! While quantum computing is a complex field, there are structured steps you can follow to get a basic understanding and start experimenting with quantum al"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 391,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "I am experimenting with some Qiskit ACQUA AI algorithms which require the following import statement:\nfrom datasets import *\n\nHowever, import statement is throwing an error:\nModuleNotFoundError\nTraceback (most recent call last) in\nfrom datasets import * \nModuleNotFoundError: No module named 'datasets'\nI am unable to determine the package that this import is from. Clearly, Qiskit ACQUA installation doesn't have to all required packages for the algorithm code to run. I asked the question at the IB"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 394,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "A beginner question after watching few videos.\nSay, var=a; var can be either of two values, a or b. Check what is the value of var, using Q#, QISKit or similar.\nAny help/idea? \n\nIn quantum computing, the concept of superposition allows a qubit to exist in a state where it can represent multiple values simultaneously, like your example where a variable can take on the value of either `a` or `b`. However, measuring a qubit will collapse this superposition to one of the basis states.\n\nTo illustrate"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 403,
+    "flags": [
+      "ejecuta_codigo"
+    ],
+    "contenido": "I am trying to simulate Deutsch's algorithm, and I need to apply the oracle function matrix to my circuit.\n\nDeutsch's algorithm is a quantum algorithm that determines whether a given function \\( f(x) \\) is constant (returns the same output for all inputs) or balanced (returns 0 for half of the inputs and 1 for the other half). The oracle for Deutsch's algorithm encodes the function \\( f \\) into a unitary operation that you can apply to your quantum circuit.\n\nLet's break down the steps to constru"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 443,
+    "flags": [
+      "ejecuta_codigo"
+    ],
+    "contenido": "I want to make an operator:\n$\\mathrm{U3}(\\arccos(\\sqrt p),0,0)$, when $p$ is a random value between $0$ and $1$\nHow do I write code in QASM language of this \"random $\\mathrm{U3}$\" operator?\n\nTo create a random U3 operator in QASM, you'll need to generate a random value \\( p \\) between \\( 0 \\) and \\( 1 \\), compute \\( \\theta = \\arccos(\\sqrt{p}) \\), and then create the U3 operator \\( \\mathrm{U3}(\\theta, 0, 0) \\).\n\nQASM (Quantum Assembly Language) itself does not have built-in functions for random n"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 452,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "Having n qubits, I want to have the unitary described a controlled operation.\nSay for example you get as input a unitary, an index for a controlled qubit and another for a target.\nHow would you code this unitary operation?\n\nTo implement a controlled operation (controlled unitary) on a quantum system with \\( n \\) qubits, you'll generally need to consider the specific qubits involved: the \"control\" qubit and the \"target\" qubit. When the control qubit is in the state \\(|1\\rangle\\), the unitary oper"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 474,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "When I run a QASM program on a QE simulator, I get this error.\nNo handlers could be found for logger        \n\"IBMQuantumExperience.IBMQuantumExperience\"\n\nWhat does this mean and how do I fix it?\n\nThe error message you're encountering indicates that the logging system used by the IBM Quantum Experience (Qiskit) is attempting to log a message, but it cannot find an appropriate handler to output that message. This is typically a configuration issue related to logging in your Python environment.\n\nHe"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 519,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "I have installed a Python 3.7.2, download anaconda and visual studio code. Install Qiskit SDK 0.5.3. But when I launch my first test program from https://github.com/Qiskit/qiskit-terra I received a couple of messages like \n{\n\"message\": \"Instance of 'QuantumCircuit' has no 'h' member\",\n\"message\": \"Instance of 'QuantumCircuit' has no 'cx' member\",\n\"message\": \"Instance of 'QuantumCircuit' has no 'measure' member\",\n}\n\nWhat I do wrong?\nThis is my code:\nfrom qiskit import *\nq = QuantumRegister(2)\nc = "
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 524,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "I was trying the qiskit Terra tutorial and it seems that the code provided to connect to an actual quantum computer doesn't run properly. With my API token generated and stored into the variable \"my_token\", I typed :\nIBMQ.save_account(my_token)\nIBMQ.load_accounts()\n\nand got the following error message :\n------------------------------------------------------------------\nTypeError                        Traceback (most recent call last)\n<ipython-input-21-7eeefb4c8c69> in <module>()\n----> 1 IBMQ.sa"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 609,
+    "flags": [
+      "ejecuta_codigo",
+      "descarga_remota"
+    ],
+    "contenido": "I would like to know how a job for a D-Wave device is written in code and submitted to the device.\nIn the answer it would be best to see a specific example of this for a simple problem. I guess that the \"Hello World\" of a D-Wave device would be something like finding the ground states of a simple 2D Ising model, since this is the kind of problem directly realized by the hardware. So perhaps this would be a nice example to see. But if those with expertise thing an alternative example would be sui"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 623,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "I'm just wondering how one should go about using parametrised values and the Symbol object that gets resolved at runtime?\nFor example, if I would like to implement the gate\n$R_x(\\theta) = e^{-i\\theta/2}$, but would like to leave $\\theta$ as a Symbol to be resolved at the end of the simulation, what would be the best way to do this?\nThanks in advance for any answers :)\n\nTo implement a gate like \\( R_x(\\theta) = e^{-i\\theta/2} \\) while allowing \\(\\theta\\) to remain a symbolic parameter that can be"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 626,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "I am just starting to get around Qiskit, I'm going at baby steps, so I tried to run the code below and I noticed three things:\n\nI tried using matplotlib_circuit_drawer() instead of circuit_drawer(), but is return a DeprecationWarning and sugested using circuit_drawer. I assume this is due to the constant updates and the functions are going to change frequently;\nIn the qc.measure(q, c) I get a highlight in PyCharm saying Unresolved attribute reference 'measure' for class 'QuantumCircuit', and I d"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 724,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "I am just getting started with Qiskit and IBM Quantum Experience, so please forgive my newby question.\nI have a IBM Quantum Experience account and I generated an API token.\nI used the generated token in the following tiny Python3 program:\nimport qiskit\nQX_CONFIG = {\n  \"APItoken\": \"<my-token-here>\",\n  \"url\":\"https://quantumexperience.ng.bluemix.net/api\"}\nqiskit.register(QX_CONFIG['APItoken'], QX_CONFIG['url'])\n\nWhen I run this program qiskit.register throws the following exception:\nException has "
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 729,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "How would I be able to graph the decoherence of qubits being used to perform an algorithm? I'm working with the IBMQ Qiskit framework and I'm trying to write a program that allows me to find the decoherence of qubits. But I do not know if IBMQ has a method to do that. Can anyone help me, or point me the right direction to implement such a thing?\n\nTo graph the decoherence of qubits while using the IBMQ Qiskit framework, you can follow these general steps:\n\n1. **Understand Decoherence**: Decoheren"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 731,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "I am working in Anaconda using spyder editor.\nCan anyone tell me how to install qiskit in spyder?\n\nTo install Qiskit in the Anaconda environment that you are using with the Spyder editor, follow these steps:\n\n### Step 1: Open Anaconda Prompt\n\n1. Open the Anaconda Navigator.\n2. In the Navigator, locate the **\"Environments\"** tab on the left sidebar.\n3. Select the environment you want to install Qiskit in (if you haven't created a new environment, you can use the base environment).\n4. Click on the"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 769,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "I just started working in Qiskit and want to use some of the new functions available to Qiskit on Github. Unfortunately, I don't know how to implement the latest GitHub version into my Anaconda distribution of Python. \nAnaconda uses an older Qiskit library which I installed using pip. I would now like to git clone the latest version of Qiskit into that location. How can I do this? When I just type git clone https://github.com/Qiskit or something similar, it doesn't work.\n\nTo use the latest versi"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 788,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "I have successfully installed qiskit. However, when I try to run a simulation I get the error \"No module named 'qiskit'\nfrom qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister, execute\n\nHow can I get or enable this module?\n\nIf you are encountering the error \"No module named 'qiskit'\" despite having installed Qiskit, it could be due to a few common issues. Here are some steps you can follow to resolve the problem:\n\n1. **Check Installation**:\n   First, ensure that Qiskit is installed"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 815,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "I have an error when I use Quantum SVM kernel algorithm from Qiskit aqua.\nThis is my code section with imports:\nfrom qiskit.qobj import (QasmQobj, QobjExperimentHeader,\n                         QasmQobjInstruction, QasmQobjExperimentConfig, QasmQobjExperiment,\n                         QasmQobjConfig)\n\nAnd here is the error I obtain:\nImportError: cannot import name 'QasmQobj' from 'qiskit.qobj' \n\n\nThe error you're encountering indicates that the `QasmQobj` class cannot be imported from the `qiski"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 859,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "Can I edit a program with python numpy and scipy and of course qiskit in the IBM Q experience, using code? (I am not interested in drugging gates) and I can't find the way to edit my own program \n\nIn the IBM Quantum Experience (now known as IBM Quantum), you can indeed create and edit quantum circuits using Python, and libraries like Qiskit make it possible to write and run quantum programs. However, the platform is primarily designed for using Qiskit to write quantum code rather than editing an"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 869,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "I am trying to implement arXiv:1802.06002†. I do not understand how to take the data set from MNIST and apply it to a quantum circuit. \n[†]: Classification with Quantum Neural Networks on Near Term Processors (Farhi & Neven, 2018)\n\nImplementing quantum neural networks (QNNs) for tasks like MNIST digit classification, as discussed in the paper \"Classification with Quantum Neural Networks on Near Term Processors\" (Farhi & Neven, 2018), involves several key steps. Below is an outline of how to prep"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 963,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "I've already tried the approach in this answer, but I'm getting this error:\nIBMQuantumExperience.IBMQuantumExperience.CredentialsError: error during login: License required. You need to accept the License from Web Platform. https://quantumexperience.ng.bluemix.net\n\nHowever, I've already accepted the terms, and have already successfully run two experiments using the Qiskit SDK, like the ones in the docs.\nI'm suspecting IBMQuantumExperience, and by extension qiskit-api-py might be out of date, sup"
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "linea": 993,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "I'm a beginner with Qiskit and the Python language at all. \nHere is my question:\nOne of the VQE function arguments is qubit operator (qubitOp).\nI saw some examples where the qubitOp object was produced by some already existing Qiskit module.\nFor example, in the following fragment:\nqubitOp, offset = max_cut.get_max_cut_qubitops(w)\n\nqubitOp is an Ising Hamiltonian produced from the connection weights matrix.\nBut how can I define the qubitOp entirely by myself, from the very beginning?\n(My actual g"
+  },
+  {
+    "archivo": "natnitaract_exams-basic-and-quantum-cryptography-and-security-latex.jsonl",
+    "linea": 95,
+    "flags": [
+      "descarga_remota"
+    ],
+    "contenido": "Encryption in practice\nTo install the Rustup utility, the documentation instructs Linux users to run the shell command:\n\n```sh\ncurl https://sh.rustup.rs | sh\n```\n\nThis shell command downloads the document at the specified URL and pipes it to the shell.\n### (a) Say that you run the command above and that your ISP is malicious. Explain how the ISP could trick your computer into executing a shell script that is different from the one at `https://sh.rustup.rs`.\nThe adversary could drop packets after"
+  }
+]

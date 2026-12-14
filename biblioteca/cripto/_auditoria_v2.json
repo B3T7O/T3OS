@@ -1,0 +1,41 @@
+[
+  {
+    "archivo": "0xZee_dataset-CoT-Quantum-Computing-224.jsonl",
+    "filas": 224,
+    "marcadas": 0,
+    "hallazgos": {}
+  },
+  {
+    "archivo": "Lap1official_Cryptography.jsonl",
+    "filas": 103,
+    "marcadas": 6,
+    "hallazgos": {
+      "ejecuta_codigo": 6
+    }
+  },
+  {
+    "archivo": "Neura-parse_quantum-cryptography-and-post-quantum-security.jsonl",
+    "filas": 1000,
+    "marcadas": 1,
+    "hallazgos": {
+      "descarga_remota": 1
+    }
+  },
+  {
+    "archivo": "mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "filas": 1000,
+    "marcadas": 27,
+    "hallazgos": {
+      "descarga_remota": 25,
+      "ejecuta_codigo": 3
+    }
+  },
+  {
+    "archivo": "natnitaract_exams-basic-and-quantum-cryptography-and-security-latex.jsonl",
+    "filas": 104,
+    "marcadas": 1,
+    "hallazgos": {
+      "descarga_remota": 1
+    }
+  }
+]
