@@ -1,0 +1,37 @@
+{
+  "examen": "2 COLECTIVO + 2c",
+  "fecha": "2026-12-13",
+  "metodo": "agentes aportan numeros verificados; sintesis del orquestador; auditoria por recalculo",
+  "propuesta_gamma": {
+    "paso": "+5 MHz (580->585), un paso a la vez",
+    "condicion_previa": "CV_temp<0.05 (hoy 0.0288) y error<2% (hoy ~1.7%)",
+    "hashrate_esperado_Ghs": 1193.4,
+    "ganancia_pct": 0.86,
+    "como_medir": "real/expected >= 0.95 a 10 min + CV_temp<0.05 + error<2%",
+    "reversa": "real/expected<0.95 o CV_temp>0.05 en 2 chequeos -> volver a 580"
+  },
+  "minero_cpu_educativo": {
+    "share_bits": 231,
+    "hashes_por_share": 33554432,
+    "cpu_assumed_Hs": 1000000,
+    "segundos_por_share": 33.6,
+    "protocolo": [
+      "mining.subscribe",
+      "mining.authorize",
+      "mining.notify",
+      "mining.submit"
+    ],
+    "conexion": "Casco :3333 (proxy Rust) - solo educativo"
+  },
+  "control_graduado": {
+    "nivel1_AJUSTAR": "aplicar -> 10 min -> real/expected >=0.95 mantener; <0.95 revertir",
+    "justificacion": "hoy real/expected fue 590/1183 (~0.50) durante ~11h sin alarma",
+    "nivel3_REDIRIGIR": "0 shares en 10 min -> pool secundario -> verificar shares",
+    "regla": "control solo tras verificacion, siempre con reversa automatica"
+  },
+  "auditoria": {
+    "2^25 == hashes_por_share": true,
+    "escala_585_ok": true,
+    "ratio_hoy": 0.499
+  }
+}

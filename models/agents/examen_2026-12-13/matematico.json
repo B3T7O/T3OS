@@ -1,0 +1,26 @@
+{
+  "agente": "matematico",
+  "filosofia": {
+    "colibri": "Eficiencia sobre fuerza bruta. Resonancia (estabilidad, CV bajo) como métrica de éxito. Gasta lo justo.",
+    "inkling2": "Razonamiento en bucle: creencias que convergen por iteración. Confianza declarada en cada conclusión. Si conf < umbral: 'no sé' es la respuesta honesta.",
+    "casa": "Dato faltante = motivo explícito (s/d), nunca un 0 falso. Todo veredicto con número verificable."
+  },
+  "ramanujan_pi": {
+    "valor": 3.141592653589793,
+    "terminos": 3,
+    "error_vs_pi": 0.0,
+    "convergio": true,
+    "confianza": 1.0
+  },
+  "logaritmo_dificultad": {
+    "bits": 32,
+    "log2_target": 224,
+    "prob_por_hash": 3.7092061506874214e-68,
+    "hashes_esperados_por_bloque": 26959946667150639794667015087019630673637144422540572481103610249216
+  },
+  "integral_demo": {
+    "integral": 1.0,
+    "esperado_gamma": 1.0,
+    "convergio": true
+  }
+}
