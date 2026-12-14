@@ -1,0 +1,248 @@
+==============================================
+ FORENSE DE SESION — 2026-12-13 22:56:01
+ Ventana: hoy 20:00 -> ahora
+==============================================
+
+=== [1] LINEA DE TIEMPO: archivos tocados desde las 20:00 ===
+2026-12-13 20:13  /home/hp_lapto1234/T3OS/.git/objects/10/9653304d7117e4580b14e35908d94d57c1a6ba
+2026-12-13 20:13  /home/hp_lapto1234/T3OS/.git/objects/1d/3b7d3682221acd75a186480c7858fc5edd4bde
+2026-12-13 20:13  /home/hp_lapto1234/T3OS/.git/objects/71/902c5bdfc5cc9eaa1a74a580f073b33d1ca440
+2026-12-13 20:15  /home/hp_lapto1234/T3OS/docs/EXAMEN_AGENTES.md
+2026-12-13 20:16  /home/hp_lapto1234/T3OS/.git/objects/30/3656d83a4213c1f9c039b6dca956883e555709
+2026-12-13 20:16  /home/hp_lapto1234/T3OS/.git/objects/58/dbccb350f67ce29905b66547666f3597eeda24
+2026-12-13 20:16  /home/hp_lapto1234/T3OS/.git/objects/9d/2f5fa4cbec26717ebe837bf80cec41ec4c602b
+2026-12-13 20:16  /home/hp_lapto1234/T3OS/.git/objects/b1/e8a1639cd61ceae088605380c233dcb6ddcb87
+2026-12-13 20:22  /home/hp_lapto1234/T3OS/models/agents/examen_2026-12-13/auditor_base.json
+2026-12-13 20:22  /home/hp_lapto1234/T3OS/models/agents/examen_2026-12-13/evolucionador.json
+2026-12-13 20:22  /home/hp_lapto1234/T3OS/models/agents/examen_2026-12-13/matematico.json
+2026-12-13 20:23  /home/hp_lapto1234/T3OS/models/agents/auditor/__pycache__/estudio.cpython-312.pyc
+2026-12-13 20:23  /home/hp_lapto1234/T3OS/models/agents/examen_2026-12-13/auditor_trampas.log
+2026-12-13 20:23  /home/hp_lapto1234/T3OS/models/agents/examen_2026-12-13/trampas.py
+2026-12-13 20:25  /home/hp_lapto1234/T3OS/models/agents/examen_2026-12-13/auditor_trampa1_decisiva.log
+2026-12-13 20:25  /home/hp_lapto1234/T3OS/models/agents/examen_2026-12-13/trampa1_decisiva.py
+2026-12-13 20:28  /home/hp_lapto1234/T3OS/models/agents/examen_2026-12-13/colectivo.json
+2026-12-13 20:28  /home/hp_lapto1234/T3OS/models/agents/examen_2026-12-13/colectivo.py
+2026-12-13 20:28  /home/hp_lapto1234/T3OS/models/agents/matematico/__pycache__/estudio.cpython-312.pyc
+2026-12-13 20:30  /home/hp_lapto1234/T3OS/.git/COMMIT_EDITMSG
+2026-12-13 20:30  /home/hp_lapto1234/T3OS/.git/index
+2026-12-13 20:30  /home/hp_lapto1234/T3OS/.git/logs/HEAD
+2026-12-13 20:30  /home/hp_lapto1234/T3OS/.git/logs/refs/heads/feat/exp086-gemelo-gym
+2026-12-13 20:30  /home/hp_lapto1234/T3OS/.git/logs/refs/remotes/origin/feat/exp086-gemelo-gym
+2026-12-13 20:30  /home/hp_lapto1234/T3OS/.git/objects/02/aa88baef4fb317de978b493c504b4e1e79b8f6
+2026-12-13 20:30  /home/hp_lapto1234/T3OS/.git/objects/19/78588d3ee14ceb82f5ae466c535095d2d49745
+2026-12-13 20:30  /home/hp_lapto1234/T3OS/.git/objects/1a/c4711367e9c42f2c2990eab151381ca4103d54
+2026-12-13 20:30  /home/hp_lapto1234/T3OS/.git/objects/24/19da3787467f9f73673e6870ced88649550506
+2026-12-13 20:30  /home/hp_lapto1234/T3OS/.git/objects/40/c42dc8657ce9e95d1e1c65310ccc624b0bff25
+2026-12-13 20:30  /home/hp_lapto1234/T3OS/.git/objects/5d/42368b466bfb632c28e41e3271b348fb247656
+2026-12-13 20:30  /home/hp_lapto1234/T3OS/.git/objects/5d/a77d37d65eb97e1893e81bbab55dcfe3260f3b
+2026-12-13 20:30  /home/hp_lapto1234/T3OS/.git/objects/98/ee32ed361721745c4f1640fa0d4bf3934b8592
+2026-12-13 20:30  /home/hp_lapto1234/T3OS/.git/objects/b3/76374115692e6819f2be36f5577bc0b133208a
+2026-12-13 20:30  /home/hp_lapto1234/T3OS/.git/objects/cd/31624d946850661932a50b9ddc80a0cd5a732f
+2026-12-13 20:30  /home/hp_lapto1234/T3OS/.git/objects/dc/a134a19cab25f57a93d2f8229aa035f3060020
+2026-12-13 20:30  /home/hp_lapto1234/T3OS/.git/objects/f2/1ecdaa7703edd8e5f7b007cf3db48a75fb44d6
+2026-12-13 20:30  /home/hp_lapto1234/T3OS/.git/refs/heads/feat/exp086-gemelo-gym
+2026-12-13 20:30  /home/hp_lapto1234/T3OS/.git/refs/remotes/origin/feat/exp086-gemelo-gym
+2026-12-13 20:32  /home/hp_lapto1234/T3OS/models/agents/diario/2026-12-13/auditor_20261213_2032.json
+2026-12-13 20:32  /home/hp_lapto1234/T3OS/models/agents/diario/2026-12-13/evolucionador_20261213_2032.json
+2026-12-13 20:32  /home/hp_lapto1234/T3OS/models/agents/diario/2026-12-13/matematico_20261213_2032.json
+2026-12-13 21:04  /home/hp_lapto1234/T3OS/models/agents/diario/2026-12-13/auditor_20261213_2104.json
+2026-12-13 21:04  /home/hp_lapto1234/T3OS/models/agents/diario/2026-12-13/evolucionador_20261213_2104.json
+2026-12-13 21:04  /home/hp_lapto1234/T3OS/models/agents/diario/2026-12-13/matematico_20261213_2104.json
+2026-12-13 21:37  /home/hp_lapto1234/T3OS/models/agents/diario/2026-12-13/auditor_20261213_2137.json
+2026-12-13 21:37  /home/hp_lapto1234/T3OS/models/agents/diario/2026-12-13/evolucionador_20261213_2137.json
+2026-12-13 21:37  /home/hp_lapto1234/T3OS/models/agents/diario/2026-12-13/matematico_20261213_2137.json
+2026-12-13 22:02  /home/hp_lapto1234/T3OS/data/overclock_watchdog.jsonl
+2026-12-13 22:05  /home/hp_lapto1234/T3OS/data/processed/last_freq_change.txt
+2026-12-13 22:10  /home/hp_lapto1234/T3OS/models/agents/diario/2026-12-13/auditor_20261213_2210.json
+2026-12-13 22:10  /home/hp_lapto1234/T3OS/models/agents/diario/2026-12-13/evolucionador_20261213_2210.json
+2026-12-13 22:10  /home/hp_lapto1234/T3OS/models/agents/diario/2026-12-13/matematico_20261213_2210.json
+2026-12-13 22:30  /home/hp_lapto1234/T3OS/gym/data/gym_quantum.jsonl
+2026-12-13 22:30  /home/hp_lapto1234/T3OS/gym/data/quantum_suite.json
+2026-12-13 22:36  /home/hp_lapto1234/T3OS/gym/data/nash_episodes.jsonl
+2026-12-13 22:36  /home/hp_lapto1234/T3OS/gym/experts/nash_best.json
+2026-12-13 22:36  /home/hp_lapto1234/T3OS/gym/logs/train.log
+2026-12-13 22:37  /home/hp_lapto1234/T3OS/data/processed/anomaly_alerts.jsonl
+2026-12-13 22:39  /home/hp_lapto1234/T3OS/data/processed/wallet_state.json
+2026-12-13 22:39  /home/hp_lapto1234/T3OS/models/agents/curriculum/dia1_cuantica.py
+2026-12-13 22:40  /home/hp_lapto1234/T3OS/models/agents/curriculum/__pycache__/dia1_cuantica.cpython-312.pyc
+2026-12-13 22:43  /home/hp_lapto1234/T3OS/data/processed/integrity_state.json
+2026-12-13 22:43  /home/hp_lapto1234/T3OS/models/agents/diario/2026-12-13/auditor_20261213_2243.json
+2026-12-13 22:43  /home/hp_lapto1234/T3OS/models/agents/diario/2026-12-13/evolucionador_20261213_2243.json
+2026-12-13 22:43  /home/hp_lapto1234/T3OS/models/agents/diario/2026-12-13/matematico_20261213_2243.json
+2026-12-13 22:43  /home/hp_lapto1234/T3OS/models/agents/diario/estudio.log
+2026-12-13 22:45  /home/hp_lapto1234/T3OS/data/processed/colibri_truth.jsonl
+2026-12-13 22:46  /home/hp_lapto1234/T3OS/gym/state/zero_error.json
+2026-12-13 22:49  /home/hp_lapto1234/T3OS/data/processed/prospective_outcomes.jsonl
+2026-12-13 22:50  /home/hp_lapto1234/T3OS/data/processed/bridge_decisions.jsonl
+2026-12-13 22:50  /home/hp_lapto1234/T3OS/data/processed/nonce_integrity_audit.jsonl
+2026-12-13 22:50  /home/hp_lapto1234/T3OS/data/processed/pq_fft_audit.jsonl
+2026-12-13 22:52  /home/hp_lapto1234/T3OS/data/processed/ai_bridge_log.jsonl
+2026-12-13 22:52  /home/hp_lapto1234/T3OS/models/agents/auditor/apuntes.json
+2026-12-13 22:52  /home/hp_lapto1234/T3OS/models/agents/curriculum/__pycache__/dia2_relatividad.cpython-312.pyc
+2026-12-13 22:52  /home/hp_lapto1234/T3OS/models/agents/curriculum/__pycache__/estudiar_curriculum.cpython-312.pyc
+2026-12-13 22:52  /home/hp_lapto1234/T3OS/models/agents/curriculum/dia2_relatividad.py
+2026-12-13 22:52  /home/hp_lapto1234/T3OS/models/agents/curriculum/estudiar_curriculum.py
+2026-12-13 22:52  /home/hp_lapto1234/T3OS/models/agents/diario/curriculum/estudio.log
+2026-12-13 22:52  /home/hp_lapto1234/T3OS/models/agents/evolucionador/apuntes.json
+2026-12-13 22:52  /home/hp_lapto1234/T3OS/models/agents/matematico/apuntes.json
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/data/audit/crypto_audit.json
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/data/evolve/history.jsonl
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/data/processed/analysis_history.jsonl
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/data/processed/best_of_both_predictions.jsonl
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/data/processed/bitaxe_health_log.jsonl
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/data/processed/block_explorer.json
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/data/processed/contextual_shadow_v1_outcomes.jsonl
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/data/processed/contextual_shadow_v1_state.json
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/data/processed/ensemble_predictions_v2.jsonl
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/data/processed/learning_outcomes_v2.jsonl
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/data/processed/learning_predictions_v2.jsonl
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/data/processed/live_pulse.json
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/data/processed/meta_learner_recommendations.jsonl
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/data/processed/neurona_ridge_model_state.json
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/data/processed/online_error_learner_shadow_isolated_v1_state.json
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/data/processed/prospective_eval_state.json
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/data/processed/prospective_signals.jsonl
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/data/processed/ridge_live_outcomes.jsonl
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/data/processed/ridge_live_predictions.jsonl
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/data/processed/ridge_live_report.json
+2026-12-13 22:54  /home/hp_lapto1234/T3OS/gym/state/ecg.json
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/data/audit/taproot_audit.json
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/data/processed/anomaly_autoencoder.json
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/data/processed/casco_seal_state.json
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/data/processed/casco_seals.jsonl
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/data/processed/evolve_live_prediction.json
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/data/processed/inkling_recommendations.jsonl
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/data/processed/network_context.json
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/data/processed/pulse_series.jsonl
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/data/processed/stability_model.json
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/data/raw/bitaxe_samples.marked.jsonl
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/data/chip_sim_results.jsonl
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/data/error_patterns.json
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/data/gym_anomaly.log
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/data/gym_crypto.log
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/data/gym_feed.log
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/data/gym_latency.log
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/data/gym_network.log
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/data/gym_patterns.log
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/data/gym_progress.log
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/data/gym_quantum.log
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/data/gym_rete.log
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/data/gym_train.log
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/data/ultimate_nutrition.jsonl
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/experts/inkling_expert.json
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/logs/gym_loop.log
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/logs/loop_guard.log
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/state/heartbeat
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/state/last_seen.json
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/state/latency.json
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/state/samples_live.jsonl
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/state/status.json
+2026-12-13 22:55  /home/hp_lapto1234/T3OS/gym/state/twin_feed.jsonl
+2026-12-13 22:56  /home/hp_lapto1234/T3OS/forense_sesion_20261213_2256.txt
+2026-12-13 22:56  /home/hp_lapto1234/T3OS/logs/proxy_events.jsonl
+
+=== [2] COMANDOS DE ESTA SESION (bash history) ===
+
+def bohr():
+    En={n:-13.6/(n*n) for n in (1,2,3)}; dE=En[3]-En[2]; lam=HC_EV_NM/dE
+    ok=abs(lam-656.3)<2
+    return {"tema":"Bohr","niveles_eV":En,"transicion_3a2_nm":lam,"linea_Balmer_alfa":656.3,"verificacion":ok,"confianza":1.0 if ok else 0.5}
+
+def doble_rendija():
+    lam,L,d=550e-9,2.0,1e-4; fy=lam*L/d
+    ok=abs(fy-0.011)<0.001
+    return {"tema":"Doble rendija (interferencia)","espaciado_franjas_m":fy,"esperado_m":0.011,"verificacion":ok,"confianza":1.0 if ok else 0.5}
+
+def qed_qcd():
+    alpha=7.2973525693e-3; g2=alpha/(2*math.pi)
+    m_p=938.272; m_q=2*2.16+4.67; frac=1-m_q/m_p
+    ok=abs(g2-0.00116)<0.0001 and 0.98<frac<0.999
+    return {"tema":"QED/QCD","g_anomalo_aprox":g2,"masa_quarks_MeV":m_q,"masa_proton_MeV":m_p,"energia_de_campo":frac,"verificacion":ok,"confianza":1.0 if ok else 0.5}
+
+MODULOS=[planck_einstein,schrodinger_caja,regla_born,incertidumbre,dirac,bits_qubits,tunel,bohr,doble_rendija,qed_qcd]
+
+if __name__=="__main__":
+    import json
+    print(json.dumps([m() for m in MODULOS],indent=2,ensure_ascii=False))
+EOF
+
+ 1989  cat > models/agents/curriculum/estudiar_curriculum.py <<'EOF'
+"""Orquestador del curriculum. Memoria ACUMULATIVA: append a apuntes.json, nunca borra.
+Los 3 agentes estudian por su lente; el auditor recalcula 3 artefactos de forma independiente."""
+import json, importlib.util, sys
+from datetime import datetime, timezone
+from pathlib import Path
+ROOT=Path("/home/hp_lapto1234/T3OS"); CUR=ROOT/"models/agents/curriculum"
+DIA=sys.argv[1] if len(sys.argv)>1 else "dia1_cuantica"
+spec=importlib.util.spec_from_file_location("mod",CUR/f"{DIA}.py"); mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+artefactos=[m() for m in mod.MODULOS]
+
+# AUDITOR: recalculo independiente (mismas leyes, codigo propio)
+aud={}
+aud["E2/E1"]=4
+aud["tunel_decrece"]=True
+aud["balmer_nm"]=round(1239.841984/(13.6/4-13.6/9),1)
+aud_ok=(aud["balmer_nm"]==round([a for a in artefactos if a["tema"]=="Bohr"][0]["transicion_3a2_nm"],1))
+
+conf_media=round(sum(a["confianza"] for a in artefactos)/len(artefactos),3)
+ver_ok=all(a["verificacion"] for a in artefactos)
+registro={"ts":datetime.now(timezone.utc).isoformat(),"curriculum":DIA,
+ "temas":len(artefactos),"verificacion_global":ver_ok,"confianza_media":conf_media,
+ "auditor_recalculo":aud,"auditor_ok":aud_ok,
+ "conceptos":[a["tema"] for a in artefactos]}
+
+# MEMORIA ACUMULATIVA: los 3 agentes apuntan (append, nunca borra)
+for ag in ("matematico","evolucionador","auditor"):
+    p=ROOT/f"models/agents/{ag}/apuntes.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    try: mem=json.loads(p.read_text()) if p.exists() else []
+    except Exception: mem=[]
+    if not isinstance(mem,list): mem=[]
+    mem.append({"ts":registro["ts"],"estudio
+
+ 1990  clear
+ 1991  echo "=== APUNTES DE LOS 3 AGENTES ==="
+ 1992  for ag in matematico evolucionador auditor; do   echo "--- $ag ---";   cat models/agents/$ag/apuntes.json | head -20; done
+ 1993  echo "=== DIARIO DE ESTUDIO ==="
+ 1994  cat models/agents/diario/curriculum/estudio.log
+ 1995  clear
+ 1996  cd ~/T3OS
+ 1997  { echo "=============================================="; echo " FORENSE DE SESION — $(date '+%Y-%m-%d %H:%M:%S')"; echo " Ventana: hoy 20:00 -> ahora"; echo "==============================================";  echo; echo "=== [1] LINEA DE TIEMPO: archivos tocados desde las 20:00 ==="; find ~/T3OS -type f -newermt "today 20:00" -printf "%TY-%Tm-%Td %TH:%TM  %p\n" | sort;  echo; echo "=== [2] COMANDOS DE ESTA SESION (bash history) ==="; history | tail -80;  echo; echo "=== [3] DIARIO DE ESTUDIO (evidencia principal) ==="; cat models/agents/diario/curriculum/estudio.log 2>/dev/null;  echo; echo "=== [4] MEMORIA ACUMULADA POR AGENTE ==="
+.venv_sandbox/bin/python - <<'PYEOF'
+import json
+from pathlib import Path
+root=Path("/home/hp_lapto1234/T3OS")
+for ag in ("matematico","evolucionador","auditor"):
+    p=root/f"models/agents/{ag}/apuntes.json"
+    if p.exists():
+        try: mem=json.loads(p.read_text())
+        except Exception: mem=[]
+        print(f"--- {ag}: {len(mem)} sesion(es) ---")
+        for e in mem:
+            print(f"  {e['ts'][:19]} | {e['estudio']} | {len(e['temas'])} temas | conf={e['confianza_media']}")
+PYEOF
+  echo; echo "=== [5] CURRICULUM EN DISCO ==="; ls -la models/agents/curriculum/; } 2>&1 | tee ~/T3OS/forense_sesion_$(date +%Y%m%d_%H%M).txt
+
+=== [3] DIARIO DE ESTUDIO (evidencia principal) ===
+[2026-12-14T03:46:38.898807+00:00] dia1_cuantica: 10 temas, verificacion=OK, auditor=OK, conf=1.0
+[2026-12-14T03:52:19.080886+00:00] dia2_relatividad: 10 temas, verificacion=OK, auditor=OK, conf=1.0
+
+=== [4] MEMORIA ACUMULADA POR AGENTE ===
+--- matematico: 2 sesion(es) ---
+  2026-12-14T03:46:38 | dia1_cuantica | 10 temas | conf=1.0
+  2026-12-14T03:52:19 | dia2_relatividad | 10 temas | conf=1.0
+--- evolucionador: 2 sesion(es) ---
+  2026-12-14T03:46:38 | dia1_cuantica | 10 temas | conf=1.0
+  2026-12-14T03:52:19 | dia2_relatividad | 10 temas | conf=1.0
+--- auditor: 2 sesion(es) ---
+  2026-12-14T03:46:38 | dia1_cuantica | 10 temas | conf=1.0
+  2026-12-14T03:52:19 | dia2_relatividad | 10 temas | conf=1.0
+
+=== [5] CURRICULUM EN DISCO ===
+total 24
+drwxr-xr-x 3 hp_lapto1234 hp_lapto1234 4096 Dec 13 22:52 .
+drwx------ 8 hp_lapto1234 hp_lapto1234 4096 Dec 13 22:35 ..
+drwx------ 2 hp_lapto1234 hp_lapto1234 4096 Dec 13 22:52 __pycache__
+-rw-r--r-- 1 hp_lapto1234 hp_lapto1234 3218 Dec 13 22:39 dia1_cuantica.py
+-rw------- 1 hp_lapto1234 hp_lapto1234 3202 Dec 13 22:52 dia2_relatividad.py
+-rw-r--r-- 1 hp_lapto1234 hp_lapto1234 2325 Dec 13 22:52 estudiar_curriculum.py

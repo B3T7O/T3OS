@@ -53,3 +53,5 @@ venv/
 .venv_taproot/
 !models/agents/
 models/agents/diario/
+.venv_sandbox/
+.venv_hf/
