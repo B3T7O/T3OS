@@ -1,0 +1,37 @@
+[
+  {
+    "id": "natnitaract/exams-basic-and-quantum-cryptography-and-security-latex",
+    "split": "test",
+    "filas": 104,
+    "archivo": "biblioteca/cripto/natnitaract_exams-basic-and-quantum-cryptography-and-security-latex.jsonl",
+    "estado": "OK"
+  },
+  {
+    "id": "Neura-parse/quantum-cryptography-and-post-quantum-security",
+    "split": "train",
+    "filas": 1000,
+    "archivo": "biblioteca/cripto/Neura-parse_quantum-cryptography-and-post-quantum-security.jsonl",
+    "estado": "OK"
+  },
+  {
+    "id": "Lap1official/Cryptography",
+    "split": "train",
+    "filas": 103,
+    "archivo": "biblioteca/cripto/Lap1official_Cryptography.jsonl",
+    "estado": "OK"
+  },
+  {
+    "id": "mlfoundations-dev/stackexchange_quantumcomputing",
+    "split": "train",
+    "filas": 1000,
+    "archivo": "biblioteca/cripto/mlfoundations-dev_stackexchange_quantumcomputing.jsonl",
+    "estado": "OK"
+  },
+  {
+    "id": "0xZee/dataset-CoT-Quantum-Computing-224",
+    "split": "train",
+    "filas": 224,
+    "archivo": "biblioteca/cripto/0xZee_dataset-CoT-Quantum-Computing-224.jsonl",
+    "estado": "OK"
+  }
+]
